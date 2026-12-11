@@ -9,7 +9,7 @@ AsciiDocSource ──▶ AsciiDocEngine ──▶ AsciiDocResult
                      ▲
         ┌────────────┴────────────┐
  AsciidoctorJEngine         AsciidocKmpEngine
- (reference)                (ASG, asciidoc-kmp 0.1.5)
+ (reference)                (ASG, asciidoc-kmp 0.2.0)
 ```
 
 ## Public API
@@ -57,8 +57,8 @@ and locations; inline rendering stays engine-specific.
 ## Status
 
 - Bootstrap (S-000): US-0→US-4 delivered; tests pass in bootstrap.
-- `asciidoc-kmp 0.1.5` does **not** publish the line-based preprocessor yet
-  (it is on `develop`); the adapter resolves `include::` by parsing/splicing and
-  does not claim `leveloffset`/tags/conditionals yet.
+- Since `asciidoc-kmp 0.2.0` the adapter reads through the parser's line-based
+  preprocessor (`ParseOptions`): `include::` with `leveloffset`, tags, `lines`
+  and `indent`, and `ifdef`/`ifndef`/`ifeval` are handled as in Asciidoctor.
 - Publication `education.cccp:asciidoc-kernel:0.1.0` and consumer adoption are
   tracked in `BACKLOG.adoc` (US-5→US-7).
