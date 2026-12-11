@@ -4,6 +4,48 @@ Engine-neutral AsciiDoc **reader** contract — the `video-kernel` pattern appli
 to AsciiDoc: a neutral document model plus an `AsciiDocEngine` port, a resolver,
 and two adapters.
 
+Coordinates: `education.cccp:asciidoc-kernel:0.1.0` (Apache 2.0, Maven Central).
+
+## Repository layout — article 0124
+
+This repository follows the workspace `*-gradle` layout: a thin **container
+root** and an **independent plugin/library build** in `asciidoc-kernel-plugin/`.
+
+```text
+asciidoc-kernel-gradle/            ← repository root (container, no business logic)
+├── build.gradle.kts               ← root build (comment only)
+├── settings.gradle.kts            ← rootProject.name = "asciidoc-kernel-gradle"
+├── gradlew + gradle/wrapper/      ← root wrapper (CI/verification)
+├── ci/run.sh                      ← CI contract → cd asciidoc-kernel-plugin
+├── .github/workflows/test.yml
+├── README.md
+└── asciidoc-kernel-plugin/        ← INDEPENDENT BUILD (own wrapper/settings/catalog)
+    ├── gradlew + gradle/
+    ├── settings.gradle.kts        ← rootProject.name = "asciidoc-kernel"
+    ├── build.gradle.kts           ← java-library + publishing
+    ├── src/main/kotlin/asciidoc/kernel/…
+    ├── src/test/kotlin/…
+    ├── .agents/                   ← governance
+    └── AGENT.adoc / BACKLOG.adoc
+```
+
+The N1 library is built and published from `asciidoc-kernel-plugin/` — never
+from the root. The root is the consumer-facing entry point and the CI contract.
+
+## Build
+
+```bash
+# CI (root container) — runs the independent build
+./ci/run.sh test
+
+# The library itself
+cd asciidoc-kernel-plugin
+./gradlew build
+./gradlew publishToMavenLocal      # for a consumer root
+```
+
+## Pipeline
+
 ```text
 AsciiDocSource ──▶ AsciiDocEngine ──▶ AsciiDocResult
                      ▲
@@ -56,9 +98,10 @@ and locations; inline rendering stays engine-specific.
 
 ## Status
 
-- Bootstrap (S-000): US-0→US-4 delivered; tests pass in bootstrap.
+- Bootstrap (S-000): US-0→US-4 delivered.
+- `0.1.0` published on Maven Central.
+- US-5 (hyperframes adoption): `HF-AK-1` delivered — the consumer selects
+  `asciidoctorj` (default) or `asciidoc-kmp` behind its own `AsciiDocReader` port.
 - `asciidoc-kmp 0.1.5` does **not** publish the line-based preprocessor yet
   (it is on `develop`); the adapter resolves `include::` by parsing/splicing and
-  does not claim `leveloffset`/tags/conditionals yet.
-- Publication `education.cccp:asciidoc-kernel:0.1.0` and consumer adoption are
-  tracked in `BACKLOG.adoc` (US-5→US-7).
+  does not claim `leveloffset`/tags/conditionals yet (US-8).

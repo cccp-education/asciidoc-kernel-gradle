@@ -18,9 +18,9 @@ AsciiDoc.
 | US-2 | Adapter `AsciidoctorJEngine` (AST, sourcemap, metadata) | 3 | ✅ S-000
 | US-3 | Adapter `AsciidocKmpEngine` (ASG, includes par splice) | 3 | ✅ S-000
 | US-4 | Suite de contrat (fixture + 5 decks réels) | 3 | ✅ S-000
-| US-5 | Adoption `hyperframes` (reader port, parseurs maison remplacés) | 5 | 🟡 À FAIRE
+| US-5 | Adoption `hyperframes` (reader port, parseurs maison remplacés) | 5 | 🟡 HF-AK-1 ✅ S-067 (hyperframes) ; HF-AK-2→4
 | US-6 | Adoption `document` (diagnostics/structure, renderer inchangé) | 3 | 🟡 À FAIRE
-| US-7 | Release `0.1.0` (Central + Portal) + catalogue MEMPHIS + consommateurs | 2 | 🟡 À FAIRE
+| US-7 | Release `0.1.0` (Central + Portal) + catalogue MEMPHIS + consommateurs | 2 | 🟡 `0.1.0` Central ✅ S-001 (bundle `faacb4ce`) ; catalogue MEMPHIS MEM-AK à suivre
 | US-8 | Préprocesseur KMP (includes/leveloffset/tags/conditionnels) quand publié | 3 | 🟡 À FAIRE (amont)
 | *Total* | | *23* |
 |===
@@ -43,4 +43,7 @@ AsciiDoc.
 * `asciidoc-kmp 0.1.5` ne publie pas le préprocesseur ligne-à-ligne ; US-8
   conditionnée à une release amont (0.1.6+).
 * Parité inline non comparée dans le contrat v1 (structure/meta/locations).
-* Publication `0.1.0` non faite ; pas de consommation avant US-7.
+* Publication `0.1.0` **faite** (Maven Central, bundle `faacb4ce`, S-001) ;
+  l'entrée catalogue/BOM MEMPHIS (`0.0.177`, MEM-AK-1/2) reste à faire.
+* Architecture 0124 : le build vit dans `asciidoc-kernel-plugin/` ; la racine
+  du dépôt est un conteneur (pas de `src/` ni de build métier à la racine).

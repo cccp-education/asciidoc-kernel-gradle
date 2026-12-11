@@ -1,17 +1,18 @@
-@file:Suppress("UnstableApiUsage")
-
-pluginManagement {
-    repositories {
-        mavenLocal()
-        gradlePluginPortal()
-        mavenCentral()
-    }
-}
+// Root container — asciidoc-kernel-gradle (article 0124).
+// The Gradle build of the N1 library lives in asciidoc-kernel-plugin/, an
+// independent build with its own wrapper, settings and version catalog.
+// This root never includes it: it is a consumer-facing container, exactly like
+// the other foundry/public/*-gradle repositories.
+pluginManagement.repositories.mavenLocal()
+pluginManagement.repositories.gradlePluginPortal()
 
 // GBL-014 — the publication channel is a build property, never a branch.
 val publicationChannel = providers.gradleProperty("channel").getOrElse("central")
 
 if (publicationChannel == "jitpack") {
+    // CNV-16 — JitPack mirror for the education.cccp.build.* conventions
+    // (bypasses Sonatype / Gradle Plugin Portal). The JitPack tag is pinned while
+    // the canonical plugin declarations may stay on the released version.
     pluginManagement.repositories.maven("https://jitpack.io")
     pluginManagement.resolutionStrategy.eachPlugin {
         if (requested.id.id.startsWith("education.cccp.build.")) {
@@ -20,42 +21,7 @@ if (publicationChannel == "jitpack") {
     }
 }
 
-plugins {
-    id("org.gradle.toolchains.foojay-resolver-convention").version("1.0.0")
-    id("com.gradleup.nmcp.settings").version("1.5.0")
-}
-
-val globalProps =
-    java.util.Properties().also {
-        val globalFile = file(System.getProperty("user.home") + "/.gradle/gradle.properties")
-        if (globalFile.exists()) it.load(globalFile.inputStream())
-    }
-
-nmcpSettings {
-    centralPortal {
-        username = globalProps.getProperty("ossrhUsername") ?: ""
-        password = globalProps.getProperty("ossrhPassword") ?: ""
-        publishingType = "AUTOMATIC"
-    }
-}
-
-dependencyResolutionManagement {
-    repositories {
-        mavenLocal()
-        mavenCentral()
-    }
-    versionCatalogs {
-        create("ws") {
-            if (publicationChannel == "central") {
-                from("education.cccp:workspace-catalog:0.0.176")
-            } else {
-                from("com.github.cccp-education.workspace-bom:workspace-catalog:0.0.136")
-            }
-        }
-    }
-}
-
-rootProject.name = "asciidoc-kernel"
+rootProject.name = "asciidoc-kernel-gradle"
 
 if (publicationChannel == "jitpack") {
     dependencyResolutionManagement.repositories.maven("https://jitpack.io")

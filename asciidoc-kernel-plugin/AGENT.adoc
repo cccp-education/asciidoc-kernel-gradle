@@ -42,9 +42,14 @@ moteurs restent des détails d'implémentation (`implementation`).
 
 == Conventions
 
-* Build autonome (article 0124) avec wrapper propre.
+* Build autonome (article 0124) avec wrapper propre : le build **vit** dans
+  `asciidoc-kernel-plugin/` ; la racine du dépôt est un **conteneur**
+  (`settings`/`build`/`gradlew`/`ci`/`.github`) qui ne contient ni `src/` ni
+  build métier.
 * `education.cccp.build.publishing` + `education.cccp.build.lint` 0.0.28.
 * Catalogue/BOM `workspace-catalog:0.0.176`.
 * Tests JUnit 5 + AssertJ ; BDD possible pour les scénarios d'adoption.
 
-* **Remote** : `cccp-education/asciidoc-kernel-gradle` ; CI `.github/workflows/test.yml` (`ci/run.sh test`).
+* **Remote** : `cccp-education/asciidoc-kernel-gradle` ; CI racine
+  `.github/workflows/test.yml` → `ci/run.sh test` → `cd asciidoc-kernel-plugin
+  && ./gradlew build`.

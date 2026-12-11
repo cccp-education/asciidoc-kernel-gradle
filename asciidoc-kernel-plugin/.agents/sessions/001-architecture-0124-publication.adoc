@@ -1,0 +1,73 @@
+= Session 001 — Architecture 0124 + publication `0.1.0` (N1)
+
+:date: 2026-12-11
+:statut: CLÔTURÉE
+:epic: ASCIIDOC-KERNEL (US-7 partiel) + adoption hyperframes (US-5 / HF-AK-1)
+
+== Mission
+
+Deux demandes pilote :
+
+. **« Prochaine étape : US-5 adoption hyperframes (reader derrière un port,
+   défaut asciidoctorj, opt-in asciidoc-kmp). »**
+. **« Il y a un problème avec le repo `cccp-education/asciidoc-kernel-gradle` :
+   tu n'as pas suivi l'architecture article 0124, corrige cela en ajoutant ce
+   qu'il manque. »**
+
+== 1. Architecture 0124 — racine conteneur + build indépendant
+
+Le dépôt était **plat** : le build Gradle (`settings.gradle.kts`,
+`build.gradle.kts`, `src/`, `gradlew`, `.agents/`) vivait à la racine du dépôt.
+L'article 0124 impose une **racine consommateur/conteneur** et un **build
+indépendant** dans `{name}-plugin/`.
+
+Correction (les fichiers sont déplacés, l'historique Git est conservé via le
+`.git` remonté à la racine du dépôt) :
+
+[cols="2,3", options="header"]
+|===
+| Niveau | Contenu
+| Racine (`asciidoc-kernel-gradle/`)
+| `settings.gradle.kts` (`rootProject.name = "asciidoc-kernel-gradle"`, canal),
+  `build.gradle.kts` (conteneur, zéro logique), `gradlew` + `gradle/wrapper/`,
+  `ci/run.sh` (délègue au sous-build), `.github/workflows/test.yml`,
+  `.gitignore`, `.editorconfig`, `LICENSE`, `README.md`
+| `asciidoc-kernel-plugin/`
+| Build **autonome** : `gradlew`, `settings.gradle.kts`
+  (`rootProject.name = "asciidoc-kernel"`), `build.gradle.kts`,
+  `gradle/libs.versions.toml`, `src/`, `.agents/`, `AGENT.adoc`, `BACKLOG.adoc`,
+  `README.md`, `LICENSE`
+|===
+
+`ci/run.sh` racine fait `cd asciidoc-kernel-plugin && ./gradlew build` ; l'action
+`verify-gradle-wrapper` découvre le wrapper du sous-dossier (mode discovery).
+`./gradlew help` à la racine et `compileKotlin`/`compileTestKotlin` dans le
+sous-build sont VERTS.
+
+== 2. Publication `0.1.0` (prérequis de l'adoption US-5)
+
+`asciidoc-kernel:0.1.0` publié **Maven Central** (nmcp `AUTOMATIC`, bundle
+`faacb4ce-a9e5-4cd4-937c-d4187f6a224f`). La garde Sonatype 130791 refusait l'org
+racine : ajout `publishingConventions { website; vcsUrl }` = dépôt exact
+(`https://github.com/cccp-education/asciidoc-kernel-gradle`).
+
+== 3. US-5 / HF-AK-1 côté consommateur (hyperframes)
+
+Le seam de lecture est livré dans `hyperframes-gradle` (session 067) :
+`AsciiDocReader` (port) + `KernelAsciiDocReader` sur `AsciiDocEngine`,
+sélection `asciidoctorj` (défaut) / `asciidoc-kmp` (`-Pasciidoc.engine=kmp`).
+Détail : `hyperframes-gradle/hyperframes-plugin/.agents/sessions/067-hf-ak-1-asciidoc-reader.adoc`.
+
+== Preuves
+
+* `asciidoc-kernel-gradle/./gradlew help` VERT (racine conteneur).
+* `asciidoc-kernel-plugin/./gradlew compileKotlin compileTestKotlin` VERT.
+* Publication Central : bundle `faacb4ce-a9e5-4cd4-937c-d4187f6a224f` (AUTOMATIC).
+* Hyperframes : compiles 3 source sets VERTS + `AsciiDocReaderTest` 7/7.
+
+== Reste
+
+* MEM-AK-1/MEM-AK-2 : catalogue/BOM MEMPHIS `0.0.177` déclare `asciidoc-kernel`
+  0.1.0 (suivi workspace-bom).
+* US-5 HF-AK-2→4 (remplacement des parseurs source restants, parité, nettoyage).
+* US-6 adoption document ; US-8 préprocesseur KMP.

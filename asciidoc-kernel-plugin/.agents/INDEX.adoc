@@ -1,0 +1,31 @@
+= INDEX — AsciiDoc Kernel (N1)
+
+_Derniere mise a jour_ : 2026-12-11 — Session **001** — architecture 0124
+(racine conteneur + `asciidoc-kernel-plugin/` build autonome) + publication
+Maven Central `0.1.0` (bundle `faacb4ce`) ; US-5 HF-AK-1 livrée côté
+hyperframes (reader port, défaut `asciidoctorj`, opt-in `asciidoc-kmp`).
+
+== Roadmap
+
+* **ASCIIDOC-KERNEL** 🟡 US-0→US-4 ✅ (S-000) ; US-5 🟡 (HF-AK-1 ✅, HF-AK-2→4
+  à faire côté hyperframes) ; US-6 document ; US-7 release ✅ `0.1.0` Central
+  (catalogue MEMPHIS MEM-AK à suivre) ; US-8 préprocesseur KMP (amont).
+* Voir `BACKLOG.adoc` et `.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.
+
+== Layout (article 0124)
+
+[source,text]
+----
+asciidoc-kernel-gradle/            ← racine conteneur (settings/build/wrapper/ci)
+└── asciidoc-kernel-plugin/        ← BUILT INDÉPENDANT (wrapper/settings/catalogue)
+    ├── src/main/kotlin/asciidoc/kernel/Model.kt
+    ├── src/main/kotlin/asciidoc/kernel/engine/AsciidoctorJEngine.kt
+    ├── src/main/kotlin/asciidoc/kernel/engine/AsciidocKmpEngine.kt
+    ├── src/test/kotlin/asciidoc/kernel/AsciiDocEngineContractTest.kt
+    └── src/test/resources/fixtures/
+----
+
+== DAG
+
+N1 — bibliothèque utilitaire. Consommateurs : `hyperframes` (N2), `document`
+(N2). Publication `education.cccp:asciidoc-kernel:0.1.0` (Maven Central).

@@ -12,3 +12,12 @@
 * À partir de la session S-001 : tests délégués au CI (`test`).
 
 * CI `Test` `48812355083` ✅ (build + ktlint + 4 tests).
+
+== Session 001
+
+* Aucun test du noyau modifié (architecture + publication).
+* Preuve : `./gradlew help` racine (conteneur) VERT ; `compileKotlin`
+  `compileTestKotlin` du sous-build VERTS.
+* Le test de consommation du seam est côté `hyperframes-gradle`
+  (`AsciiDocReaderTest`, 7/7 : sélection d'engine + mapping des scènes sur les
+  deux moteurs).
