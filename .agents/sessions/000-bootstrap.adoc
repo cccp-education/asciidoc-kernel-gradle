@@ -39,3 +39,5 @@
 
 US-5 hyperframes (adoption reader), US-6 document, US-7 release `0.1.0` +
 catalogue MEMPHIS, US-8 préprocesseur KMP.
+
+* Preuve CI : `Test` `48812355083` ✅ (build + ktlint + 4 tests de contrat).
