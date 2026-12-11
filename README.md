@@ -51,7 +51,7 @@ AsciiDocSource ──▶ AsciiDocEngine ──▶ AsciiDocResult
                      ▲
         ┌────────────┴────────────┐
  AsciidoctorJEngine         AsciidocKmpEngine
- (reference)                (ASG, asciidoc-kmp 0.1.5)
+ (reference)                (ASG, asciidoc-kmp 0.2.0)
 ```
 
 ## Public API
@@ -102,6 +102,6 @@ and locations; inline rendering stays engine-specific.
 - `0.1.0` published on Maven Central.
 - US-5 (hyperframes adoption): `HF-AK-1` delivered — the consumer selects
   `asciidoctorj` (default) or `asciidoc-kmp` behind its own `AsciiDocReader` port.
-- `asciidoc-kmp 0.1.5` does **not** publish the line-based preprocessor yet
-  (it is on `develop`); the adapter resolves `include::` by parsing/splicing and
-  does not claim `leveloffset`/tags/conditionals yet (US-8).
+- Since `asciidoc-kmp 0.2.0` the adapter reads through the parser's line-based
+  preprocessor (`ParseOptions`): `include::` with `leveloffset`, tags, `lines`
+  and `indent`, and `ifdef`/`ifndef`/`ifeval` are handled as in Asciidoctor (US-8).
