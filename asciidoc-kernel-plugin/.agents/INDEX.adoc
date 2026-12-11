@@ -9,9 +9,9 @@ hyperframes (reader port, défaut `asciidoctorj`, opt-in `asciidoc-kmp`).
 
 == Roadmap
 
-* **ASCIIDOC-KERNEL** 🟡 US-0→US-4 ✅ (S-000) ; US-5 🟡 (HF-AK-1 ✅, HF-AK-2→4
-  à faire côté hyperframes) ; US-6 document ; US-7 release ✅ `0.1.0` Central
-  (catalogue MEMPHIS MEM-AK à suivre) ; US-8 préprocesseur KMP (amont).
+* **ASCIIDOC-KERNEL** 🟡 US-0→US-5 ✅ (S-000/S-067/S-068, hyperframes 0.0.18/0.0.19) ;
+  US-7 ✅ (`0.1.0`/`0.1.1` Central + catalogue MEMPHIS 0.0.177/0.0.178) ;
+  reste **US-6** adoption `document`, **US-8** préprocesseur KMP (amont).
 * Voir `BACKLOG.adoc` et `.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.
 
 == Layout (article 0124)

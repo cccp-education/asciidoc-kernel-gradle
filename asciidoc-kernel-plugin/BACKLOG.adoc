@@ -18,7 +18,7 @@ AsciiDoc.
 | US-2 | Adapter `AsciidoctorJEngine` (AST, sourcemap, metadata) | 3 | ✅ S-000
 | US-3 | Adapter `AsciidocKmpEngine` (ASG, includes par splice) | 3 | ✅ S-000
 | US-4 | Suite de contrat (fixture + 5 decks réels) | 3 | ✅ S-000
-| US-5 | Adoption `hyperframes` (reader port, parseurs maison remplacés) | 5 | 🟡 HF-AK-1 ✅ S-067 (hyperframes) ; HF-AK-2→4
+| US-5 | Adoption `hyperframes` (reader port, parseurs maison remplacés) | 5 | ✅ S-067/S-068 (HF-AK-1→4) ; release hyperframes 0.0.18/0.0.19
 | US-6 | Adoption `document` (diagnostics/structure, renderer inchangé) | 3 | 🟡 À FAIRE
 | US-7 | Release (Central) + catalogue MEMPHIS + consommateurs | 2 | ✅ `0.1.0` S-001 (bundle `faacb4ce`) puis `0.1.1` S-002 (bundle `e995903b`, POM importe le BOM) ; catalogue MEMPHIS `0.0.177`/`0.0.178` ; consommateur hyperframes `0.0.18`/`0.0.19`
 | US-8 | Préprocesseur KMP (includes/leveloffset/tags/conditionnels) quand publié | 3 | 🟡 À FAIRE (amont)
