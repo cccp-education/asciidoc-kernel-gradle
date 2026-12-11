@@ -1,0 +1,41 @@
+= Session 000 — Bootstrap AsciiDoc Kernel (N1)
+
+:date: 2026-12-11
+:statut: CLÔTURÉE
+
+== Livré
+
+* Nouveau borough N1 `asciidoc-kernel-gradle/asciidoc-kernel-plugin/`
+  (architecture 0124, wrapper autonome, conventions 0.0.28, Kotlin 2.5.0,
+  catalogue `0.0.176`).
+* Modèle neutre `asciidoc.kernel.*` : document, sections, paragraphes,
+  listings/literals, listes, descriptions, tables, admonitions, containers,
+  images, breaks, commentaires, inconnus ; inlines ; `BlockMetadata`
+  (style/id/roles/options/title/named) ; `SourceLocation` ; diagnostics.
+* Port `AsciiDocEngine` (`id`, `capabilities`, `read`) + resolver + capabilities.
+* Adapter `AsciidoctorJEngine` : AST AsciidoctorJ → modèle, `sourcemap`,
+  metadata (rôles/options/style default filtrés), locations (stdin normalisé).
+* Adapter `AsciidocKmpEngine` : ASG → modèle, includes par parsing/splice
+  récursif (le préprocesseur amont n'est pas publié en 0.1.5).
+* Contrat `AsciiDocEngineContractTest` : fixture + 5 decks réels ; 4/4 PASS
+  en bootstrap local.
+
+== Constats importants
+
+* `asciidoc-kmp:0.1.5` (Central) **n'expose pas** `Preprocessor` /
+  `PreprocessedLine` : le préprocesseur ligne-à-ligne est sur `develop`, pas
+  dans l'artefact. US-8 conditionnée à une release amont.
+* `asciidoc-kmp` 0.1.5 expose bien l'ASG, les métadonnées, les inlines, les
+  tables, les listes et les includes non résolus.
+* Kotlin 2.5.0 aligné workspace (conventions 0.0.28, catalogue 0.0.176).
+
+== Preuves
+
+* `./gradlew compileKotlin compileTestKotlin` VERT.
+* `./gradlew test` : 4 tests, 0 échec (bootstrap local, avant CI).
+* Structure identique sur le fixture entre les deux moteurs.
+
+== Suite
+
+US-5 hyperframes (adoption reader), US-6 document, US-7 release `0.1.0` +
+catalogue MEMPHIS, US-8 préprocesseur KMP.

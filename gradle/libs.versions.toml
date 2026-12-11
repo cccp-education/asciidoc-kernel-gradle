@@ -1,0 +1,15 @@
+[versions]
+kotlin = "2.5.0"
+asciidoctorj = "3.0.1"
+asciidoc-parser = "0.1.5"
+junit-platform = "1.14.3"
+assertj = "3.25.3"
+
+[libraries]
+asciidoctorj = { module = "org.asciidoctor:asciidoctorj", version.ref = "asciidoctorj" }
+asciidoc-parser = { module = "org.markup-poet:asciidoc-parser", version.ref = "asciidoc-parser" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher", version.ref = "junit-platform" }
+assertj = { module = "org.assertj:assertj-core", version.ref = "assertj" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }

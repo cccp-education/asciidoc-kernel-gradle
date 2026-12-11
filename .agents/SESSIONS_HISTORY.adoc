@@ -1,0 +1,6 @@
+= Historique — AsciiDoc Kernel (N1)
+
+|===
+| # | Date | Type | Sujet | Score
+| 000 | 2026-12-11 | bootstrap | **S-000 — kernel neutre + adapters + contrat** : modèle/ports/resolver, `AsciidoctorJEngine`, `AsciidocKmpEngine`, fixture + 5 decks réels ; 4 tests bootstrap 0 échec. API publique neutre (aucun type moteur). Constat : `asciidoc-kmp 0.1.5` sans préprocesseur. | 9/10 |
+|===

@@ -1,0 +1,33 @@
+= AsciiDoc kernel fixture
+
+== Section
+
+A paragraph with *bold* and a {missing-attribute} reference.
+
+[NOTE.speaker,role="aside"]
+--
+The speaker explains the scene.
+--
+
+[.hyperframes-background]
+----
+file=bg.png
+opacity=0.4
+----
+
+[source,kotlin]
+----
+// a comment
+val answer = 42
+----
+
+[%step]
+* first
+* second
+
+|===
+| Name | Value
+| a | 1
+|===
+
+include::included.adoc[]

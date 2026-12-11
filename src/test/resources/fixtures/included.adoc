@@ -1,0 +1,5 @@
+Included paragraph from another file.
+
+== Included section
+
+Included body.

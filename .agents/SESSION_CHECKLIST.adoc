@@ -1,0 +1,16 @@
+= Checklist — AsciiDoc Kernel
+
+== Fin de session
+
+. Compiler (`compileKotlin`, `compileTestKotlin`) localement.
+. Pousser ; le CI exécute `test`.
+. Rapport `.agents/sessions/{N}-{sujet}.adoc`.
+. Mettre à jour `PROMPT_REPRISE.adoc`, `INDEX.adoc`, `SESSIONS_HISTORY.adoc`,
+   `BACKLOG.adoc`, `TEST_COVERAGE_ANALYSIS.adoc`.
+. Vérifier `git status` et zéro secret.
+
+== Ouverture
+
+. Lire `AGENT.adoc`, `.agents/PROMPT_REPRISE.adoc`, `.agents/INDEX.adoc`,
+   `.agents/BACKLOG.adoc`, `.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.
+. `git status` + `./gradlew tasks`.

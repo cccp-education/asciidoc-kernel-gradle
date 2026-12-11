@@ -1,0 +1,7 @@
+= Procédure de session — AsciiDoc Kernel
+
+1. Lire la gouvernance (`AGENT.adoc`, `.agents/`).
+2. `git status` ; compiler (`./gradlew compileKotlin compileTestKotlin`).
+3. Une US à la fois, baby-step DDD/TDD (tests en CI sauf bootstrap).
+4. Consigner les preuves (compile, CI, tests de contrat).
+5. Clôture : rapport + PROMPT_REPRISE + INDEX + SESSIONS_HISTORY + BACKLOG.

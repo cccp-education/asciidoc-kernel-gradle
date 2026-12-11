@@ -1,0 +1,337 @@
+package asciidoc.kernel.engine
+
+import asciidoc.kernel.AsciiDocAdmonition
+import asciidoc.kernel.AsciiDocBlock
+import asciidoc.kernel.AsciiDocBreak
+import asciidoc.kernel.AsciiDocCapability
+import asciidoc.kernel.AsciiDocComment
+import asciidoc.kernel.AsciiDocContainer
+import asciidoc.kernel.AsciiDocDescriptionList
+import asciidoc.kernel.AsciiDocDiagnostic
+import asciidoc.kernel.AsciiDocDiagnosticSeverity
+import asciidoc.kernel.AsciiDocDocument
+import asciidoc.kernel.AsciiDocEngine
+import asciidoc.kernel.AsciiDocEngineException
+import asciidoc.kernel.AsciiDocImage
+import asciidoc.kernel.AsciiDocInline
+import asciidoc.kernel.AsciiDocList
+import asciidoc.kernel.AsciiDocListing
+import asciidoc.kernel.AsciiDocLiteral
+import asciidoc.kernel.AsciiDocParagraph
+import asciidoc.kernel.AsciiDocReadOptions
+import asciidoc.kernel.AsciiDocResult
+import asciidoc.kernel.AsciiDocSection
+import asciidoc.kernel.AsciiDocSource
+import asciidoc.kernel.AsciiDocTable
+import asciidoc.kernel.AsciiDocUnknownBlock
+import asciidoc.kernel.BlockMetadata
+import asciidoc.kernel.InlineLineBreak
+import asciidoc.kernel.InlineLink
+import asciidoc.kernel.InlineMacro
+import asciidoc.kernel.InlineRef
+import asciidoc.kernel.InlineSpan
+import asciidoc.kernel.InlineText
+import asciidoc.kernel.SourceLocation
+import org.markup.poet.asciidoc.asg.AsgDocument
+import org.markup.poet.asciidoc.asg.Block
+import org.markup.poet.asciidoc.asg.BlockMacro
+import org.markup.poet.asciidoc.asg.BlockMacroName
+import org.markup.poet.asciidoc.asg.BreakBlock
+import org.markup.poet.asciidoc.asg.CommentBlock
+import org.markup.poet.asciidoc.asg.ConditionalBlock
+import org.markup.poet.asciidoc.asg.DListBlock
+import org.markup.poet.asciidoc.asg.DiscreteHeading
+import org.markup.poet.asciidoc.asg.IncludeBlock
+import org.markup.poet.asciidoc.asg.Inline
+import org.markup.poet.asciidoc.asg.InlineMacro as AsgInlineMacro
+import org.markup.poet.asciidoc.asg.InlineRef as AsgInlineRef
+import org.markup.poet.asciidoc.asg.InlineSpan as AsgInlineSpan
+import org.markup.poet.asciidoc.asg.InlineText as AsgInlineText
+import org.markup.poet.asciidoc.asg.LeafBlock
+import org.markup.poet.asciidoc.asg.LeafBlockName
+import org.markup.poet.asciidoc.asg.ListBlock
+import org.markup.poet.asciidoc.asg.ListVariant
+import org.markup.poet.asciidoc.asg.Location
+import org.markup.poet.asciidoc.asg.ParentBlock
+import org.markup.poet.asciidoc.asg.ParentBlockName
+import org.markup.poet.asciidoc.asg.RawBlock
+import org.markup.poet.asciidoc.asg.SectionBlock
+import org.markup.poet.asciidoc.asg.TableBlock
+import org.markup.poet.asciidoc.asg.plainText
+import org.markup.poet.asciidoc.parser.DefaultAsciidocParser
+import java.io.File
+
+/**
+ * asciidoc-kmp adapter (N2).
+ *
+ * The published `asciidoc-parser:0.1.5` exposes the ASG parser but **not** the
+ * line-based preprocessor (it is on `develop`, not in the released artifact).
+ * This adapter therefore resolves `include::` itself by parsing the included
+ * file and splicing its blocks, keeping the included path on the locations.
+ * Level offsets/tags/conditionals remain an asciidoc-kmp release gap, tracked
+ * in the cadrage; AsciidoctorJ stays the reference for those.
+ */
+class AsciidocKmpEngine : AsciiDocEngine {
+    override val id: String = "asciidoc-kmp"
+
+    override val capabilities: Set<AsciiDocCapability> =
+        setOf(
+            AsciiDocCapability.READER,
+            AsciiDocCapability.INCLUDES,
+            AsciiDocCapability.SOURCE_LOCATIONS,
+        )
+
+    override fun read(
+        source: AsciiDocSource,
+        options: AsciiDocReadOptions,
+    ): AsciiDocResult {
+        val parsed =
+            try {
+                DefaultAsciidocParser().parse(source.text)
+            } catch (e: Exception) {
+                throw AsciiDocEngineException("asciidoc-kmp parser failed on ${source.path}", e)
+            }
+        val context = Context(options, source.baseDir)
+        val document =
+            AsciiDocDocument(
+                title = parsed.document.header?.title?.let { plainText(it) },
+                authors = parsed.document.header?.authors?.map { it.fullname }.orEmpty(),
+                attributes = parsed.document.attributes,
+                blocks = mapBlocks(parsed.document.blocks, source.path, context, 0),
+            )
+        val diagnostics =
+            parsed.errors.map {
+                AsciiDocDiagnostic(AsciiDocDiagnosticSeverity.ERROR, SourceLocation(source.path, it.line), it.message)
+            } + parsed.warnings.map {
+                AsciiDocDiagnostic(AsciiDocDiagnosticSeverity.WARNING, SourceLocation(source.path, it.line), it.message)
+            }
+        return AsciiDocResult(document, diagnostics)
+    }
+
+    private fun mapBlocks(
+        blocks: List<Block>,
+        path: String,
+        context: Context,
+        depth: Int,
+    ): List<AsciiDocBlock> =
+        blocks.flatMap { block ->
+            if (block is IncludeBlock) {
+                mapInclude(block, context, depth)
+            } else {
+                listOf(mapBlock(block, path, context, depth))
+            }
+        }
+
+    private fun mapInclude(
+        block: IncludeBlock,
+        context: Context,
+        depth: Int,
+    ): List<AsciiDocBlock> {
+        val location = SourceLocation(block.path, block.location?.start?.line ?: 1)
+        if (depth >= MAX_INCLUDE_DEPTH) {
+            return listOf(AsciiDocUnknownBlock("include-depth", block.path, null, location))
+        }
+        val text =
+            context.options.includeResolver?.resolve(block.path)
+                ?: context.baseDir?.resolve(block.path)?.takeIf { it.isFile }?.readText()
+        if (text == null) {
+            return listOf(AsciiDocUnknownBlock("include-missing", block.path, null, location))
+        }
+        val included = DefaultAsciidocParser().parse(text)
+        return mapBlocks(included.document.blocks, block.path, context, depth + 1)
+    }
+
+    private fun mapBlock(
+        block: Block,
+        path: String,
+        context: Context,
+        depth: Int,
+    ): AsciiDocBlock =
+        when (block) {
+            is SectionBlock ->
+                AsciiDocSection(
+                    level = block.level,
+                    title = mapInlines(block.title),
+                    blocks = mapBlocks(block.blocks, path, context, depth),
+                    metadata = metadata(block.metadata),
+                    location = location(block.location, path),
+                )
+            is LeafBlock -> mapLeaf(block, path)
+            is ParentBlock -> mapParent(block, path, context, depth)
+            is ListBlock -> mapList(block, path)
+            is DListBlock -> mapDList(block, path, context, depth)
+            is TableBlock -> mapTable(block, path)
+            is BlockMacro ->
+                if (block.name == BlockMacroName.IMAGE) {
+                    AsciiDocImage(
+                        target = block.target.orEmpty(),
+                        attributes = metadata(block.metadata)?.named.orEmpty(),
+                        metadata = metadata(block.metadata),
+                        location = location(block.location, path),
+                    )
+                } else {
+                    AsciiDocUnknownBlock(
+                        name = "macro:${block.name.asgName}",
+                        text = block.target.orEmpty(),
+                        metadata = metadata(block.metadata),
+                        location = location(block.location, path),
+                    )
+                }
+            is BreakBlock -> AsciiDocBreak(block.variant.asgName, null, location(block.location, path))
+            is DiscreteHeading ->
+                AsciiDocSection(
+                    level = block.level,
+                    title = mapInlines(block.title),
+                    blocks = emptyList(),
+                    metadata = metadata(block.metadata),
+                    location = location(block.location, path),
+                )
+            is CommentBlock -> AsciiDocComment(block.text, location(block.location, path))
+            is ConditionalBlock ->
+                AsciiDocContainer(
+                    kind = "conditional:${block.variant.name.lowercase()}",
+                    blocks = mapBlocks(block.blocks + block.elseBlocks, path, context, depth),
+                    location = location(block.location, path),
+                )
+            is RawBlock -> AsciiDocUnknownBlock("raw:${block.format}", block.content, null, location(block.location, path))
+            is IncludeBlock -> AsciiDocUnknownBlock("include-unresolved", block.path, null, location(block.location, path))
+            else ->
+                AsciiDocUnknownBlock(
+                    name = block::class.simpleName ?: "unknown",
+                    text = "",
+                    location = location(block.location, path),
+                )
+        }
+
+    private fun mapLeaf(
+        block: LeafBlock,
+        path: String,
+    ): AsciiDocBlock {
+        val meta = metadata(block.metadata)
+        val location = location(block.location, path)
+        return when (block.name) {
+            LeafBlockName.PARAGRAPH -> AsciiDocParagraph(mapInlines(block.inlines), meta, location)
+            LeafBlockName.LISTING -> {
+                val language =
+                    block.metadata?.positional
+                        ?.takeIf { it.firstOrNull() == "source" }
+                        ?.getOrNull(1)
+                        ?: block.metadata?.positional?.takeIf { it.size == 1 && it.first() !in BUILT_IN_STYLES }?.first()
+                AsciiDocListing(plainText(block.inlines), language, meta, location)
+            }
+            LeafBlockName.LITERAL, LeafBlockName.PASS, LeafBlockName.STEM, LeafBlockName.VERSE ->
+                AsciiDocLiteral(plainText(block.inlines), meta, location)
+        }
+    }
+
+    private fun mapParent(
+        block: ParentBlock,
+        path: String,
+        context: Context,
+        depth: Int,
+    ): AsciiDocBlock {
+        val meta = metadata(block.metadata)
+        val location = location(block.location, path)
+        val children = mapBlocks(block.blocks, path, context, depth)
+        return when (block.name) {
+            ParentBlockName.ADMONITION -> AsciiDocAdmonition(block.variant ?: "NOTE", children, meta?.copy(style = null), location)
+            ParentBlockName.OPEN -> AsciiDocContainer("open", children, meta, location)
+            ParentBlockName.EXAMPLE -> AsciiDocContainer("example", children, meta, location)
+            ParentBlockName.SIDEBAR -> AsciiDocContainer("sidebar", children, meta, location)
+            ParentBlockName.QUOTE -> AsciiDocContainer("quote", children, meta, location)
+        }
+    }
+
+    private fun mapList(
+        block: ListBlock,
+        path: String,
+    ): AsciiDocBlock =
+        AsciiDocList(
+            ordered = block.variant == ListVariant.ORDERED,
+            items = block.items.map { mapInlines(it.principal) },
+            metadata = metadata(block.metadata),
+            location = location(block.location, path),
+        )
+
+    private fun mapDList(
+        block: DListBlock,
+        path: String,
+        context: Context,
+        depth: Int,
+    ): AsciiDocBlock =
+        AsciiDocDescriptionList(
+            items =
+                block.items.map { item ->
+                    AsciiDocDescriptionList.Item(
+                        terms = item.terms.map { mapInlines(it) },
+                        description = mapInlines(item.principal),
+                        blocks = mapBlocks(item.blocks, path, context, depth),
+                    )
+                },
+            metadata = metadata(block.metadata),
+            location = location(block.location, path),
+        )
+
+    private fun mapTable(
+        block: TableBlock,
+        path: String,
+    ): AsciiDocBlock =
+        AsciiDocTable(
+            header = block.header?.cells?.map { mapInlines(it.inlines) }.orEmpty(),
+            rows = block.rows.map { row -> row.cells.map { mapInlines(it.inlines) } },
+            metadata = metadata(block.metadata),
+            location = location(block.location, path),
+        )
+
+    private fun mapInlines(inlines: List<Inline>): List<AsciiDocInline> =
+        inlines.map { inline ->
+            when (inline) {
+                is AsgInlineText -> InlineText(inline.value)
+                is AsgInlineSpan -> InlineSpan(inline.variant.asgName, mapInlines(inline.inlines))
+                is AsgInlineRef ->
+                    if (inline.variant.asgName == "xref") {
+                        InlineRef(inline.target, mapInlines(inline.inlines))
+                    } else {
+                        InlineLink(inline.target, mapInlines(inline.inlines))
+                    }
+                is AsgInlineMacro -> InlineMacro(inline.name, inline.target, inline.named)
+                else -> {
+                    val text = plainText(listOf(inline))
+                    if (text == "\n") InlineLineBreak else InlineText(text)
+                }
+            }
+        }
+
+    private fun metadata(metadata: org.markup.poet.asciidoc.asg.BlockMetadata?): BlockMetadata? {
+        if (metadata == null) return null
+        val namedRoles =
+            (metadata.named["role"] ?: metadata.named["roles"])
+                ?.split(',', ' ')
+                ?.map { it.trim() }
+                ?.filter { it.isNotEmpty() }
+                .orEmpty()
+        return BlockMetadata(
+            style = metadata.positional.firstOrNull(),
+            id = metadata.id,
+            roles = (metadata.roles + namedRoles).distinct(),
+            options = metadata.options,
+            title = metadata.title?.let { plainText(it) },
+            named = metadata.named,
+        )
+    }
+
+    private fun location(
+        location: Location?,
+        path: String,
+    ): SourceLocation? = location?.let { SourceLocation(path, it.start.line) }
+
+    private class Context(
+        val options: AsciiDocReadOptions,
+        val baseDir: File?,
+    )
+
+    private companion object {
+        const val MAX_INCLUDE_DEPTH = 32
+        val BUILT_IN_STYLES = setOf("source", "listing", "literal", "verse", "quote", "pass", "stem", "example", "sidebar")
+    }
+}

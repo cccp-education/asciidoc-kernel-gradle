@@ -1,0 +1,48 @@
+= AGENT — AsciiDoc Kernel (N1)
+
+== Identité
+
+* **Borough** : AsciiDoc Kernel 🧩
+* **Chemin** : `foundry/public/asciidoc-kernel-gradle/asciidoc-kernel-plugin/`
+* **DAG** : N1 — bibliothèque utilitaire pure (modèle neutre + ports), sans plugin Gradle.
+* **Licence** : Apache 2.0.
+* **Artefact** : `education.cccp:asciidoc-kernel` (version initiale `0.1.0`, publication Central/Portal à faire).
+
+== Rôle
+
+Fournir un **contrat de lecture AsciiDoc neutre** permettant de basculer
+d'implémentation comme `video-kernel` bascule d'engine vidéo :
+
+* modèle neutre : document, blocs, inlines, métadonnées de bloc, locations ;
+* ports : `AsciiDocEngine`, `AsciiDocEngineResolver` ;
+* adapters N2 : `AsciidoctorJEngine` (référence) et `AsciidocKmpEngine` ;
+* suite de contrat partagée (`AsciiDocEngineContractTest`).
+
+Le noyau ne dépend d'aucun type Asciidoctor/KMP dans son API publique. Les
+moteurs restent des détails d'implémentation (`implementation`).
+
+== Règles absolues
+
+* **Local = Build, Tests = CI** : compilation locale autorisée ; les tests
+  tournent en CI. Exception de bootstrap : les tests du module ont été exécutés
+  localement lors de la création (aucun dépôt CI/remote n'existe encore), et
+  sont consignés dans le rapport de session.
+* Zéro Python ; code/tests/features en anglais.
+* Ne jamais exposer `org.asciidoctor.*` ou `org.markup.poet.*` dans l'API
+  publique : seuls les types `asciidoc.kernel.*` sont contractuels.
+* Un moteur qui ne déclare pas une capacité doit être **refusé explicitement**
+  par le resolver, jamais dégradé silencieusement.
+* Ne pas élargir le contrat sans fixture + test de contrat.
+* `asciidoc-kmp 0.1.5` publié **n'inclut pas** le préprocesseur ligne-à-ligne
+  (présent sur `develop`) : l'adapter résout les includes lui-même ; les
+  `leveloffset`/tags/conditionnels restent une dette à lever quand une release
+  les exposera.
+* Tout move de version Kotlin est aligné sur le workspace (`2.5.0`).
+* Aucun secret commité.
+
+== Conventions
+
+* Build autonome (article 0124) avec wrapper propre.
+* `education.cccp.build.publishing` + `education.cccp.build.lint` 0.0.28.
+* Catalogue/BOM `workspace-catalog:0.0.176`.
+* Tests JUnit 5 + AssertJ ; BDD possible pour les scénarios d'adoption.

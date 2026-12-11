@@ -1,0 +1,46 @@
+= Backlog — AsciiDoc Kernel (N1)
+
+:description: Contrat de lecture AsciiDoc neutre (modèle + ports + adapters)
+:toc: left
+:toclevels: 3
+
+== 🟡 EPIC ASCIIDOC-KERNEL — reader neutre + bascule d'engine
+
+*Cadrage* : `.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.
+*Modèle* : `video-kernel` (`VideoEngine`/`SegmentSource`/resolver) transposé à
+AsciiDoc.
+
+[cols="1,4,1,2", options="header"]
+|===
+| US | Description | Pts | Statut
+| US-0 | Cadrage (topologie, risque, contrat) | 1 | ✅ S-000
+| US-1 | Modèle neutre + `AsciiDocEngine` + resolver + capabilities | 3 | ✅ S-000
+| US-2 | Adapter `AsciidoctorJEngine` (AST, sourcemap, metadata) | 3 | ✅ S-000
+| US-3 | Adapter `AsciidocKmpEngine` (ASG, includes par splice) | 3 | ✅ S-000
+| US-4 | Suite de contrat (fixture + 5 decks réels) | 3 | ✅ S-000
+| US-5 | Adoption `hyperframes` (reader port, parseurs maison remplacés) | 5 | 🟡 À FAIRE
+| US-6 | Adoption `document` (diagnostics/structure, renderer inchangé) | 3 | 🟡 À FAIRE
+| US-7 | Release `0.1.0` (Central + Portal) + catalogue MEMPHIS + consommateurs | 2 | 🟡 À FAIRE
+| US-8 | Préprocesseur KMP (includes/leveloffset/tags/conditionnels) quand publié | 3 | 🟡 À FAIRE (amont)
+| *Total* | | *23* |
+|===
+
+== Décisions structurantes
+
+* **API publique neutre** : seuls `asciidoc.kernel.*` sont contractuels.
+  `org.asciidoctor.*` et `org.markup.poet.*` restent `implementation`.
+* **Capabilities** : `READER`, `INCLUDES`, `SOURCE_LOCATIONS` aujourd'hui ;
+  `HTML`/`PDF`/`EPUB` réservés aux futurs renderers. Le resolver échoue
+  explicitement sur une capacité absente.
+* **Défaut** : `asciidoctorj` tant que la parité complète (inline, préprocesseur,
+  extensions) n'est pas prouvée. `asciidoc-kmp` s'active par id.
+* **Includes KMP** : résolution par parsing/splice récursif dans l'adapter
+  (le préprocesseur amont n'est pas dans `0.1.5`).
+* **Renderer hors v1** : `document` garde AsciidoctorJ pour PDF/EPUB.
+
+== Dette / vigilance
+
+* `asciidoc-kmp 0.1.5` ne publie pas le préprocesseur ligne-à-ligne ; US-8
+  conditionnée à une release amont (0.1.6+).
+* Parité inline non comparée dans le contrat v1 (structure/meta/locations).
+* Publication `0.1.0` non faite ; pas de consommation avant US-7.

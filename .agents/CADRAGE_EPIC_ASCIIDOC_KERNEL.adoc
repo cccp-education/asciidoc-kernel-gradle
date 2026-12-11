@@ -1,0 +1,95 @@
+= Cadrage — EPIC ASCIIDOC-KERNEL (N1 engine-neutral reader)
+
+:date: 2026-12-11
+:statut: CADRÉ + US-1→US-4 LIVRÉES (bootstrap)
+:epic: ASCIIDOC-KERNEL
+:portee: N1 `asciidoc-kernel-gradle` (modèle + ports) ; adapters N2 ; consommateurs hyperframes/document
+
+== Contexte
+
+Demande pilote : aligner le workspace sur Kotlin 2.5.0 puis évaluer
+`asciidoc-kmp` comme parser AsciiDoc, avec un **contrat permettant de switcher
+d'implémentation** sur le modèle de `video-kernel` (`VideoEngine`,
+`SegmentSource`, `VideoOutcome`, resolver/factory).
+
+Constat (projet asciidoc-kmp, issue `cccp-education/hyperframes-gradle#1`) :
+depuis août 2026 le projet a livré ASG, locations, métadonnées de bloc,
+includes/conditionnels, HTML renderer, TCK 48/48 (snapshot). Le préprocesseur
+ligne-à-ligne et les locations par ligne sont sur `develop` mais **absents de
+l'artefact publié `0.1.5`**.
+
+== Audit
+
+* `hyperframes-gradle` lit le source AsciiDoc par des parseurs maison
+  (`SpeakerNotesExtractor`, `SoundBlockParser`, `BackgroundImageParser`,
+  chapitrage) puis post-traite le HTML Asciidoctor
+  (`HyperframesHtmlProcessor`). Le DSL repose sur des rôles/options
+  (`[NOTE.speaker]`, `[.hyperframes-*]`, `[%step]`) et des includes.
+* `document-gradle` dépend d'AsciidoctorJ pour le rendu (HTML/PDF/EPUB) et la
+  validation ; un reader neutre peut être partagé sans toucher au renderer.
+* `asciidoc-kmp 0.1.5` (Maven Central) expose `DefaultAsciidocParser`, l'ASG,
+  les métadonnées, les inlines, les tables, les listes et les includes
+  **non résolus**. Le préprocesseur n'est pas dans le jar.
+* Première preuve locale : les deux moteurs produisent la **même structure
+  normalisée** sur un fixture (sections, admonition + rôles, open block
+  `hyperframes-background`, `[source,kotlin]`, liste `%step`, table, include)
+  et lisent les **5 decks réels** `office/slides/misc` (test skip-gardé en CI).
+
+== Décisions
+
+. **N1 `asciidoc-kernel`** : modèle neutre + ports + resolver, pas de Gradle,
+   pas de types moteur dans l'API publique (pattern `video-kernel`).
+. **Modèle** inspiré de l'ASG officiel : sections, blocs, inlines,
+   `BlockMetadata` (style/id/roles/options/title/named), `SourceLocation`.
+. **Ports** : `AsciiDocEngine` (`id`, `capabilities`, `read`) + resolver qui
+   refuse une capacité non déclarée (`READER`/`INCLUDES`/`SOURCE_LOCATIONS`,
+   `HTML`/`PDF`/`EPUB` pour les futurs renderers).
+. **Deux adapters** : `AsciidoctorJEngine` (référence) et `AsciidocKmpEngine`.
+. **Le renderer reste hors du contrat v1** : AsciidoctorJ garde PDF/EPUB ;
+   asciidoc-kmp ne déclare pas ces capacités. Aucun swap de renderer.
+. **Includes** : l'adapter KMP résout `include::` par parsing/splice récursif
+   tant que le préprocesseur n'est pas publié ; `leveloffset`/tags/conditionnels
+   restent une dette (US-8).
+. **Tests de contrat** : fixture + 5 decks réels ; comparaison structure/meta
+   normalisée (pas le rendu inline exact).
+. **Version initiale `0.1.0`** ; publication Central/Portal et catalogue
+   MEMPHIS à faire (US-7).
+. **Seuil de factorisation (S-195) atteint** : hyperframes + document = deux
+   consommateurs du reader. Le noyau est donc N1, pas un module local.
+
+== Découpage US
+
+[cols="1,4,1,2", options="header"]
+|===
+| US | Contenu | Pts | Statut
+| US-0 | Ce cadrage + topologie/risques | 1 | ✅ S-000
+| US-1 | Modèle neutre + `AsciiDocEngine` + resolver + capabilities | 3 | ✅ S-000
+| US-2 | Adapter `AsciidoctorJEngine` (AST → modèle, sourcemap) | 3 | ✅ S-000
+| US-3 | Adapter `AsciidocKmpEngine` (ASG → modèle, includes par splice) | 3 | ✅ S-000
+| US-4 | Suite de contrat + fixture + 5 decks réels | 3 | ✅ S-000
+| US-5 | Adoption hyperframes : reader derrière un port, parseurs maison remplacés | 5 | 🟡 À FAIRE (HF)
+| US-6 | Adoption document : reader pour diagnostics/structure, renderer inchangé | 3 | 🟡 À FAIRE (DOC)
+| US-7 | Release `0.1.0` + catalogue MEMPHIS + consommateurs | 2 | 🟡 À FAIRE (MEM)
+| US-8 | Préprocesseur KMP (includes/leveloffset/tags/conditionnels) quand publié | 3 | 🟡 À FAIRE (attente release amont)
+| *Total* | | *23* |
+|===
+
+== Risques
+
+* **`asciidoc-kmp` pré-1.0 / mainteneur unique** : isolé derrière le port ;
+  AsciidoctorJ reste le défaut.
+* **Préprocesseur non publié** : l'adapter KMP ne couvre pas encore
+  `leveloffset`/tags/conditionnels ; ne pas l'utiliser comme unique moteur sur
+  les decks qui en dépendent.
+* **Parité inline** : le contrat v1 compare structure/métadonnées/locations, pas
+  le rendu inline exact ; les renderers restent moteur-spécifiques.
+* **Kotlin 2.5.0** : désormais la version workspace (conventions 0.0.28,
+  catalogue 0.0.176) ; asciidoc-kmp 0.1.5 est compilé en 2.5.0.
+* **Sécurité includes** : le resolver/`baseDir` est injecté par l'appelant ;
+  la politique de safe mode reste côté consommateur.
+
+== Preuves (bootstrap S-000)
+
+* Compile + tests locaux du module : 4 tests de contrat, 0 échec, dont le test
+  des 5 decks réels.
+* Structure identique sur le fixture entre `asciidoctorj` et `asciidoc-kmp`.
