@@ -130,7 +130,7 @@ class AsciidoctorJEngine(
         sourcePath: String,
     ): AsciiDocBlock {
         val context = node.context ?: "block"
-        val text = (node as? Block)?.lines?.joinToString("\n").orEmpty()
+        val text = node.lines?.joinToString("\n").orEmpty()
         val meta = metadata(node)
         val location = location(node, sourcePath)
         return when (context) {
@@ -155,8 +155,9 @@ class AsciidoctorJEngine(
         meta: BlockMetadata?,
         location: SourceLocation?,
     ): AsciiDocBlock {
-        val list = node as? org.asciidoctor.ast.List
-            ?: return AsciiDocUnknownBlock("list", (node as? Block)?.lines?.joinToString("\n").orEmpty(), meta, location)
+        val list =
+            node as? org.asciidoctor.ast.List
+                ?: return AsciiDocUnknownBlock("list", (node as? Block)?.lines?.joinToString("\n").orEmpty(), meta, location)
         val items = list.items.map { item -> textToInlines((item as? ListItem)?.text.orEmpty()) }
         return AsciiDocList(ordered, items, meta, location)
     }
@@ -167,14 +168,19 @@ class AsciidoctorJEngine(
         location: SourceLocation?,
         sourcePath: String,
     ): AsciiDocBlock {
-        val list = node as? DescriptionList
-            ?: return AsciiDocUnknownBlock("dlist", (node as? Block)?.lines?.joinToString("\n").orEmpty(), meta, location)
+        val list =
+            node as? DescriptionList
+                ?: return AsciiDocUnknownBlock("dlist", (node as? Block)?.lines?.joinToString("\n").orEmpty(), meta, location)
         val items =
             list.items.map { entry ->
                 AsciiDocDescriptionList.Item(
                     terms = entry.terms.map { textToInlines(it.text.orEmpty()) },
                     description = textToInlines(entry.description?.text.orEmpty()),
-                    blocks = entry.description?.blocks?.mapNotNull { mapNode(it, sourcePath) }.orEmpty(),
+                    blocks =
+                        entry.description
+                            ?.blocks
+                            ?.mapNotNull { mapNode(it, sourcePath) }
+                            .orEmpty(),
                 )
             }
         return AsciiDocDescriptionList(items, meta, location)
@@ -185,8 +191,9 @@ class AsciidoctorJEngine(
         meta: BlockMetadata?,
         location: SourceLocation?,
     ): AsciiDocBlock {
-        val table = node as? Table
-            ?: return AsciiDocUnknownBlock("table", (node as? Block)?.lines?.joinToString("\n").orEmpty(), meta, location)
+        val table =
+            node as? Table
+                ?: return AsciiDocUnknownBlock("table", (node as? Block)?.lines?.joinToString("\n").orEmpty(), meta, location)
         val header = table.header.flatMap { row -> row.cells.map { textToInlines(it.text.orEmpty()) } }
         val rows =
             (table.body + table.footer).map { row ->
@@ -195,8 +202,7 @@ class AsciidoctorJEngine(
         return AsciiDocTable(header, rows, meta, location)
     }
 
-    private fun textToInlines(text: String): List<AsciiDocInline> =
-        if (text.isEmpty()) emptyList() else listOf(InlineText(text))
+    private fun textToInlines(text: String): List<AsciiDocInline> = if (text.isEmpty()) emptyList() else listOf(InlineText(text))
 
     private fun metadata(node: StructuralNode): BlockMetadata? {
         val attributes = stringAttributes(node)
@@ -243,10 +249,8 @@ class AsciidoctorJEngine(
     private fun location(
         node: StructuralNode,
         sourcePath: String,
-    ): SourceLocation? {
-
-        return node.sourceLocation?.let { cursor ->
+    ): SourceLocation? =
+        node.sourceLocation?.let { cursor ->
             SourceLocation(path = cursor.path?.takeUnless { it == "<stdin>" || it.isBlank() } ?: sourcePath, line = cursor.lineNumber)
         }
-    }
 }

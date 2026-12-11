@@ -21,9 +21,10 @@ class AsciiDocEngineContractTest {
     private val engines = listOf(AsciidoctorJEngine(), AsciidocKmpEngine())
 
     private fun fixture(name: String): File {
-        val url = requireNotNull(javaClass.classLoader.getResource("fixtures/$name")) {
-            "fixture '$name' not found"
-        }
+        val url =
+            requireNotNull(javaClass.classLoader.getResource("fixtures/$name")) {
+                "fixture '$name' not found"
+            }
         return File(url.toURI())
     }
 
@@ -79,6 +80,7 @@ class AsciiDocEngineContractTest {
             object : AsciiDocEngine {
                 override val id: String = "reader-only"
                 override val capabilities: Set<AsciiDocCapability> = setOf(AsciiDocCapability.READER)
+
                 override fun read(
                     source: AsciiDocSource,
                     options: AsciiDocReadOptions,

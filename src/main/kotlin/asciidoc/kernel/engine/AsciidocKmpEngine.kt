@@ -32,7 +32,6 @@ import asciidoc.kernel.InlineRef
 import asciidoc.kernel.InlineSpan
 import asciidoc.kernel.InlineText
 import asciidoc.kernel.SourceLocation
-import org.markup.poet.asciidoc.asg.AsgDocument
 import org.markup.poet.asciidoc.asg.Block
 import org.markup.poet.asciidoc.asg.BlockMacro
 import org.markup.poet.asciidoc.asg.BlockMacroName
@@ -43,10 +42,6 @@ import org.markup.poet.asciidoc.asg.DListBlock
 import org.markup.poet.asciidoc.asg.DiscreteHeading
 import org.markup.poet.asciidoc.asg.IncludeBlock
 import org.markup.poet.asciidoc.asg.Inline
-import org.markup.poet.asciidoc.asg.InlineMacro as AsgInlineMacro
-import org.markup.poet.asciidoc.asg.InlineRef as AsgInlineRef
-import org.markup.poet.asciidoc.asg.InlineSpan as AsgInlineSpan
-import org.markup.poet.asciidoc.asg.InlineText as AsgInlineText
 import org.markup.poet.asciidoc.asg.LeafBlock
 import org.markup.poet.asciidoc.asg.LeafBlockName
 import org.markup.poet.asciidoc.asg.ListBlock
@@ -60,6 +55,10 @@ import org.markup.poet.asciidoc.asg.TableBlock
 import org.markup.poet.asciidoc.asg.plainText
 import org.markup.poet.asciidoc.parser.DefaultAsciidocParser
 import java.io.File
+import org.markup.poet.asciidoc.asg.InlineMacro as AsgInlineMacro
+import org.markup.poet.asciidoc.asg.InlineRef as AsgInlineRef
+import org.markup.poet.asciidoc.asg.InlineSpan as AsgInlineSpan
+import org.markup.poet.asciidoc.asg.InlineText as AsgInlineText
 
 /**
  * asciidoc-kmp adapter (N2).
@@ -94,17 +93,25 @@ class AsciidocKmpEngine : AsciiDocEngine {
         val context = Context(options, source.baseDir)
         val document =
             AsciiDocDocument(
-                title = parsed.document.header?.title?.let { plainText(it) },
-                authors = parsed.document.header?.authors?.map { it.fullname }.orEmpty(),
+                title =
+                    parsed.document.header
+                        ?.title
+                        ?.let { plainText(it) },
+                authors =
+                    parsed.document.header
+                        ?.authors
+                        ?.map { it.fullname }
+                        .orEmpty(),
                 attributes = parsed.document.attributes,
                 blocks = mapBlocks(parsed.document.blocks, source.path, context, 0),
             )
         val diagnostics =
             parsed.errors.map {
                 AsciiDocDiagnostic(AsciiDocDiagnosticSeverity.ERROR, SourceLocation(source.path, it.line), it.message)
-            } + parsed.warnings.map {
-                AsciiDocDiagnostic(AsciiDocDiagnosticSeverity.WARNING, SourceLocation(source.path, it.line), it.message)
-            }
+            } +
+                parsed.warnings.map {
+                    AsciiDocDiagnostic(AsciiDocDiagnosticSeverity.WARNING, SourceLocation(source.path, it.line), it.message)
+                }
         return AsciiDocResult(document, diagnostics)
     }
 
@@ -133,7 +140,10 @@ class AsciidocKmpEngine : AsciiDocEngine {
         }
         val text =
             context.options.includeResolver?.resolve(block.path)
-                ?: context.baseDir?.resolve(block.path)?.takeIf { it.isFile }?.readText()
+                ?: context.baseDir
+                    ?.resolve(block.path)
+                    ?.takeIf { it.isFile }
+                    ?.readText()
         if (text == null) {
             return listOf(AsciiDocUnknownBlock("include-missing", block.path, null, location))
         }
@@ -213,10 +223,14 @@ class AsciidocKmpEngine : AsciiDocEngine {
             LeafBlockName.PARAGRAPH -> AsciiDocParagraph(mapInlines(block.inlines), meta, location)
             LeafBlockName.LISTING -> {
                 val language =
-                    block.metadata?.positional
+                    block.metadata
+                        ?.positional
                         ?.takeIf { it.firstOrNull() == "source" }
                         ?.getOrNull(1)
-                        ?: block.metadata?.positional?.takeIf { it.size == 1 && it.first() !in BUILT_IN_STYLES }?.first()
+                        ?: block.metadata
+                            ?.positional
+                            ?.takeIf { it.size == 1 && it.first() !in BUILT_IN_STYLES }
+                            ?.first()
                 AsciiDocListing(plainText(block.inlines), language, meta, location)
             }
             LeafBlockName.LITERAL, LeafBlockName.PASS, LeafBlockName.STEM, LeafBlockName.VERSE ->
@@ -277,7 +291,11 @@ class AsciidocKmpEngine : AsciiDocEngine {
         path: String,
     ): AsciiDocBlock =
         AsciiDocTable(
-            header = block.header?.cells?.map { mapInlines(it.inlines) }.orEmpty(),
+            header =
+                block.header
+                    ?.cells
+                    ?.map { mapInlines(it.inlines) }
+                    .orEmpty(),
             rows = block.rows.map { row -> row.cells.map { mapInlines(it.inlines) } },
             metadata = metadata(block.metadata),
             location = location(block.location, path),

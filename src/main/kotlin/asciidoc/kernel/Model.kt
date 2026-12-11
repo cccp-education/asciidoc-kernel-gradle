@@ -243,8 +243,9 @@ class AsciiDocEngineResolver(
     fun ids(): Set<String> = byId.keys
 
     fun resolve(id: String? = null): AsciiDocEngine {
-        val selected = id ?: defaultId ?: byId.keys.firstOrNull()
-            ?: throw AsciiDocEngineException("no AsciiDoc engine is registered")
+        val selected =
+            id ?: defaultId ?: byId.keys.firstOrNull()
+                ?: throw AsciiDocEngineException("no AsciiDoc engine is registered")
         return byId[selected]
             ?: throw AsciiDocEngineException("unknown AsciiDoc engine '$selected' (available: ${byId.keys})")
     }
