@@ -54,6 +54,8 @@ import org.markup.poet.asciidoc.asg.SectionBlock
 import org.markup.poet.asciidoc.asg.TableBlock
 import org.markup.poet.asciidoc.asg.plainText
 import org.markup.poet.asciidoc.parser.DefaultAsciidocParser
+import org.markup.poet.asciidoc.parser.ParseOptions
+import org.markup.poet.asciidoc.preprocessor.PreprocessorSeverity
 import java.io.File
 import org.markup.poet.asciidoc.asg.InlineMacro as AsgInlineMacro
 import org.markup.poet.asciidoc.asg.InlineRef as AsgInlineRef
@@ -63,12 +65,12 @@ import org.markup.poet.asciidoc.asg.InlineText as AsgInlineText
 /**
  * asciidoc-kmp adapter (N2).
  *
- * The published `asciidoc-parser:0.1.5` exposes the ASG parser but **not** the
- * line-based preprocessor (it is on `develop`, not in the released artifact).
- * This adapter therefore resolves `include::` itself by parsing the included
- * file and splicing its blocks, keeping the included path on the locations.
- * Level offsets/tags/conditionals remain an asciidoc-kmp release gap, tracked
- * in the cadrage; AsciidoctorJ stays the reference for those.
+ * Since `asciidoc-parser:0.2.0` the parser runs its line-based preprocessor
+ * when it gets [ParseOptions]: `include::` is resolved with `leveloffset`,
+ * `tag`/`tags`, `lines`, `indent` and `opts=optional`, and `ifdef`/`ifndef`/
+ * `ifeval` are evaluated, as Asciidoctor's reader does. The document has no
+ * include or conditional node left (an include from a URL stays, with a
+ * warning), and every location names the file and line the text comes from.
  */
 class AsciidocKmpEngine : AsciiDocEngine {
     override val id: String = "asciidoc-kmp"
@@ -84,19 +86,29 @@ class AsciidocKmpEngine : AsciiDocEngine {
         source: AsciiDocSource,
         options: AsciiDocReadOptions,
     ): AsciiDocResult {
+        val baseDir = options.baseDir ?: source.baseDir
+        val rootPath = rootPath(source.path, baseDir)
         val parsed =
             try {
-                DefaultAsciidocParser().parse(source.text)
+                DefaultAsciidocParser().parse(
+                    source.text,
+                    ParseOptions(
+                        path = rootPath,
+                        attributes = source.attributes + options.attributes,
+                        readFile = { path -> readInclude(path, options, baseDir) },
+                        maxIncludeDepth = MAX_INCLUDE_DEPTH,
+                    ),
+                )
             } catch (e: Exception) {
                 throw AsciiDocEngineException("asciidoc-kmp parser failed on ${source.path}", e)
             }
-        val context = Context(options, source.baseDir)
+        val context = Context(options, baseDir)
         val document =
             AsciiDocDocument(
                 title =
                     parsed.document.header
                         ?.title
-                        ?.let { plainText(it) },
+                        ?.let { sourceLike(plainText(it)) },
                 authors =
                     parsed.document.header
                         ?.authors
@@ -111,6 +123,18 @@ class AsciidocKmpEngine : AsciiDocEngine {
             } +
                 parsed.warnings.map {
                     AsciiDocDiagnostic(AsciiDocDiagnosticSeverity.WARNING, SourceLocation(source.path, it.line), it.message)
+                } +
+                parsed.diagnostics.map {
+                    AsciiDocDiagnostic(
+                        severity =
+                            when (it.severity) {
+                                PreprocessorSeverity.ERROR -> AsciiDocDiagnosticSeverity.ERROR
+                                PreprocessorSeverity.WARNING -> AsciiDocDiagnosticSeverity.WARNING
+                                PreprocessorSeverity.INFO -> AsciiDocDiagnosticSeverity.INFO
+                            },
+                        location = SourceLocation(if (it.path == rootPath) source.path else it.path, it.line),
+                        message = it.message,
+                    )
                 }
         return AsciiDocResult(document, diagnostics)
     }
@@ -121,34 +145,34 @@ class AsciidocKmpEngine : AsciiDocEngine {
         context: Context,
         depth: Int,
     ): List<AsciiDocBlock> =
-        blocks.flatMap { block ->
-            if (block is IncludeBlock) {
-                mapInclude(block, context, depth)
-            } else {
-                listOf(mapBlock(block, path, context, depth))
-            }
-        }
+        blocks.map { block -> mapBlock(block, path, context, depth) }
 
-    private fun mapInclude(
-        block: IncludeBlock,
-        context: Context,
-        depth: Int,
-    ): List<AsciiDocBlock> {
-        val location = SourceLocation(block.path, block.location?.start?.line ?: 1)
-        if (depth >= MAX_INCLUDE_DEPTH) {
-            return listOf(AsciiDocUnknownBlock("include-depth", block.path, null, location))
-        }
-        val text =
-            context.options.includeResolver?.resolve(block.path)
-                ?: context.baseDir
-                    ?.resolve(block.path)
-                    ?.takeIf { it.isFile }
-                    ?.readText()
-        if (text == null) {
-            return listOf(AsciiDocUnknownBlock("include-missing", block.path, null, location))
-        }
-        val included = DefaultAsciidocParser().parse(text)
-        return mapBlocks(included.document.blocks, block.path, context, depth + 1)
+    /**
+     * The text of an included file. The path is relative to the root directory
+     * and never leaves it; the caller's resolver is asked first.
+     */
+    private fun readInclude(
+        path: String,
+        options: AsciiDocReadOptions,
+        baseDir: File?,
+    ): String? =
+        options.includeResolver?.resolve(path)
+            ?: baseDir
+                ?.resolve(path)
+                ?.takeIf { it.isFile }
+                ?.readText()
+
+    /** The path of the document relative to [baseDir], with forward slashes; its file name otherwise. */
+    private fun rootPath(
+        path: String,
+        baseDir: File?,
+    ): String {
+        val file = File(path)
+        val relative =
+            baseDir?.let { dir ->
+                runCatching { file.absoluteFile.relativeTo(dir.absoluteFile).invariantSeparatorsPath }.getOrNull()
+            }
+        return relative?.takeUnless { it.startsWith("..") } ?: file.name
     }
 
     private fun mapBlock(
@@ -161,7 +185,7 @@ class AsciidocKmpEngine : AsciiDocEngine {
             is SectionBlock ->
                 AsciiDocSection(
                     level = block.level,
-                    title = mapInlines(block.title),
+                    title = mapTitle(block.title),
                     blocks = mapBlocks(block.blocks, path, context, depth),
                     metadata = metadata(block.metadata),
                     location = location(block.location, path),
@@ -191,7 +215,7 @@ class AsciidocKmpEngine : AsciiDocEngine {
             is DiscreteHeading ->
                 AsciiDocSection(
                     level = block.level,
-                    title = mapInlines(block.title),
+                    title = mapTitle(block.title),
                     blocks = emptyList(),
                     metadata = metadata(block.metadata),
                     location = location(block.location, path),
@@ -333,15 +357,30 @@ class AsciidocKmpEngine : AsciiDocEngine {
             id = metadata.id,
             roles = (metadata.roles + namedRoles).distinct(),
             options = metadata.options,
-            title = metadata.title?.let { plainText(it) },
+            title = metadata.title?.let { sourceLike(plainText(it)) },
             named = metadata.named,
         )
     }
 
+    /** A position in an included file names that file; [path] is the document itself. */
     private fun location(
         location: Location?,
         path: String,
-    ): SourceLocation? = location?.let { SourceLocation(path, it.start.line) }
+    ): SourceLocation? = location?.let { SourceLocation(it.start.file?.lastOrNull() ?: path, it.start.line) }
+
+    /**
+     * Title inlines in the neutral, source-like form the kernel uses for titles.
+     *
+     * asciidoc-kmp applies the typographic replacements to titles, as
+     * Asciidoctor does (`'` between letters becomes U+2019). [AsciidoctorJEngine]
+     * decodes the same characters back for the neutral model; this does it for
+     * the text nodes of the ASG.
+     */
+    private fun mapTitle(inlines: List<Inline>): List<AsciiDocInline> =
+        mapInlines(inlines).map { if (it is InlineText) InlineText(sourceLike(it.value)) else it }
+
+    private fun sourceLike(text: String): String =
+        SMART_CHARACTERS.fold(text) { result, (smart, plain) -> result.replace(smart, plain) }
 
     private class Context(
         val options: AsciiDocReadOptions,
@@ -350,6 +389,21 @@ class AsciidocKmpEngine : AsciiDocEngine {
 
     private companion object {
         const val MAX_INCLUDE_DEPTH = 32
+
+        /** The characters behind the entities that [AsciidoctorJEngine] decodes in titles. */
+        val SMART_CHARACTERS =
+            listOf(
+                "\u2019" to "'",
+                "\u2018" to "'",
+                "\u201C" to "\"",
+                "\u201D" to "\"",
+                "\u2009\u2014\u2009" to " -- ",
+                "\u2014\u200B" to "--",
+                "\u2014" to "--",
+                "\u2013" to "-",
+                "\u2026\u200B" to "...",
+                "\u2026" to "...",
+            )
         val BUILT_IN_STYLES = setOf("source", "listing", "literal", "verse", "quote", "pass", "stem", "example", "sidebar")
     }
 }
