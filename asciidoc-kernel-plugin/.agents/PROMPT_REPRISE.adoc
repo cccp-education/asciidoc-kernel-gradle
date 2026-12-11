@@ -1,21 +1,27 @@
 = PROMPT_REPRISE — AsciiDoc Kernel (N1)
 
-:session: 002
+:session: 003
 :date: 2026-12-11
-:etat: ✅ S-001 — architecture 0124 (racine conteneur + build indépendant) + publication Central `0.1.0` ; US-5 HF-AK-1 livrée côté hyperframes.
-:epic_actif: ASCIIDOC-KERNEL (US-5 HF-AK-2→4, US-6, US-7 MEMPHIS, US-8)
-:epic_suivant: catalogue MEMPHIS (MEM-AK-1/2), puis US-5 HF-AK-2 côté hyperframes, US-6 document.
+:etat: ✅ S-002 — release `0.1.1` (POM importe `workspace-bom` 0.0.178 + normalisation des titres `quotes`/markup) ; MEM-AK-2 soldé.
+:epic_actif: ASCIIDOC-KERNEL (US-6, US-8)
+:epic_suivant: US-6 adoption `document` (diagnostics/structure, renderer AsciidoctorJ inchangé), puis US-8 préprocesseur KMP (amont).
 
-== Ordre du jour — prochaine session (S-002)
+== Ordre du jour — prochaine session (S-003)
 
-1. **MEMPHIS MEM-AK-1/2** : catalogue/BOM `0.0.177` déclare
-   `asciidoc-kernel = "0.1.0"` (Central + JitPack), publication, puis
-   re-vérification du POM.
-2. **US-5 HF-AK-2** (hyperframes) : remplacer `SoundBlockParser`/
-   `BackgroundImageParser` par le modèle neutre ; renderer inchangé.
-3. **US-6** adoption `document` (diagnostics/structure, renderer AsciidoctorJ
-   inchangé).
-4. **US-8** préprocesseur KMP quand une release amont l'expose.
+1. **US-6** adoption `document` : lire la structure/diagnostics via le noyau,
+   renderer AsciidoctorJ inchangé.
+2. **US-8** préprocesseur KMP quand une release amont l'expose.
+3. Suivre les consommateurs (`hyperframes 0.0.19`).
+
+== Session 002 (CLÔTURÉE) — release `0.1.1`
+
+* `api(platform("education.cccp:workspace-bom:0.0.178"))` : le POM publié
+  importe le BOM (MEM-AK-2).
+* `AsciidoctorJEngine.plainTitle` : titre texte normalisé (balises inline
+  retirées, entités `quotes` décodées vers la source) → parité avec
+  `asciidoc-kmp`. Fixture `== L'atelier *AsciiDoc*`.
+* Publication Central `0.1.1` (bundle `e995903b`). Rapport
+  `.agents/sessions/002-release-0.1.1-title-normalization.adoc`.
 
 == Session 001 (CLÔTURÉE)
 

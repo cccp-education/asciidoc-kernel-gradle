@@ -4,4 +4,5 @@
 | # | Date | Type | Sujet | Score
 | 000 | 2026-12-11 | bootstrap | **S-000 — kernel neutre + adapters + contrat** : modèle/ports/resolver, `AsciidoctorJEngine`, `AsciidocKmpEngine`, fixture + 5 decks réels ; 4 tests bootstrap 0 échec ; CI `Test` `48812355083` ✅. API publique neutre (aucun type moteur). Constat : `asciidoc-kmp 0.1.5` sans préprocesseur. | 9/10 |
 | 001 | 2026-12-11 | architecture + release | **S-001 — architecture 0124 + publication `0.1.0`** : racine conteneur + `asciidoc-kernel-plugin/` build autonome (`.git` conservé) ; publication Maven Central bundle `faacb4ce` ; garde Sonatype 130791 (website/vcsUrl exacts). US-5 HF-AK-1 livrée côté hyperframes (reader port `asciidoctorj`/`asciidoc-kmp`). | 9/10 |
+| 002 | 2026-12-11 | release + contrat | **S-002 — release `0.1.1`** : POM importe `workspace-bom` 0.0.178 (MEM-AK-2) + `plainTitle` normalise les titres (`quotes`/markup) → parité stricte des titres entre les deux moteurs. Central bundle `e995903b`. | 9/10 |
 |===

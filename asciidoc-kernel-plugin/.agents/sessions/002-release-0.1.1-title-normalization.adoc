@@ -1,0 +1,36 @@
+= Session 002 — release `0.1.1` : import BOM + normalisation des titres
+
+:date: 2026-12-11
+:statut: CLÔTURÉE
+:epic: ASCIIDOC-KERNEL (US-2/contrat) + MEM-AK-2
+
+== Mission
+
+Suite de S-001 : solder MEM-AK-2 (le POM du noyau importe le BOM courant) et
+corriger la différence de texte inline entre `asciidoctorj` et `asciidoc-kmp`
+sur les titres, découverte par l'adoption hyperframes (S-068).
+
+== Livré
+
+* **Import BOM** : `api(platform("education.cccp:workspace-bom:0.0.178"))` —
+  le POM publié contient `<dependencyManagement>` (import `workspace-bom`).
+  Version `0.1.0 → 0.1.1` (jamais republier).
+* **Normalisation des titres** (`AsciidoctorJEngine.plainTitle`) : suppression
+  des balises HTML inline (`<strong>…`) et décodage des entités de substitution
+  `quotes` (`&#8217;` → `'`, `&#8212;` → `--`, …). AsciidoctorJ et `asciidoc-kmp`
+  exposent désormais le **même** titre texte.
+* Fixture de contrat étendue : `== L'atelier *AsciiDoc*` (apostrophe droite +
+  markup inline) — le contrat structurel compare les titres normalisés.
+* Publication Maven Central `0.1.1` (bundle `e995903b`), POM vérifié (import
+  `workspace-bom`).
+
+== Preuves
+
+* `compileKotlin`/`compileTestKotlin` VERT.
+* `AsciiDocEngineContractTest` VERT (structure + titres normalisés, deux moteurs).
+* POM `0.1.1` : `<dependencyManagement>` → `education.cccp:workspace-bom`.
+
+== Suivi
+
+* US-6 adoption `document` (diagnostics/structure) ; US-8 préprocesseur KMP.
+* Hyperframes `0.0.19` consomme `0.1.1` (le workaround `PlainTitles` disparaît).

@@ -104,7 +104,7 @@ class AsciidoctorJEngine(
             is Section ->
                 AsciiDocSection(
                     level = node.level,
-                    title = listOf(InlineText(node.title.orEmpty())),
+                    title = listOf(InlineText(plainTitle(node.title.orEmpty()))),
                     blocks = node.blocks.mapNotNull { mapNode(it, sourcePath) },
                     metadata = metadata(node),
                     location = location(node, sourcePath),
@@ -204,6 +204,39 @@ class AsciidoctorJEngine(
 
     private fun textToInlines(text: String): List<AsciiDocInline> = if (text.isEmpty()) emptyList() else listOf(InlineText(text))
 
+    /**
+     * Canonical plain-text projection of a title.
+     *
+     * AsciidoctorJ applies the `quotes` substitution (`'` → `&#8217;`) and
+     * renders inline markup (`*b*` → `<strong>b</strong>`); asciidoc-kmp keeps
+     * the source characters. The neutral model must not leak substitution
+     * artifacts, so titles are stripped of HTML tags and their entities are
+     * decoded back to the source-like characters (including smart punctuation).
+     */
+    private fun plainTitle(raw: String): String {
+        var text = HTML_TAG.replace(raw, "")
+        SMART_ENTITIES.forEach { (entity, replacement) -> text = text.replace(entity, replacement) }
+        text =
+            NUMERIC_ENTITY.replace(text) { match ->
+                val token = match.groupValues[1]
+                val code =
+                    if (token.startsWith("x", ignoreCase = true)) {
+                        token.drop(1).toIntOrNull(16)
+                    } else {
+                        token.toIntOrNull()
+                    }
+                code?.let { String(Character.toChars(it)) } ?: match.value
+            }
+        text =
+            text
+                .replace("&amp;", "&")
+                .replace("&lt;", "<")
+                .replace("&gt;", ">")
+                .replace("&quot;", "\"")
+                .replace("&apos;", "'")
+        return text.trim()
+    }
+
     private fun metadata(node: StructuralNode): BlockMetadata? {
         val attributes = stringAttributes(node)
         val options = KNOWN_OPTIONS.filter { node.isOption(it) }
@@ -221,7 +254,7 @@ class AsciidoctorJEngine(
             id = node.id?.takeIf { it.isNotBlank() },
             roles = node.roles.orEmpty(),
             options = options,
-            title = node.title?.takeIf { it.isNotBlank() },
+            title = node.title?.takeIf { it.isNotBlank() }?.let(::plainTitle),
             named = attributes,
         )
     }
@@ -244,6 +277,21 @@ class AsciidoctorJEngine(
 
     private companion object {
         val KNOWN_OPTIONS = listOf("step", "header", "footer", "autowidth", "stretch", "unbreakable", "noheader", "nofooter")
+
+        val HTML_TAG = Regex("<[^>]+>")
+        val NUMERIC_ENTITY = Regex("""&#(x?[0-9a-fA-F]+);""")
+
+        /** Asciidoctor's `quotes` substitution → source-like ASCII. */
+        val SMART_ENTITIES =
+            mapOf(
+                "&#8217;" to "'",
+                "&#8216;" to "'",
+                "&#8220;" to "\"",
+                "&#8221;" to "\"",
+                "&#8212;" to "--",
+                "&#8211;" to "-",
+                "&#8230;" to "...",
+            )
     }
 
     private fun location(

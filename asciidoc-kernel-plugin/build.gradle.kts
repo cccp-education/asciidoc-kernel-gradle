@@ -7,11 +7,13 @@ plugins {
 }
 
 group = "education.cccp"
-version = providers.gradleProperty("version").getOrElse("0.1.0")
+version = providers.gradleProperty("version").getOrElse("0.1.1")
 
 kotlin.jvmToolchain(25)
 
 dependencies {
+    // MEM-AK-2 — the N1 POM imports the workspace BOM (single version source).
+    api(platform("education.cccp:workspace-bom:0.0.178"))
     // Engine adapters are implementation details; the public API is the neutral model.
     implementation(libs.asciidoctorj)
     implementation(libs.asciidoc.parser)

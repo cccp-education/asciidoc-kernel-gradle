@@ -1,6 +1,6 @@
 = AsciiDoc kernel fixture
 
-== Section
+== L'atelier *AsciiDoc*
 
 A paragraph with *bold* and a {missing-attribute} reference.
 

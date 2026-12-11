@@ -1,5 +1,7 @@
 = INDEX — AsciiDoc Kernel (N1)
 
+_Derniere mise a jour_ : 2026-12-11 — Session **002** — release `0.1.1` : POM importe `workspace-bom` 0.0.178 (MEM-AK-2) + titres normalisés (`quotes`/markup) → parité `asciidoctorj` ↔ `asciidoc-kmp`. Rapport `.agents/sessions/002-release-0.1.1-title-normalization.adoc`.
+
 _Derniere mise a jour_ : 2026-12-11 — Session **001** — architecture 0124
 (racine conteneur + `asciidoc-kernel-plugin/` build autonome) + publication
 Maven Central `0.1.0` (bundle `faacb4ce`) ; US-5 HF-AK-1 livrée côté
