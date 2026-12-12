@@ -2,9 +2,9 @@
 
 Engine-neutral AsciiDoc **reader** contract — the `video-kernel` pattern applied
 to AsciiDoc: a neutral document model plus an `AsciiDocEngine` port, a resolver,
-and two adapters.
+and two adapters (`AsciidoctorJEngine` reference, `AsciidocKmpEngine` opt-in).
 
-Coordinates: `education.cccp:asciidoc-kernel:0.1.0` (Apache 2.0, Maven Central).
+Coordinates: `education.cccp:asciidoc-kernel:0.1.2` (Apache 2.0, Maven Central).
 
 ## Repository layout — article 0124
 
@@ -69,6 +69,21 @@ Only `asciidoc.kernel.*` types are contractual:
 The adapters depend on AsciidoctorJ / asciidoc-kmp as `implementation` details;
 those types are never exposed.
 
+## Text contract — author text
+
+The neutral model exposes **author text**: the characters the author wrote in the
+source, before any typographic/quote substitution, without attribute resolution.
+
+- `AsciidoctorJEngine` applies Asciidoctor's `quotes`/`replacements`
+  substitutions, then decodes the resulting entities back to source-like text.
+- `AsciidocKmpEngine` reads the parser's own source map
+  (`ParseResult.sourceText(location)`) at each text node.
+
+Both engines therefore project the **same** text for a title or a paragraph, and
+literal characters (curly quotes `“”`, `d'application`) are preserved as
+written. Attribute references (`{attr}`) are not resolved — that is the
+renderer's job.
+
 ## Usage
 
 ```kotlin
@@ -89,19 +104,35 @@ Capabilities are explicit (`READER`, `INCLUDES`, `SOURCE_LOCATIONS`;
 `HTML`/`PDF`/`EPUB` reserved for future renderers). The resolver throws on an
 unsupported capability instead of degrading silently.
 
+## Preprocessor and includes
+
+`asciidoc-kmp 0.2.0` ships the line-based preprocessor. The adapter reads through
+`ParseOptions`, so `include::` (with `leveloffset`, `tag`/`tags`, `lines`,
+`indent`, `opts=optional`) and `ifdef`/`ifndef`/`ifeval` are handled as in
+Asciidoctor. Nested includes resolve from the including file, and locations name
+the real source file and line; preprocessor problems surface as diagnostics.
+
 ## Contract
 
 `AsciiDocEngineContractTest` proves both engines expose the same normalized
-structure/metadata on a fixture, resolve includes with source locations, and can
-read the five real workspace decks. The contract is phase 1: structure, metadata
-and locations; inline rendering stays engine-specific.
+structure/metadata on a fixture, resolve `include::` with source locations, and
+can read the five real workspace decks. `AsciidocKmpTextProjectionTest` and
+`AsciidocKmpPreprocessorTest` pin the asciidoc-kmp side (author text, includes,
+`leveloffset`/tags, conditionals). Inline rendering stays engine-specific.
+
+## Releases
+
+- `0.1.0` — neutral model, ports/resolver, both adapters, contract suite.
+- `0.1.1` — POM imports the workspace BOM; titles normalized.
+- `0.1.2` — author-text projection via `ParseResult.sourceText`;
+  `asciidoc-kmp 0.2.0` preprocessor (`ParseOptions`).
 
 ## Status
 
-- Bootstrap (S-000): US-0→US-4 delivered.
-- `0.1.0` published on Maven Central.
-- US-5 (hyperframes adoption): `HF-AK-1` delivered — the consumer selects
-  `asciidoctorj` (default) or `asciidoc-kmp` behind its own `AsciiDocReader` port.
-- Since `asciidoc-kmp 0.2.0` the adapter reads through the parser's line-based
-  preprocessor (`ParseOptions`): `include::` with `leveloffset`, tags, `lines`
-  and `indent`, and `ifdef`/`ifndef`/`ifeval` are handled as in Asciidoctor (US-8).
+- US-0→US-5, US-7 and US-8 delivered. `0.1.2` is on Maven Central and catalogued
+  by MEMPHIS (`workspace-bom`/`workspace-catalog 0.0.186`).
+- Consumer: `hyperframes 0.0.22` reads through this kernel (`asciidoctorj`
+  default, `asciidoc-kmp` opt-in) and compares paragraph text across both engines
+  (`RealDeckReadParityTest`).
+- Remaining: US-6 — `document` adoption (diagnostics/structure, renderer
+  unchanged).
