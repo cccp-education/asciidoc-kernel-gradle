@@ -49,7 +49,10 @@ class AsciidocKmpPreprocessorTest {
     fun `a tag selects the lines of an include inside a listing`() {
         val result = read("----\ninclude::snippets/code.txt[tag=keep]\n----\n")
 
-        val listing = result.document.blocks.filterIsInstance<AsciiDocListing>().single()
+        val listing =
+            result.document.blocks
+                .filterIsInstance<AsciiDocListing>()
+                .single()
         assertEquals("kept", listing.text.trim())
     }
 

@@ -57,6 +57,7 @@ import org.markup.poet.asciidoc.parser.DefaultAsciidocParser
 import org.markup.poet.asciidoc.parser.ParseOptions
 import org.markup.poet.asciidoc.preprocessor.PreprocessorSeverity
 import java.io.File
+import asciidoc.kernel.plainText as authorText
 import org.markup.poet.asciidoc.asg.InlineMacro as AsgInlineMacro
 import org.markup.poet.asciidoc.asg.InlineRef as AsgInlineRef
 import org.markup.poet.asciidoc.asg.InlineSpan as AsgInlineSpan
@@ -71,6 +72,12 @@ import org.markup.poet.asciidoc.asg.InlineText as AsgInlineText
  * `ifeval` are evaluated, as Asciidoctor's reader does. The document has no
  * include or conditional node left (an include from a URL stays, with a
  * warning), and every location names the file and line the text comes from.
+ *
+ * Inline text is projected to the **author text**: the characters as written in the
+ * source, before any substitution (no typographic replacement, no attribute
+ * resolution). The parser's own source map (`ParseResult.sourceText`) gives that text
+ * for every text node, so titles, paragraphs, nested spans and included files all share
+ * the same projection — the same one [AsciidoctorJEngine] decodes back for titles.
  */
 class AsciidocKmpEngine : AsciiDocEngine {
     override val id: String = "asciidoc-kmp"
@@ -102,13 +109,13 @@ class AsciidocKmpEngine : AsciiDocEngine {
             } catch (e: Exception) {
                 throw AsciiDocEngineException("asciidoc-kmp parser failed on ${source.path}", e)
             }
-        val context = Context(options, baseDir)
+        val context = Context(parsed::sourceText)
         val document =
             AsciiDocDocument(
                 title =
                     parsed.document.header
                         ?.title
-                        ?.let { sourceLike(plainText(it)) },
+                        ?.let { mapInlines(it, context).authorText() },
                 authors =
                     parsed.document.header
                         ?.authors
@@ -144,8 +151,7 @@ class AsciidocKmpEngine : AsciiDocEngine {
         path: String,
         context: Context,
         depth: Int,
-    ): List<AsciiDocBlock> =
-        blocks.map { block -> mapBlock(block, path, context, depth) }
+    ): List<AsciiDocBlock> = blocks.map { block -> mapBlock(block, path, context, depth) }
 
     /**
      * The text of an included file. The path is relative to the root directory
@@ -185,29 +191,29 @@ class AsciidocKmpEngine : AsciiDocEngine {
             is SectionBlock ->
                 AsciiDocSection(
                     level = block.level,
-                    title = mapTitle(block.title),
+                    title = mapInlines(block.title, context),
                     blocks = mapBlocks(block.blocks, path, context, depth),
-                    metadata = metadata(block.metadata),
+                    metadata = metadata(block.metadata, context),
                     location = location(block.location, path),
                 )
-            is LeafBlock -> mapLeaf(block, path)
+            is LeafBlock -> mapLeaf(block, path, context)
             is ParentBlock -> mapParent(block, path, context, depth)
-            is ListBlock -> mapList(block, path)
+            is ListBlock -> mapList(block, path, context)
             is DListBlock -> mapDList(block, path, context, depth)
-            is TableBlock -> mapTable(block, path)
+            is TableBlock -> mapTable(block, path, context)
             is BlockMacro ->
                 if (block.name == BlockMacroName.IMAGE) {
                     AsciiDocImage(
                         target = block.target.orEmpty(),
-                        attributes = metadata(block.metadata)?.named.orEmpty(),
-                        metadata = metadata(block.metadata),
+                        attributes = metadata(block.metadata, context)?.named.orEmpty(),
+                        metadata = metadata(block.metadata, context),
                         location = location(block.location, path),
                     )
                 } else {
                     AsciiDocUnknownBlock(
                         name = "macro:${block.name.asgName}",
                         text = block.target.orEmpty(),
-                        metadata = metadata(block.metadata),
+                        metadata = metadata(block.metadata, context),
                         location = location(block.location, path),
                     )
                 }
@@ -215,9 +221,9 @@ class AsciidocKmpEngine : AsciiDocEngine {
             is DiscreteHeading ->
                 AsciiDocSection(
                     level = block.level,
-                    title = mapTitle(block.title),
+                    title = mapInlines(block.title, context),
                     blocks = emptyList(),
-                    metadata = metadata(block.metadata),
+                    metadata = metadata(block.metadata, context),
                     location = location(block.location, path),
                 )
             is CommentBlock -> AsciiDocComment(block.text, location(block.location, path))
@@ -240,11 +246,12 @@ class AsciidocKmpEngine : AsciiDocEngine {
     private fun mapLeaf(
         block: LeafBlock,
         path: String,
+        context: Context,
     ): AsciiDocBlock {
-        val meta = metadata(block.metadata)
+        val meta = metadata(block.metadata, context)
         val location = location(block.location, path)
         return when (block.name) {
-            LeafBlockName.PARAGRAPH -> AsciiDocParagraph(mapInlines(block.inlines), meta, location)
+            LeafBlockName.PARAGRAPH -> AsciiDocParagraph(mapInlines(block.inlines, context), meta, location)
             LeafBlockName.LISTING -> {
                 val language =
                     block.metadata
@@ -268,7 +275,7 @@ class AsciidocKmpEngine : AsciiDocEngine {
         context: Context,
         depth: Int,
     ): AsciiDocBlock {
-        val meta = metadata(block.metadata)
+        val meta = metadata(block.metadata, context)
         val location = location(block.location, path)
         val children = mapBlocks(block.blocks, path, context, depth)
         return when (block.name) {
@@ -283,11 +290,12 @@ class AsciidocKmpEngine : AsciiDocEngine {
     private fun mapList(
         block: ListBlock,
         path: String,
+        context: Context,
     ): AsciiDocBlock =
         AsciiDocList(
             ordered = block.variant == ListVariant.ORDERED,
-            items = block.items.map { mapInlines(it.principal) },
-            metadata = metadata(block.metadata),
+            items = block.items.map { mapInlines(it.principal, context) },
+            metadata = metadata(block.metadata, context),
             location = location(block.location, path),
         )
 
@@ -301,40 +309,51 @@ class AsciidocKmpEngine : AsciiDocEngine {
             items =
                 block.items.map { item ->
                     AsciiDocDescriptionList.Item(
-                        terms = item.terms.map { mapInlines(it) },
-                        description = mapInlines(item.principal),
+                        terms = item.terms.map { mapInlines(it, context) },
+                        description = mapInlines(item.principal, context),
                         blocks = mapBlocks(item.blocks, path, context, depth),
                     )
                 },
-            metadata = metadata(block.metadata),
+            metadata = metadata(block.metadata, context),
             location = location(block.location, path),
         )
 
     private fun mapTable(
         block: TableBlock,
         path: String,
+        context: Context,
     ): AsciiDocBlock =
         AsciiDocTable(
             header =
                 block.header
                     ?.cells
-                    ?.map { mapInlines(it.inlines) }
+                    ?.map { mapInlines(it.inlines, context) }
                     .orEmpty(),
-            rows = block.rows.map { row -> row.cells.map { mapInlines(it.inlines) } },
-            metadata = metadata(block.metadata),
+            rows = block.rows.map { row -> row.cells.map { mapInlines(it.inlines, context) } },
+            metadata = metadata(block.metadata, context),
             location = location(block.location, path),
         )
 
-    private fun mapInlines(inlines: List<Inline>): List<AsciiDocInline> =
+    /**
+     * Projects the ASG inlines to the neutral model.
+     *
+     * A text node carries the **author text**: the source characters the parser's own
+     * source map holds for the node's location, not the substituted value. This is the
+     * single projection point, so titles, paragraphs and nested spans share it.
+     */
+    private fun mapInlines(
+        inlines: List<Inline>,
+        context: Context,
+    ): List<AsciiDocInline> =
         inlines.map { inline ->
             when (inline) {
-                is AsgInlineText -> InlineText(inline.value)
-                is AsgInlineSpan -> InlineSpan(inline.variant.asgName, mapInlines(inline.inlines))
+                is AsgInlineText -> InlineText(context.sourceText(inline.location) ?: inline.value)
+                is AsgInlineSpan -> InlineSpan(inline.variant.asgName, mapInlines(inline.inlines, context))
                 is AsgInlineRef ->
                     if (inline.variant.asgName == "xref") {
-                        InlineRef(inline.target, mapInlines(inline.inlines))
+                        InlineRef(inline.target, mapInlines(inline.inlines, context))
                     } else {
-                        InlineLink(inline.target, mapInlines(inline.inlines))
+                        InlineLink(inline.target, mapInlines(inline.inlines, context))
                     }
                 is AsgInlineMacro -> InlineMacro(inline.name, inline.target, inline.named)
                 else -> {
@@ -344,7 +363,10 @@ class AsciidocKmpEngine : AsciiDocEngine {
             }
         }
 
-    private fun metadata(metadata: org.markup.poet.asciidoc.asg.BlockMetadata?): BlockMetadata? {
+    private fun metadata(
+        metadata: org.markup.poet.asciidoc.asg.BlockMetadata?,
+        context: Context,
+    ): BlockMetadata? {
         if (metadata == null) return null
         val namedRoles =
             (metadata.named["role"] ?: metadata.named["roles"])
@@ -357,7 +379,7 @@ class AsciidocKmpEngine : AsciiDocEngine {
             id = metadata.id,
             roles = (metadata.roles + namedRoles).distinct(),
             options = metadata.options,
-            title = metadata.title?.let { sourceLike(plainText(it)) },
+            title = metadata.title?.let { mapInlines(it, context).authorText() },
             named = metadata.named,
         )
     }
@@ -368,42 +390,13 @@ class AsciidocKmpEngine : AsciiDocEngine {
         path: String,
     ): SourceLocation? = location?.let { SourceLocation(it.start.file?.lastOrNull() ?: path, it.start.line) }
 
-    /**
-     * Title inlines in the neutral, source-like form the kernel uses for titles.
-     *
-     * asciidoc-kmp applies the typographic replacements to titles, as
-     * Asciidoctor does (`'` between letters becomes U+2019). [AsciidoctorJEngine]
-     * decodes the same characters back for the neutral model; this does it for
-     * the text nodes of the ASG.
-     */
-    private fun mapTitle(inlines: List<Inline>): List<AsciiDocInline> =
-        mapInlines(inlines).map { if (it is InlineText) InlineText(sourceLike(it.value)) else it }
-
-    private fun sourceLike(text: String): String =
-        SMART_CHARACTERS.fold(text) { result, (smart, plain) -> result.replace(smart, plain) }
-
     private class Context(
-        val options: AsciiDocReadOptions,
-        val baseDir: File?,
+        /** The parser's source map: the text the author wrote at a location. */
+        val sourceText: (Location?) -> String?,
     )
 
     private companion object {
         const val MAX_INCLUDE_DEPTH = 32
-
-        /** The characters behind the entities that [AsciidoctorJEngine] decodes in titles. */
-        val SMART_CHARACTERS =
-            listOf(
-                "\u2019" to "'",
-                "\u2018" to "'",
-                "\u201C" to "\"",
-                "\u201D" to "\"",
-                "\u2009\u2014\u2009" to " -- ",
-                "\u2014\u200B" to "--",
-                "\u2014" to "--",
-                "\u2013" to "-",
-                "\u2026\u200B" to "...",
-                "\u2026" to "...",
-            )
         val BUILT_IN_STYLES = setOf("source", "listing", "literal", "verse", "quote", "pass", "stem", "example", "sidebar")
     }
 }
