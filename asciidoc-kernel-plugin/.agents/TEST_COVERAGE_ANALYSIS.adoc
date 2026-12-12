@@ -21,3 +21,14 @@
 * Le test de consommation du seam est côté `hyperframes-gradle`
   (`AsciiDocReaderTest`, 7/7 : sélection d'engine + mapping des scènes sur les
   deux moteurs).
+
+== Session 003 — author text (`asciidoc-kmp 0.2.0`)
+
+* Nouveau `AsciidocKmpTextProjectionTest` (4 tests) : apostrophe à travers un
+  `InlineSpan` (`*d'application*`), guillemets typographiques littéraux
+  préservés (`“QQOQCP”`), paragraphe source-like, séquence `--`.
+* `AsciidocKmpPreprocessorTest` (4 scénarios, PR amont) : `leveloffset` + include
+  imbriqué, `tag`, conditionnels, locations/diagnostics filaires.
+* `AsciiDocEngineContractTest` préservé (parité structure/locations sur 5 decks).
+* Preuve : CI PR #2 verte (`49032795780`) ; CI `Test` `main` verte ; publication
+  `0.1.2` Central.

@@ -1,47 +1,44 @@
 = PROMPT_REPRISE — AsciiDoc Kernel (N1)
 
-:session: 003
-:date: 2026-12-11
-:etat: ✅ S-002 — release `0.1.1` (POM importe `workspace-bom` 0.0.178 + normalisation des titres `quotes`/markup) ; MEM-AK-2 soldé.
-:epic_actif: ASCIIDOC-KERNEL (US-6, US-8)
-:epic_suivant: US-6 adoption `document` (diagnostics/structure, renderer AsciidoctorJ inchangé), puis US-8 préprocesseur KMP (amont).
+:session: 004
+:date: 2026-12-12
+:etat: ✅ S-003 — author text (`asciidoc-kmp 0.2.0`) : projection `ParseResult.sourceText` ; release `0.1.2` ; US-8 ✅.
+:epic_actif: ASCIIDOC-KERNEL (US-6)
+:epic_suivant: US-6 adoption `document` (diagnostics/structure, renderer AsciidoctorJ inchangé).
 
-== Ordre du jour — prochaine session (S-003)
+== Ordre du jour — prochaine session (S-004)
 
 1. **US-6** adoption `document` : lire la structure/diagnostics via le noyau,
    renderer AsciidoctorJ inchangé.
-2. **US-8** préprocesseur KMP quand une release amont l'expose.
-3. Suivre les consommateurs (`hyperframes 0.0.19`).
+2. Suivre les consommateurs (`hyperframes 0.0.22`).
 
-== Session 002 (CLÔTURÉE) — release `0.1.1`
+== Session 003 (CLÔTURÉE) — author text (`asciidoc-kmp 0.2.0`)
 
-* `api(platform("education.cccp:workspace-bom:0.0.178"))` : le POM publié
-  importe le BOM (MEM-AK-2).
-* `AsciidoctorJEngine.plainTitle` : titre texte normalisé (balises inline
-  retirées, entités `quotes` décodées vers la source) → parité avec
-  `asciidoc-kmp`. Fixture `== L'atelier *AsciiDoc*`.
-* Publication Central `0.1.1` (bundle `e995903b`). Rapport
-  `.agents/sessions/002-release-0.1.1-title-normalization.adoc`.
+* PR amont #1 (Michal Harakal) reviewée : compile (`InlineText.text`),
+  ktlint, et surtout la projection de texte.
+* `AsciidocKmpEngine.mapInlines` projette chaque `AsgInlineText` via
+  `parsed.sourceText(location)` : **author text** (caractères source, sans
+  substitution typographique ni résolution d'attribut). Suppression de
+  `SMART_CHARACTERS`/`sourceLike`/`mapTitle` (inverse lossy + non récursif).
+* Nouveau `AsciidocKmpTextProjectionTest` (apostrophe dans un span, guillemets
+  littéraux, paragraphes, séquence `--`).
+* Release Central `0.1.2` (bundle `2717a08e`), propagation repo1 200. PR #2
+  mergée (rebase, commit de Michal conservé) ; CI verte.
+* Rapport `.agents/sessions/003-author-text-0.2.0.adoc`.
+
+== Session 002 (CLÔTURÉE)
+
+* Import BOM `0.0.178` (MEM-AK-2) + `plainTitle` (titres normalisés).
+* Release Central `0.1.1` (bundle `e995903b`).
 
 == Session 001 (CLÔTURÉE)
 
-* **Architecture 0124** : le dépôt était plat ; le build est déplacé dans
-  `asciidoc-kernel-plugin/` (build autonome) et la racine devient un conteneur
-  (`settings`/`build`/`gradlew`/`ci`/`.github`/`README`), `.git` remonté à la
-  racine (historique conservé).
-* **Publication** `education.cccp:asciidoc-kernel:0.1.0` sur Maven Central
-  (bundle `faacb4ce`) ; garde Sonatype 130791 (website/vcsUrl = dépôt exact).
-* Preuves : `./gradlew help` racine VERT, `compileKotlin`/`compileTestKotlin`
-  sous-build VERT. Rapport `.agents/sessions/001-architecture-0124-publication.adoc`.
+* Architecture 0124 (racine conteneur + build autonome) + publication `0.1.0`
+  (bundle `faacb4ce`).
 
 == Session 000 (CLÔTURÉE)
 
-* Modèle neutre `AsciiDocDocument`/`AsciiDocBlock`/`Inline`/`BlockMetadata`/
-  `SourceLocation` ; `AsciiDocEngine` + `AsciiDocEngineResolver` + capabilities.
-* Adapters `AsciidoctorJEngine` (sourcemap, AST) et `AsciidocKmpEngine`
-  (ASG, includes par splice).
-* Contrat : fixture + 5 decks réels ; 4 tests, 0 échec (bootstrap local).
-* Constat : `asciidoc-kmp 0.1.5` publié sans préprocesseur ligne-à-ligne.
+* Modèle neutre + `AsciiDocEngine` + resolver + adapters + suite de contrat.
 
 == Règles
 
@@ -49,4 +46,4 @@
 * Zéro Python ; English only code/tests.
 * API publique neutre ; pas de types moteur dans le contrat.
 * Architecture 0124 : le build vit dans `asciidoc-kernel-plugin/`, la racine
-  est un conteneur (jamais de `src/` ni de `build.gradle.kts` métier à la racine).
+  est un conteneur (jamais de `src/` ni de build.gradle.kts métier à la racine).

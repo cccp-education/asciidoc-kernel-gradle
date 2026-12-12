@@ -1,0 +1,48 @@
+= Session 003 — author text : `asciidoc-kmp 0.2.0` + release `0.1.2`
+
+:date: 2026-12-12
+:statut: CLÔTURÉE
+:epic: ASCIIDOC-KERNEL (US-8)
+
+== Mission
+
+Suite de S-002. L'auteur d'`asciidoc-kmp` (Michal Harakal) a publié `0.2.0`
+(préprocesseur ligne-à-ligne + `ParseResult.sourceText`) et ouvert une PR draft
+(`asciidoc-kernel-gradle#1`). Mission : review, corriger, merger, publier, puis
+préparer l'adoption côté hyperframes.
+
+== Review (constats)
+
+* **Compile** : le PR utilisait `InlineText.value` (le modèle neutre expose
+  `.text`) → ne compilait pas.
+* **ktlint** : 3 violations (`mapBlocks`/`mapTitle`/`sourceLike` + un chaînage
+  dans le nouveau test).
+* **Fond** : l'inverse des remplacements typographiques par table
+  (`SMART_CHARACTERS`) mappait aussi des caractères **littéraux** que
+  AsciidoctorJ préserve (guillemets `“”`, tirets `–`/`—`), et `mapTitle` ne
+  traitait que le premier niveau (spans imbriqués + paragraphes dérivaient).
+
+== Livré
+
+* `AsciidocKmpEngine.mapInlines` projette chaque `AsgInlineText` via
+  `parsed.sourceText(inline.location)` → **author text** (source exacte, sans
+  substitution ni résolution d'attribut). Une seule seam, récursive.
+* Suppression de `SMART_CHARACTERS`/`sourceLike`/`mapTitle` ; `Context` réduit
+  à la source map.
+* `AsciidocKmpTextProjectionTest` : apostrophe dans un span, guillemets
+  littéraux préservés, paragraphe, séquence `--`.
+* PR #2 mergée (rebase ; commit de Michal conservé et attribué).
+* Release Central **`0.1.2`** (bundle `2717a08e`, AUTOMATIC), propagation
+  repo1 200 (pom/jar/module).
+
+== Preuves
+
+* `compileKotlin`/`compileTestKotlin`/`ktlintCheck` VERT.
+* CI PR #2 verte (run `49032795780`) ; CI `Test` `main` verte.
+* Propagation Central HTTP 200.
+
+== Suivi
+
+* US-8 ✅ (préprocesseur publié en amont et consommé).
+* Reste US-6 : adoption `document`.
+* Côté hyperframes : garde KMP retirée + parité paragraphes (session Watts 076).
