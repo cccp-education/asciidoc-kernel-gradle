@@ -1,0 +1,49 @@
+= Session 005 — cadrage EPIC AK-REVEALJS (capacité Reveal.js engine-neutre)
+:date: 2026-12-13
+:borough: asciidoc-kernel (N1)
+:score: 9/10
+
+== Mission
+
+Ouvrir le cadrage d'une capacité **Reveal.js** dans le noyau, engine-neutre,
+intégrant **toutes les options** existantes et **trois stratégies de moteur** avec
+un contrat unique : AsciidoctorJ direct (correctif durable, IP-safe), asciidoc-kmp
+(expérimental), asciidoctor-gradle (legacy, preuve de parité).
+
+== Contexte (déclencheur)
+
+`slider` convertit aujourd'hui via `org.asciidoctor.jvm.revealjs`
+(`asciidoctor-gradle-jvm:5.0.0-alpha.1`) → `grolifant5`, dont
+`GrolifantServicePlugin` appelle `Gradle.addProjectEvaluationListener` — **interdit
+par Isolated Projects**. Vérifié : `grolifant5-core` **5.4.0 et 5.13.0** contiennent
+l'appel (`javap`) ; dépôt grolifant **archivé** (2024-08) → pas de correctif amont.
+Blast radius mesuré : **1 seul build** (`slider-gradle/`), les autres boroughs
+utilisent `asciidoctorj` (bibliothèque, sans grolifant) et sont verts sous CC+IP.
+
+== Livré (gouvernance pure, zéro code)
+
+* `.agents/CADRAGE_EPIC_AK_REVEALJS.adoc` — cadrage complet :
+  D1..D11 (contrat pur `asciidoc.kernel.revealjs`), contrat cible esquissé
+  (`RevealJsOptions`/`RevealJsRequest`/`RevealJsOutcome`/port `RevealJsRenderer`),
+  **matrice d'options** (3 moteurs × toutes les options slider), **suite de contrat
+  unique** (golden HTML + matrice + dégradation déclarée), **6 US** (AK-RJ-0 ✅ → 6),
+  risques/mitigations, hors scope, traçabilité.
+* INDEX (roadmap), PROMPT_REPRISE, SESSIONS_HISTORY synchronisés.
+* **Handoff** : l'exécution (AK-RJ-1→3) sera **pilotée depuis le borough `slider`**
+  (session cross-borough éditant le N1 `asciidoc-kernel`), conformément à la décision
+  pilote. Le noyau reste **propriétaire du contrat**.
+
+== Décisions clés
+
+* **Additif** : le reader (`ASCIIDOC-KERNEL`) est inchangé ; Reveal.js est une
+  **capacité** (`HTML`/`REVEALJS`) gated par `RevealJsCapabilities`.
+* **Défaut = AsciidoctorJ** (prouvé, IP-safe) ; **asciidoc-kmp = opt-in** gated/
+  dégradé ; **asciidoctor-gradle = legacy**, jamais en prod.
+* **Une suite de contrat** compare les trois moteurs → bascule prouvée avant de
+  supprimer grolifant.
+* Frontière N1 pure (zéro Gradle/réseau/processbuilder) ; template Reveal.js pinné.
+
+== Gates
+
+Gouvernance pure : compiles inchangés, aucun test modifié. Commit docs `[skip ci]`.
+Rapport `.agents/sessions/005-cadrage-ak-revealjs.adoc`.

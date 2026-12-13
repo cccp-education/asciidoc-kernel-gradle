@@ -3,12 +3,12 @@
 :session: 006
 :date: 2026-12-13
 :etat: ✅ S-005 — cadrage EPIC **AK-REVEALJS** (capacité Reveal.js engine-neutre, 3 moteurs : AsciidoctorJ référence / asciidoc-kmp expérimental / asciidoctor-gradle legacy). Gouvernance pure.
-:epic_actif: AK-REVEALJS (cadré)
-:epic_suivant: AK-RJ-1 contrat pur (`RevealJsOptions`/port/capabilities) ; puis AK-RJ-2 adapter AsciidoctorJ.
+:epic_actif: AK-REVEALJS (cadré ; **exécution cross-borough pilotée depuis le borough `slider`**)
+:epic_suivant: exécution pilotée depuis `slider` (S-089) — AK-RJ-1 contrat pur puis AK-RJ-2 adapter AsciidoctorJ. Le noyau reste **propriétaire du contrat**.
 
-== Ordre du jour — prochaine session (S-006)
+== Ordre du jour — prochaine session (S-006, pilotée depuis slider)
 
-1. AK-RJ-1 : contrat pur + unit exhaustifs (zéro moteur).
+1. AK-RJ-1 : contrat pur + unit exhaustifs (zéro moteur) — édition cross-borough de ce N1.
 2. AK-RJ-2 : adapter AsciidoctorJ (référence) + suite de contrat.
 
 == Session 005 (CLÔTURÉE) — cadrage EPIC AK-REVEALJS
