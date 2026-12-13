@@ -32,7 +32,7 @@ class RevealJsRequestTest {
                 options = RevealJsOptions(customCss = "talaria.css"),
             )
 
-        assertEquals("talaria.css", request.attributes()["revealjs_customcss"])
+        assertEquals("talaria.css", request.attributes()["customcss"])
         assertEquals("/tmp/build.gradle.kts", request.attributes()["build-gradle"])
         assertEquals("sky", request.attributes()["revealjs_theme"])
     }

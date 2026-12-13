@@ -31,13 +31,13 @@ class RevealJsAttributeCatalogTest {
 
         assertEquals("sky", attributes["revealjs_theme"])
         assertEquals("slide", attributes["revealjs_transition"])
-        assertEquals("c/t", attributes["revealjs_slideNumber"])
+        assertEquals("c/t", attributes["revealjs_slidenumber"])
         assertEquals("1408", attributes["revealjs_width"])
         assertEquals("792", attributes["revealjs_height"])
         assertEquals("true", attributes["revealjs_controls"])
-        assertEquals("edges", attributes["revealjs_controlsLayout"])
+        assertEquals("edges", attributes["revealjs_controlslayout"])
         assertEquals("true", attributes["revealjs_history"])
-        assertEquals("true", attributes["revealjs_fragmentInURL"])
+        assertEquals("true", attributes["revealjs_fragmentinurl"])
         assertEquals("coderay", attributes["source-highlighter"])
         assertEquals("left", attributes["toc"])
         assertEquals("font", attributes["icons"])
@@ -49,7 +49,7 @@ class RevealJsAttributeCatalogTest {
     fun `optional custom css and images dir are omitted when null`() {
         val attributes = RevealJsAttributeCatalog.attributes(RevealJsOptions())
 
-        assertFalse(attributes.containsKey("revealjs_customcss"))
+        assertFalse(attributes.containsKey("customcss"))
         assertFalse(attributes.containsKey("imagesdir"))
     }
 
@@ -60,8 +60,9 @@ class RevealJsAttributeCatalogTest {
                 RevealJsOptions(customCss = "talaria.css", imagesDir = "./images"),
             )
 
-        assertEquals("talaria.css", attributes["revealjs_customcss"])
+        assertEquals("talaria.css", attributes["customcss"])
         assertEquals("./images", attributes["imagesdir"])
+        assertFalse(attributes.containsKey("revealjs_customtheme"))
     }
 
     @Test
@@ -73,7 +74,7 @@ class RevealJsAttributeCatalogTest {
 
         assertEquals("false", attributes["revealjs_controls"])
         assertEquals("false", attributes["revealjs_history"])
-        assertEquals("false", attributes["revealjs_fragmentInURL"])
+        assertEquals("false", attributes["revealjs_fragmentinurl"])
     }
 
     @Test
@@ -97,9 +98,9 @@ class RevealJsAttributeCatalogTest {
     @Test
     fun `catalog keys match the consumer constants`() {
         assertEquals("revealjs_theme", RevealJsAttributeCatalog.REVEALJS_THEME)
-        assertEquals("revealjs_slideNumber", RevealJsAttributeCatalog.REVEALJS_SLIDENUMBER)
-        assertEquals("revealjs_controlsLayout", RevealJsAttributeCatalog.REVEALJS_CONTROLS_LAYOUT)
-        assertEquals("revealjs_fragmentInURL", RevealJsAttributeCatalog.REVEALJS_FRAGMENT_IN_URL)
+        assertEquals("revealjs_slidenumber", RevealJsAttributeCatalog.REVEALJS_SLIDENUMBER)
+        assertEquals("revealjs_controlslayout", RevealJsAttributeCatalog.REVEALJS_CONTROLS_LAYOUT)
+        assertEquals("revealjs_fragmentinurl", RevealJsAttributeCatalog.REVEALJS_FRAGMENT_IN_URL)
         assertEquals("source-highlighter", RevealJsAttributeCatalog.SOURCE_HIGHLIGHTER)
         assertEquals("imagesdir", RevealJsAttributeCatalog.IMAGESDIR)
     }

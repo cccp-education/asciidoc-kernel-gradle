@@ -23,13 +23,13 @@ object RevealJsAttributeCatalog {
     const val BUILD_GRADLE: String = "build-gradle"
     const val ENDPOINT_URL: String = "endpoint-url"
     const val REVEALJS_THEME: String = "revealjs_theme"
-    const val REVEALJS_CUSTOMCSS: String = "revealjs_customcss"
+    const val CUSTOMCSS: String = "customcss"
     const val REVEALJS_TRANSITION: String = "revealjs_transition"
     const val REVEALJS_HISTORY: String = "revealjs_history"
-    const val REVEALJS_SLIDENUMBER: String = "revealjs_slideNumber"
+    const val REVEALJS_SLIDENUMBER: String = "revealjs_slidenumber"
     const val REVEALJS_CONTROLS: String = "revealjs_controls"
-    const val REVEALJS_CONTROLS_LAYOUT: String = "revealjs_controlsLayout"
-    const val REVEALJS_FRAGMENT_IN_URL: String = "revealjs_fragmentInURL"
+    const val REVEALJS_CONTROLS_LAYOUT: String = "revealjs_controlslayout"
+    const val REVEALJS_FRAGMENT_IN_URL: String = "revealjs_fragmentinurl"
     const val REVEALJS_WIDTH: String = "revealjs_width"
     const val REVEALJS_HEIGHT: String = "revealjs_height"
 
@@ -47,7 +47,7 @@ object RevealJsAttributeCatalog {
             RevealJsOption.CONTROLS_LAYOUT -> listOf(REVEALJS_CONTROLS_LAYOUT)
             RevealJsOption.HISTORY -> listOf(REVEALJS_HISTORY)
             RevealJsOption.FRAGMENT_IN_URL -> listOf(REVEALJS_FRAGMENT_IN_URL)
-            RevealJsOption.CUSTOM_CSS -> listOf(REVEALJS_CUSTOMCSS)
+            RevealJsOption.CUSTOM_CSS -> listOf(CUSTOMCSS)
             RevealJsOption.IMAGES_DIR -> listOf(IMAGESDIR)
             RevealJsOption.SYNTAX_HIGHLIGHTING -> listOf(SOURCE_HIGHLIGHTER)
             RevealJsOption.TOC -> listOf(TOC)
@@ -70,7 +70,7 @@ object RevealJsAttributeCatalog {
             put(REVEALJS_CONTROLS_LAYOUT, options.controlsLayout)
             put(REVEALJS_HISTORY, options.history.toString())
             put(REVEALJS_FRAGMENT_IN_URL, options.fragmentInURL.toString())
-            options.customCss?.let { put(REVEALJS_CUSTOMCSS, it) }
+            options.customCss?.let { put(CUSTOMCSS, it) }
             options.imagesDir?.let { put(IMAGESDIR, it) }
             put(SOURCE_HIGHLIGHTER, options.syntaxHighlighter)
             put(TOC, options.toc)

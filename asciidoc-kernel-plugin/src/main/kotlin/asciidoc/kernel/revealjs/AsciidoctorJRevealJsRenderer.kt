@@ -1,0 +1,98 @@
+package asciidoc.kernel.revealjs
+
+import org.asciidoctor.Asciidoctor
+import org.asciidoctor.Attributes
+import org.asciidoctor.Options
+import org.asciidoctor.SafeMode
+import java.io.File
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+
+/**
+ * The reference Reveal.js engine adapter.
+ *
+ * It converts the neutral [RevealJsRequest] into an AsciidoctorJ call using the
+ * `revealjs` backend, then writes the returned HTML into
+ * [RevealJsRequest.outputDir] and copies [RevealJsRequest.assetsDir] alongside.
+ * The engine is injected so a consumer can supply an AsciidoctorJ instance
+ * configured with the `asciidoctor-revealjs` converter (and the pinned
+ * Reveal.js runtime); the kernel never fetches gems or runs a process.
+ *
+ * A recoverable engine failure (missing converter, malformed source) never
+ * throws: it returns [RevealJsOutcome.Degraded].
+ */
+class AsciidoctorJRevealJsRenderer(
+    private val asciidoctor: Asciidoctor = Asciidoctor.Factory.create(),
+) : RevealJsRenderer {
+    override val id: String = RevealJsEngineIds.ASCIIDOCTORJ
+
+    override val capabilities: RevealJsCapabilities = RevealJsCapabilities.ALL
+
+    override fun render(request: RevealJsRequest): RevealJsResult {
+        val htmlFile = request.outputDir.resolve(htmlFileName(request.source.path))
+        return try {
+            val html = asciidoctor.convert(request.source.text, optionsFor(request))
+            request.outputDir.mkdirs()
+            htmlFile.writeText(html, Charsets.UTF_8)
+            RevealJsResult.rendered(htmlFile, copyAssets(request.assetsDir, request.outputDir))
+        } catch (failure: RuntimeException) {
+            RevealJsResult.degraded(reasonOf(failure), htmlFile.takeIf { it.isFile })
+        }
+    }
+
+    private fun optionsFor(request: RevealJsRequest): Options {
+        val attributes = Attributes.builder().build()
+        attributes.setAttributes(attributeValues(request))
+        val builder =
+            Options
+                .builder()
+                .backend(BACKEND)
+                .standalone(true)
+                .safe(SafeMode.UNSAFE)
+                .attributes(attributes)
+        request.source.baseDir?.let { builder.baseDir(it) }
+        return builder.build()
+    }
+
+    private fun attributeValues(request: RevealJsRequest): HashMap<String, Any> {
+        val values = HashMap<String, Any>()
+        request.attributes().forEach { (key, value) -> values[key] = value }
+        return values
+    }
+
+    private fun copyAssets(
+        assetsDir: File?,
+        outputDir: File,
+    ): List<File> {
+        if (assetsDir == null || !assetsDir.isDirectory) return emptyList()
+        val root = assetsDir.toPath()
+        val copied = mutableListOf<File>()
+        Files.walk(root).use { paths ->
+            paths
+                .filter { Files.isRegularFile(it) }
+                .sorted()
+                .forEach { source ->
+                    val target = outputDir.toPath().resolve(root.relativize(source))
+                    Files.createDirectories(target.parent)
+                    Files.copy(source, target, StandardCopyOption.REPLACE_EXISTING)
+                    copied += target.toFile()
+                }
+        }
+        return copied
+    }
+
+    private fun reasonOf(failure: RuntimeException): String =
+        failure.message?.takeIf { it.isNotBlank() } ?: "asciidoctorj reveal.js rendering failed (${failure.javaClass.simpleName})"
+
+    private fun htmlFileName(path: String): String {
+        if (path.isBlank() || path == IN_MEMORY_PATH) return "index.html"
+        val name = File(path).name
+        val base = name.substringBeforeLast('.', name)
+        return if (base.isBlank()) "index.html" else "$base.html"
+    }
+
+    private companion object {
+        const val BACKEND = "revealjs"
+        const val IN_MEMORY_PATH = "<memory>"
+    }
+}
