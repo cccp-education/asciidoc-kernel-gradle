@@ -4,6 +4,7 @@ import org.asciidoctor.Asciidoctor
 import org.asciidoctor.Attributes
 import org.asciidoctor.Options
 import org.asciidoctor.SafeMode
+import org.asciidoctor.jruby.AsciidoctorJRuby
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
@@ -105,8 +106,14 @@ class AsciidoctorJRevealJsRenderer(
         return if (base.isBlank()) "index.html" else "$base.html"
     }
 
-    private companion object {
+    companion object {
         const val BACKEND = "revealjs"
         const val IN_MEMORY_PATH = "<memory>"
+
+        /** A renderer using the vendored converter, ready to render without a Ruby tool chain. */
+        fun withBundledConverter(): AsciidoctorJRevealJsRenderer =
+            AsciidoctorJRevealJsRenderer(
+                AsciidoctorJRuby.Factory.create(RevealJsConverter.cachedGemHome().absolutePath),
+            )
     }
 }

@@ -2,7 +2,6 @@ package asciidoc.kernel.revealjs
 
 import asciidoc.kernel.AsciiDocSource
 import org.asciidoctor.jruby.AsciidoctorJRuby
-import org.junit.jupiter.api.Assumptions.assumeTrue
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.Test
@@ -11,18 +10,20 @@ import kotlin.test.assertTrue
 /**
  * The reference-engine contract.
  *
- * It runs only when an AsciidoctorJ gem home containing the
- * `asciidoctor-revealjs` converter is provided through the
- * `revealjs.gem.home` system property, so the default CI stays offline. The
- * same assertions can be reused by future adapters (`asciidoc-kmp`,
- * `asciidoctor-gradle`) by swapping the renderer factory.
+ * It renders with the vendored `asciidoctor-revealjs` converter by default, so
+ * the real engine is exercised in CI without a Ruby tool chain. An external gem
+ * home can still be supplied through `revealjs.gem.home` to validate another
+ * converter build. The same assertions can be reused by future adapters
+ * (`asciidoc-kmp`, `asciidoctor-gradle`) by swapping the renderer factory.
  */
 class AsciidoctorJRevealJsRendererContractTest {
-    private val gemHome: File? = System.getProperty("revealjs.gem.home")?.let(::File)
-
     private fun referenceRenderer(): AsciidoctorJRevealJsRenderer {
-        assumeTrue(gemHome?.isDirectory == true, "revealjs.gem.home is not configured")
-        return AsciidoctorJRevealJsRenderer(AsciidoctorJRuby.Factory.create(requireNotNull(gemHome).absolutePath))
+        val gemHome = System.getProperty("revealjs.gem.home")?.let(::File)
+        return if (gemHome != null) {
+            AsciidoctorJRevealJsRenderer(AsciidoctorJRuby.Factory.create(gemHome.absolutePath))
+        } else {
+            AsciidoctorJRevealJsRenderer.withBundledConverter()
+        }
     }
 
     private fun deck(outputDir: File): RevealJsRequest =
