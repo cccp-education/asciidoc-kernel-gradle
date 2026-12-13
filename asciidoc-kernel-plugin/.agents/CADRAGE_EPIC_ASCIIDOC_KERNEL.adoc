@@ -67,10 +67,10 @@ l'artefact publié `0.1.5`**.
 | US-2 | Adapter `AsciidoctorJEngine` (AST → modèle, sourcemap) | 3 | ✅ S-000
 | US-3 | Adapter `AsciidocKmpEngine` (ASG → modèle, includes par splice) | 3 | ✅ S-000
 | US-4 | Suite de contrat + fixture + 5 decks réels | 3 | ✅ S-000
-| US-5 | Adoption hyperframes : reader derrière un port, parseurs maison remplacés | 5 | 🟡 À FAIRE (HF)
-| US-6 | Adoption document : reader pour diagnostics/structure, renderer inchangé | 3 | 🟡 À FAIRE (DOC)
-| US-7 | Release `0.1.0` + catalogue workspace-bom + consommateurs | 2 | 🟡 À FAIRE (MEM)
-| US-8 | Préprocesseur KMP (includes/leveloffset/tags/conditionnels) quand publié | 3 | 🟡 À FAIRE (attente release amont)
+| US-5 | Adoption hyperframes : reader derrière un port, parseurs maison remplacés | 5 | ✅ S-067/S-068 (HF-AK-1→4)
+| US-6 | Adoption document : reader pour diagnostics/structure, renderer inchangé | 3 | ✅ CADUQUE — `document` n'a qu'un renderer AsciidoctorJ
+| US-7 | Release `0.1.0` + catalogue workspace-bom + consommateurs | 2 | ✅ S-001/S-002/S-003 (`0.1.0`/`0.1.1`/`0.1.2`)
+| US-8 | Préprocesseur KMP (includes/leveloffset/tags/conditionnels) quand publié | 3 | ✅ S-003 — `asciidoc-kmp 0.2.0`
 | *Total* | | *23* |
 |===
 

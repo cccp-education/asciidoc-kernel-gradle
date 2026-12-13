@@ -11,9 +11,9 @@ hyperframes (reader port, défaut `asciidoctorj`, opt-in `asciidoc-kmp`).
 
 == Roadmap
 
-* **ASCIIDOC-KERNEL** 🟡 US-0→US-5 ✅ (S-000/S-067/S-068, hyperframes 0.0.18/0.0.19) ;
-  US-7 ✅ (`0.1.0`/`0.1.1` Central + catalogue workspace-bom 0.0.177/0.0.178) ;
-  reste **US-6** adoption `document`, **US-8** préprocesseur KMP (amont).
+* **ASCIIDOC-KERNEL** ✅ TERMINÉ : US-0→US-5, US-7, US-8 ✅ ;
+  **US-6 CADUQUE** (`document` n'a qu'un renderer AsciidoctorJ, pas de besoin de
+  modèle neutre).
 * Voir `BACKLOG.adoc` et `.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.
 
 == Layout (article 0124)

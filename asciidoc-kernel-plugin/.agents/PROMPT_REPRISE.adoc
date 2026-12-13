@@ -3,14 +3,14 @@
 :session: 004
 :date: 2026-12-12
 :etat: ✅ S-003 — author text (`asciidoc-kmp 0.2.0`) : projection `ParseResult.sourceText` ; release `0.1.2` ; US-8 ✅.
-:epic_actif: ASCIIDOC-KERNEL (US-6)
-:epic_suivant: US-6 adoption `document` (diagnostics/structure, renderer AsciidoctorJ inchangé).
+:epic_actif: — (aucun ; EPIC ASCIIDOC-KERNEL TERMINÉ)
+:epic_suivant: — US-6 CADUQUE ; maintenance + suivi des consommateurs.
 
 == Ordre du jour — prochaine session (S-004)
 
-1. **US-6** adoption `document` : lire la structure/diagnostics via le noyau,
-   renderer AsciidoctorJ inchangé.
-2. Suivre les consommateurs (`hyperframes 0.0.22`).
+1. Maintenance / suivre les consommateurs (`hyperframes 0.0.22`).
+2. US-6 `document` : **CADUQUE** (un seul renderer AsciidoctorJ, pas de besoin de
+   modèle neutre).
 
 == Session 003 (CLÔTURÉE) — author text (`asciidoc-kmp 0.2.0`)
 
