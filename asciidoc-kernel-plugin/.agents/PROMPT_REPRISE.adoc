@@ -1,61 +1,55 @@
 = PROMPT_REPRISE — AsciiDoc Kernel (N1)
 
-:session: 007
+:session: 008
 :date: 2026-12-13
-:etat: ✅ S-006 — AK-RJ-1 (contrat Reveal.js pur) + AK-RJ-2 (adapter AsciidoctorJ + suite de contrat) livrés, commits `8cc4c1d`/`4da80d1`
-:epic_actif: AK-REVEALJS (US-0/1/2 ✅ ; US-3→6 restantes)
-:epic_suivant: AK-RJ-2b (runtime Reveal.js 5.2.1 pinné en ressources) puis AK-RJ-3/6 et adoption slider
+:etat: ✅ S-007 — AK-RJ-2b (runtime Reveal.js 5.2.1) + AK-RJ-2c (converter `asciidoctor-revealjs` 5.2.0) embarqués ; contrat réel en CI
+:epic_actif: AK-REVEALJS (US-0/1/2 + 2b/2c ✅ ; US-3→6 restantes)
+:epic_suivant: AK-RJ-6 (publication `0.1.3` + catalogue MEMPHIS), AK-RJ-3, puis adoption slider
 
 == État du code (sortie de session)
 
-* Package `asciidoc.kernel.revealjs` : `RevealJsOptions`, `RevealJsOption`,
-  `RevealJsAttributeCatalog`, `RevealJsCapabilities`, `RevealJsRequest`,
-  `RevealJsResult`/`RevealJsOutcome`, `RevealJsRenderer`,
-  `RevealJsRendererResolver`, `RevealJsException`, `RevealJsEngineIds`.
-* Adapter `AsciidoctorJRevealJsRenderer` (backend `revealjs`, attributs,
-  baseDir, copie d'assets, dégradation totale, zéro throw).
-* Tests : 6 suites (fakes, zéro moteur) + contrat réel skip-gated
-  (`-Drevealjs.gem.home`).
-* Dernière version publiée : `0.1.2` ; le contrat Reveal.js n'est **pas publié**.
-* Working tree propre ; CI `Test` du push = preuve.
+* Noyau **auto-suffisant** : `RevealJsRuntime` (Reveal.js 5.2.1 : dist,
+  thèmes, polices, MIT, manifeste) et `RevealJsConverter`
+  (`asciidoctor-revealjs` 5.2.0 : gem home matérialisé, gemspec sans
+  dépendance).
+* `AsciidoctorJRevealJsRenderer.withBundledConverter()` rend sans chaîne Ruby
+  externe ; `render` copie runtime + assets consommateur (override).
+* Contrat réel **exécuté en CI** (plus de skip-gate) ; override
+  `-Drevealjs.gem.home` conservé.
+* Tests revealjs : 10 suites (~75 tests, 2 contrat réel).
+* Dernière version publiée : `0.1.2` ; le contrat/runtime/converter ne sont
+  **pas publiés** (AK-RJ-6).
+* CI `Test` verte `49157772630` ; working tree propre.
 
-== Ordre du jour — prochaine session (S-007)
+== Ordre du jour — prochaine session (S-008)
 
-1. **AK-RJ-2b (D8)** : embarquer Reveal.js 5.2.1 (dist + plugins + licence MIT)
-   en ressources `src/main/resources/revealjs/`, copie par l'adapter
-   (`RevealJsRequest.outputDir`), golden matrice exécutable en CI sans
-   `revealjs.gem.home` externe.
+1. **AK-RJ-6** : bump + publication `0.1.3` (Central/Portal), catalogue MEMPHIS
+   (`asciidoc-kernel`), guide consommateur (slider).
 2. **AK-RJ-3** : suite de contrat inter-moteurs réutilisable (golden normalisé +
-   matrice + dégradation) — prête pour `asciidoc-kmp`.
-3. **AK-RJ-6** : publication `0.1.3` (Central/Portal) + catalogue MEMPHIS +
-   doc consommateur (slider).
+   matrice + dégradation), prête pour `asciidoc-kmp`.
+3. **AK-RJ-4/5** : adapters expérimental/legacy (parité), après adoption slider.
+
+== Session 007 (CLÔTURÉE) — AK-RJ-2b/2c
+
+* AK-RJ-2b : runtime Reveal.js 5.2.1 pinné en ressources + copie par l'adapter.
+* AK-RJ-2c : converter `asciidoctor-revealjs` 5.2.0 en gem home + factory
+  `withBundledConverter()` ; contrat réel exécuté en CI.
+* Commits `48388d8`, `67a9497` ; CI `49157393796`, `49157772630`.
+* Doc `.agents/sessions/007-ak-rj-2b-2c-runtime-converter.adoc`.
 
 == Session 006 (CLÔTURÉE) — AK-RJ-1 + AK-RJ-2
 
-* AK-RJ-1 : contrat pur (options, catalogue, capabilities, request/result,
-  port, resolver) — 6 suites de tests (~48).
-* AK-RJ-2 : `AsciidoctorJRevealJsRenderer` + suite de contrat (unit proxy +
-  réel skip-gated).
-* Découvertes : CSS additionnelle = `customcss` (pas `revealjs_customcss`) ;
-  clés `revealjs_*` minuscules ; le gem ne livre pas le runtime Reveal.js.
-* Doc `.agents/sessions/006-ak-rj-1-2-contract-adapter.adoc`.
+* Contrat pur `asciidoc.kernel.revealjs` + adapter `AsciidoctorJRevealJsRenderer`
+  + suite de contrat (unit proxy + réel). Commits `8cc4c1d`, `4da80d1`
+  (+ fix `d601b62`) ; CI `49157027771`.
+* Découvertes : CSS additionnelle = `customcss` ; clés `revealjs_*` minuscules.
 
 == Session 005 (CLÔTURÉE) — cadrage EPIC AK-REVEALJS
 
-* Capacité Reveal.js engine-neutre en N1 : `RevealJsOptions` + port
-  `RevealJsRenderer` + `RevealJsCapabilities`, **3 stratégies** (AsciidoctorJ
-  direct = défaut IP-safe ; asciidoc-kmp = expérimental capability-gated ;
-  asciidoctor-gradle = legacy preuve de parité), **une** suite de contrat.
-* Motif : `asciidoctor-gradle`→`grolifant5` appelle
-  `Gradle.addProjectEvaluationListener` (IP interdit ; toutes versions ; dépôt
-  archivé) → correctif durable pour slider.
-* Doc `.agents/CADRAGE_EPIC_AK_REVEALJS.adoc`.
-
-== Session 004 (CLÔTURÉE) — US-2 parité + D6 + US-6 CADUQUE
-
-* `AsciiDocEngineContractTest` : parité inter-moteurs des paragraphes.
-* `AsciidocKmpEngine` : suppression branche morte + include URL → `include-url`.
-* US-6 `document` CADUQUE. CI `Test` `49050149459` verte.
+* Capacité Reveal.js engine-neutre en N1 : contrat/port/capabilities,
+  **3 stratégies** (AsciidoctorJ référence IP-safe, asciidoc-kmp expérimental,
+  asciidoctor-gradle legacy), une suite de contrat. Doc
+  `.agents/CADRAGE_EPIC_AK_REVEALJS.adoc`.
 
 == Règles
 

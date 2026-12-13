@@ -62,3 +62,20 @@
   `slideNumber: 'c/t'`, `width: 1408`, `height: 792`, `talaria.css`).
 * Tests délégués CI (Local = Build) ; le vrai moteur n'est requis que par le
   contrat skip-gated.
+
+== Session 007 — AK-RJ-2b/2c (runtime + converter embarqués)
+
+* `RevealJsRuntimeTest` (5 tests) : version metadata == constante, index des
+  points d'entrée (reveal.js/reveal.css/reset.css/LICENSE/thèmes/polices),
+  chaque entrée existe en ressource, `copyTo` écrit toutes les entrées non
+  vides, idempotence.
+* `RevealJsConverterTest` (4 tests) : index (entry point/gemspec/template),
+  gemspec versionné sans dépendance runtime, matérialisation du gem home
+  (`specifications/` + `gems/.../lib` + `templates/`), cache `cachedGemHome`
+  idempotent.
+* `AsciidoctorJRevealJsRendererContractTest` (2 tests, **désormais exécutés en
+  CI**) : rendu réel via le converter embarqué — structure Reveal.js et matrice
+  d'options (thème, transition, slideNumber, width/height, `customcss`).
+* `AsciidoctorJRevealJsRendererTest` (9 tests) : id/capabilities, nommage,
+  mapping backend/attributs/baseDir, copie runtime + assets consommateur,
+  dégradation sans throw.

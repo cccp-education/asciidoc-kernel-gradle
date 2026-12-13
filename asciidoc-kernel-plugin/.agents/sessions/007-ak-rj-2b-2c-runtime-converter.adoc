@@ -1,0 +1,56 @@
+= Session 007 — AK-RJ-2b/2c : runtime Reveal.js + converter embarqués
+:date: 2026-12-13
+:borough: asciidoc-kernel (N1) — session pilotée depuis slider (S-090)
+:score: 9/10
+
+== Mission
+
+Rendre l'adapter Reveal.js du noyau **auto-suffisant** : le gem
+`asciidoctor-revealjs` ne publie ni runtime ni artefact JVM, et le legacy plugin
+Gradle téléchargeait le runtime depuis GitHub. Embarquer les deux briques et
+faire tourner le contrat réel en CI.
+
+== Livré
+
+* **AK-RJ-2b** (commit `48388d8`) — runtime **Reveal.js 5.2.1** :
+  `src/main/resources/asciidoc/kernel/revealjs/runtime/` (`dist/reveal.js`,
+  `reveal.css`, `reset.css`, thèmes CSS, polices, `LICENSE`, `VERSION`,
+  `runtime-index.txt`). `RevealJsRuntime` (entrées + copie + version) ;
+  `AsciidoctorJRevealJsRenderer.copyAssets` copie le runtime puis les assets
+  consommateur qui **surchargent** le runtime (clé = chemin relatif, tri stable).
+* **AK-RJ-2c** (commit `67a9497`) — converter **`asciidoctor-revealjs` 5.2.0** :
+  gem home (`gems/asciidoctor-revealjs-5.2.0/{lib,templates}`, gemspec sans
+  dépendance runtime, `LICENSE.adoc`, `converter-index.txt`).
+  `RevealJsConverter` matérialise le gem home (cache `java.io.tmpdir`,
+  idempotent) ; `AsciidoctorJRevealJsRenderer.withBundledConverter()` construit
+  l'engine AsciidoctorJ prêt à rendre.
+* Contrat réel **désormais exécuté en CI** (plus de `assumeTrue`) : override
+  `-Drevealjs.gem.home` conservé.
+* Tests : `RevealJsRuntimeTest` (5) + `RevealJsConverterTest` (4) ; contrat
+  réel 2/2.
+
+== Découvertes
+
+* AsciidoctorJ 3.0.1 embarque `asciidoctor 2.0.26`, `slim 4.1.0`, `tilt 2.0.11`
+  et `json` (JRuby) → le converter n'a besoin d'aucune gem supplémentaire ; le
+  gemspec embarqué n'expose **aucune dépendance runtime** (pas d'activation
+  RubyGems parasite).
+* Le gem ne contient pas de runtime : il faut les deux embarquements (runtime +
+  converter) pour un rendu offline.
+* Le converter utilise `templates/` à la racine de la gem ; le gem home
+  matérialisé reproduit ce layout exact.
+
+== Gates
+
+* `compileKotlin`, `compileTestKotlin`, `ktlintCheck`, `detekt`, `assemble`
+  VERTS (jar ~1,5 Mo compressé).
+* **CI `Test` verte `49157393796`** (runtime) puis **`49157772630`** (converter +
+  contrat réel exécuté, structure + matrice d'options).
+
+== Suite (S-008)
+
+* **AK-RJ-6** : publication `0.1.3` (Central/Portal) + catalogue MEMPHIS +
+  guide consommateur (slider).
+* **AK-RJ-3** : suite inter-moteurs réutilisable (golden normalisé + dégradation).
+* **AK-RJ-4/5** : adapters `asciidoc-kmp` (expérimental) et `asciidoctor-gradle`
+  (legacy, parité seulement) — après l'adoption slider.

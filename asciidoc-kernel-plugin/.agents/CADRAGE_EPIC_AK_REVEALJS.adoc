@@ -1,6 +1,6 @@
 = CADRAGE — EPIC AK-REVEALJS (capacité Reveal.js engine-neutre, N1)
 :date: 2026-12-13
-:statut: 🟡 EN COURS — AK-RJ-0/1/2 ✅ (S-005/S-006) ; AK-RJ-2b/3/4/5/6 restantes
+:statut: 🟡 EN COURS — AK-RJ-0/1/2 ✅ (S-005/S-006), AK-RJ-2b/2c ✅ (S-007) ; AK-RJ-3/4/5/6 restantes
 :epic: AK-REVEALJS
 :portee: N1 `asciidoc-kernel-gradle` (contrat + adapters) ; consommateurs N2 (slider, …)
 :consomme_par: `SLD-ASCIIDOCTORJ` (slider)
@@ -177,11 +177,12 @@ Légende : ✅ supporté, ⚠️ support partiel → `Degraded` déclaré (jamai
 _Ordre_ : AK-RJ-1 → AK-RJ-2 → AK-RJ-3 → (AK-RJ-4 / AK-RJ-5 en parallèle) → AK-RJ-6.
 `SLD-ASCIIDOCTORJ` consomme AK-RJ-1/2/3 + AK-RJ-6.
 
-_AK-RJ-2b (D8, ouverte S-006)_ : le gem `asciidoctor-revealjs` **ne livre pas**
-le runtime Reveal.js (dist/plugins). Avant l'adoption consommateur, embarquer
-**Reveal.js 5.2.1** pinné en ressources N1 (dist + notes/highlight/zoom/search,
-licence MIT), copié par l'adapter ; le golden/matrice devient exécutable en CI
-sans gem home externe.
+_AK-RJ-2b/2c (D8, livrées S-007)_ : le gem `asciidoctor-revealjs` **ne livre ni**
+runtime **ni** artefact JVM. Le noyau embarque désormais **Reveal.js 5.2.1**
+pinné (dist + thèmes + polices, licence MIT) et le converter
+**`asciidoctor-revealjs` 5.2.0** (gem home matérialisé, gemspec sans dépendance).
+`AsciidoctorJRevealJsRenderer.withBundledConverter()` rend sans chaîne Ruby
+externe ; le contrat réel est exécuté en CI.
 
 == Dépendances croisées
 

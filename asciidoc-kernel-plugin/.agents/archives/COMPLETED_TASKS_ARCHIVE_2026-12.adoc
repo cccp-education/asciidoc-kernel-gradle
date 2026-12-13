@@ -17,3 +17,11 @@
 
 * Capacité Reveal.js engine-neutre (contrat + port + capabilities, 3 moteurs,
   une suite de contrat). Doc `.agents/CADRAGE_EPIC_AK_REVEALJS.adoc`.
+
+== Session 007 — 2026-12-13 — AK-RJ-2b/2c : runtime + converter embarqués
+
+* `RevealJsRuntime` (Reveal.js 5.2.1 : dist/thèmes/polices + MIT + manifeste)
+  et `RevealJsConverter` (`asciidoctor-revealjs` 5.2.0 : gem home matérialisé,
+  gemspec sans dépendance runtime) ; `withBundledConverter()`.
+* Le contrat réel est exécuté en CI sans gem externe (runs `49157393796`,
+  `49157772630`). Commits `48388d8`, `67a9497`.
