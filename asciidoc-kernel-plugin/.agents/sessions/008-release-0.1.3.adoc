@@ -1,0 +1,32 @@
+= Session 008 — Publication `asciidoc-kernel 0.1.3` (Maven Central)
+:date: 2026-12-13
+:borough: asciidoc-kernel (N1) — release pilotée depuis slider (S-091)
+:score: 9/10
+
+== Mission
+
+Publier le noyau `asciidoc-kernel 0.1.3` (contrat Reveal.js + adapter
+AsciidoctorJ + runtime + converter embarqués) pour débloquer l'adoption slider
+(`SLD-ASCIIDOCTORJ`).
+
+== Livré
+
+* Bump `version` par défaut `0.1.2 → 0.1.3` (commit `fb866d3`).
+* `publishToMavenLocal` puis `publishAggregationToCentralPortal` :
+  bundle nmcp **`009f8fe2-c010-45ce-8535-faf41566dc86`** (AUTOMATIC).
+* Propagation vérifiée repo1 : POM et JAR `.../asciidoc-kernel/0.1.3/...`
+  **HTTP 200**.
+* Contenu publié : `asciidoc.kernel.revealjs` (contrat, adapter, runtime
+  Reveal.js 5.2.1, converter `asciidoctor-revealjs` 5.2.0) + reader existant.
+
+== Gates
+
+* Aucun test modifié (release pure) ; build de publication signé (GPG).
+* Consommateur immédiat : slider a résolu `0.1.3` depuis Central en CI
+  (slider `Full Tests` verte `49160265811`).
+
+== Reste (AK-RJ-6 partiel)
+
+* **Catalogue MEMPHIS** : `asciidoc-kernel 0.1.3` + `slider-plugin 0.0.21`
+  (publication BOM/catalog) — session MEMPHIS dédiée.
+* AK-RJ-3 (suite inter-moteurs), AK-RJ-4/5 (adapters expérimental/legacy).

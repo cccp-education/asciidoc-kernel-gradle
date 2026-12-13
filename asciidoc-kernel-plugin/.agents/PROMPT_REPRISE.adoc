@@ -1,10 +1,10 @@
 = PROMPT_REPRISE — AsciiDoc Kernel (N1)
 
-:session: 008
+:session: 009
 :date: 2026-12-13
-:etat: ✅ S-007 — AK-RJ-2b (runtime Reveal.js 5.2.1) + AK-RJ-2c (converter `asciidoctor-revealjs` 5.2.0) embarqués ; contrat réel en CI
-:epic_actif: AK-REVEALJS (US-0/1/2 + 2b/2c ✅ ; US-3→6 restantes)
-:epic_suivant: AK-RJ-6 (publication `0.1.3` + catalogue MEMPHIS), AK-RJ-3, puis adoption slider
+:etat: ✅ S-008 — publication `asciidoc-kernel 0.1.3` sur Maven Central (bundle `009f8fe2`, repo1 200)
+:epic_actif: AK-REVEALJS (US-0/1/2 + 2b/2c ✅ ; AK-RJ-3/4/5/6-catalogue restantes)
+:epic_suivant: catalogue MEMPHIS (`asciidoc-kernel 0.1.3`) puis AK-RJ-3/4/5
 
 == État du code (sortie de session)
 
@@ -17,17 +17,23 @@
 * Contrat réel **exécuté en CI** (plus de skip-gate) ; override
   `-Drevealjs.gem.home` conservé.
 * Tests revealjs : 10 suites (~75 tests, 2 contrat réel).
-* Dernière version publiée : `0.1.2` ; le contrat/runtime/converter ne sont
-  **pas publiés** (AK-RJ-6).
-* CI `Test` verte `49157772630` ; working tree propre.
+* **Dernière version publiée : `0.1.3`** (Maven Central, bundle `009f8fe2`,
+  repo1 200) — consommée par slider (CI `49160265811`).
+* CI `Test` verte au dernier commit de code ; working tree propre.
 
-== Ordre du jour — prochaine session (S-008)
+== Ordre du jour — prochaine session (S-009)
 
-1. **AK-RJ-6** : bump + publication `0.1.3` (Central/Portal), catalogue MEMPHIS
-   (`asciidoc-kernel`), guide consommateur (slider).
+1. **Catalogue MEMPHIS** : déclarer `asciidoc-kernel 0.1.3` (+ `slider-plugin
+   0.0.21`) et publier BOM/catalog — session MEMPHIS dédiée.
 2. **AK-RJ-3** : suite de contrat inter-moteurs réutilisable (golden normalisé +
    matrice + dégradation), prête pour `asciidoc-kmp`.
-3. **AK-RJ-4/5** : adapters expérimental/legacy (parité), après adoption slider.
+3. **AK-RJ-4/5** : adapters expérimental/legacy (parité).
+
+== Session 008 (CLÔTURÉE) — publication 0.1.3
+
+* Bump `0.1.3` + `publishAggregationToCentralPortal` (bundle `009f8fe2`,
+  AUTOMATIC) ; propagation repo1 POM/JAR 200. Commit `fb866d3`.
+* Doc `.agents/sessions/008-release-0.1.3.adoc`.
 
 == Session 007 (CLÔTURÉE) — AK-RJ-2b/2c
 

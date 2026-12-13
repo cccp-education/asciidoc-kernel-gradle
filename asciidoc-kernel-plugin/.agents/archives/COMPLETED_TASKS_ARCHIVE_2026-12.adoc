@@ -25,3 +25,9 @@
   gemspec sans dépendance runtime) ; `withBundledConverter()`.
 * Le contrat réel est exécuté en CI sans gem externe (runs `49157393796`,
   `49157772630`). Commits `48388d8`, `67a9497`.
+
+== Session 008 — 2026-12-13 — publication `asciidoc-kernel 0.1.3`
+
+* Bump `0.1.3` + publication Maven Central (bundle `009f8fe2`, AUTOMATIC),
+  propagation repo1 POM/JAR 200. Commit `fb866d3`.
+* Consommé par slider (CI `49160265811`). Catalogue MEMPHIS restant (AK-RJ-6).

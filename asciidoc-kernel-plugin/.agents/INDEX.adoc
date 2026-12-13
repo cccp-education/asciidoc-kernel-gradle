@@ -1,5 +1,7 @@
 = INDEX — AsciiDoc Kernel (N1)
 
+_Derniere mise a jour_ : 2026-12-13 — Session **008** — **publication `asciidoc-kernel 0.1.3`** (Maven Central, bundle `009f8fe2`, AUTOMATIC, repo1 POM/JAR HTTP 200) ; commit `fb866d3`. Consommée par slider (CI `49160265811`). Rapport `.agents/sessions/008-release-0.1.3.adoc`.
+
 _Derniere mise a jour_ : 2026-12-13 — Session **007** — **AK-RJ-2b/2c** : noyau auto-suffisant — runtime **Reveal.js 5.2.1** pinné en ressources (`RevealJsRuntime`, dist/thèmes/polices + MIT) et converter **`asciidoctor-revealjs` 5.2.0** embarqué (`RevealJsConverter`, gem home matérialisé, `withBundledConverter()`) ; **le contrat réel tourne en CI** sans gem externe. Commits `48388d8`, `67a9497` ; CI verte `49157393796`, `49157772630`. Rapport `.agents/sessions/007-ak-rj-2b-2c-runtime-converter.adoc`.
 
 _Derniere mise a jour_ : 2026-12-13 — Session **006** — **AK-RJ-1 + AK-RJ-2** : contrat Reveal.js engine-neutre (`asciidoc.kernel.revealjs` : options/catalogue/capabilities/request/result/port/resolver) + adapter `AsciidoctorJRevealJsRenderer` (backend revealjs, assets, **dégradation totale**) + suite de contrat (unit + réel skip-gated). Découverte : CSS additionnelle = `customcss` ; runtime Reveal.js non livré par le gem (AK-RJ-2b/D8). Commits `8cc4c1d`, `4da80d1` (+ fix `d601b62`) ; CI `Test` verte `49157027771`. Rapport `.agents/sessions/006-ak-rj-1-2-contract-adapter.adoc`.
@@ -24,12 +26,15 @@ hyperframes (reader port, défaut `asciidoctorj`, opt-in `asciidoc-kmp`).
   modèle neutre).
 * **AK-REVEALJS** 🟡 EN COURS — capacité Reveal.js engine-neutre (contrat +
   port + capabilities + 3 adapters + suite de contrat). **AK-RJ-0 ✅ (S-005),
-  AK-RJ-1 ✅ + AK-RJ-2 ✅ (S-006), AK-RJ-2b ✅ + AK-RJ-2c ✅ (S-007)** ; restantes :
-  AK-RJ-3 (suite inter-moteurs), AK-RJ-4/5 (adapters expérimental/legacy),
-  AK-RJ-6 (publication `0.1.3` + catalogue MEMPHIS). Le noyau est
-  **auto-suffisant** : runtime Reveal.js 5.2.1 + converter
+  AK-RJ-1 ✅ + AK-RJ-2 ✅ (S-006), AK-RJ-2b ✅ + AK-RJ-2c ✅ (S-007), publication
+  0.1.3 ✅ (S-008)** ; restantes : AK-RJ-3 (suite inter-moteurs), AK-RJ-4/5
+  (adapters expérimental/legacy), catalogue MEMPHIS 0.1.3 (AK-RJ-6). Le noyau
+  est **auto-suffisant** : runtime Reveal.js 5.2.1 + converter
   `asciidoctor-revealjs` 5.2.0 embarqués, contrat réel exécuté en CI.
-  Consommé par `SLD-ASCIIDOCTORJ` (slider). Doc `CADRAGE_EPIC_AK_REVEALJS.adoc`.
+  Consommé par `SLD-ASCIIDOCTORJ` (slider, EPIC fermé S-091).
+  Doc `CADRAGE_EPIC_AK_REVEALJS.adoc`.
+* **Publication** : `asciidoc-kernel 0.1.3` sur Maven Central (S-008) ; catalogue
+  MEMPHIS `0.1.3` restant (AK-RJ-6).
 * Voir `BACKLOG.adoc` et `.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.
 
 == Layout (article 0124)
