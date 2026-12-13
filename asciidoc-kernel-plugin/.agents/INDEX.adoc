@@ -1,5 +1,7 @@
 = INDEX — AsciiDoc Kernel (N1)
 
+_Derniere mise a jour_ : 2026-12-13 — Session **004** — **US-2** (parité author-text inter-moteurs des paragraphes + nettoyage D6 : branche `ConditionalBlock` morte + `depth` retirés, include URL → `include-url`) **+ US-6 CADUQUE**. EPIC ASCIIDOC-KERNEL TERMINÉ. Rapport `.agents/sessions/004-us2-parity-d6-us6-caduque.adoc`.
+
 _Derniere mise a jour_ : 2026-12-12 — Session **003** — **author text** : `asciidoc-kmp 0.2.0` (préprocesseur `ParseOptions` + `ParseResult.sourceText`) adopté ; projection source exacte (fin de `SMART_CHARACTERS`/`sourceLike`/`mapTitle`) ; release `0.1.2` (bundle `2717a08e`) ; US-8 ✅. Rapport `.agents/sessions/003-author-text-0.2.0.adoc`.
 
 _Derniere mise a jour_ : 2026-12-11 — Session **002** — release `0.1.1` : POM importe `workspace-bom` 0.0.178 (MEM-AK-2) + titres normalisés (`quotes`/markup) → parité `asciidoctorj` ↔ `asciidoc-kmp`. Rapport `.agents/sessions/002-release-0.1.1-title-normalization.adoc`.

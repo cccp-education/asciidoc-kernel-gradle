@@ -1,0 +1,34 @@
+= Session 004 — US-2 parité author-text + D6 cleanup + US-6 CADUQUE
+
+:date: 2026-12-13
+:statut: CLÔTURÉE
+:epic: ASCIIDOC-KERNEL (US-2 cross-projet) + clôture US-6
+
+== Mission
+
+Durcir le noyau (US-2 du cadrage HF-ASCIIDOC-TEXT-CONTRACT) : parité
+inter-moteurs des paragraphes + nettoyage D6 ; puis clôturer US-6 (adoption
+`document`) marquée CADUQUE.
+
+== Livré
+
+* **US-2** :
+  - `AsciiDocEngineContractTest` : `both engines project the same author text
+    on titles and paragraphs` (apostrophe `d'application`, guillemets littéraux
+    `“QQOQCP”`, `{attr}` non résolu) — `asciidoctorj` ≡ `asciidoc-kmp`.
+  - `AsciidocKmpEngine` : suppression de la branche morte `ConditionalBlock` et
+    du paramètre `depth` vestigial ; include URL → `include-url`.
+  - `AsciidocKmpPreprocessorTest` : garde — file `include::`+`ifdef` → aucun
+    nœud include/conditional ; URL → `include-url` + WARNING.
+* **US-6 CADUQUE** : `document` n'a qu'un renderer (AsciidoctorJ), pas de second
+  moteur à basculer, pas de besoin de modèle neutre. Marqué dans `BACKLOG.adoc`,
+  `.agents/INDEX.adoc`, `.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.
+
+== Preuves
+
+* `compileKotlin`/`compileTestKotlin`/`ktlintCheck` VERT.
+* CI `Test` verte (`49050149459`).
+
+== Suivi
+
+* EPIC ASCIIDOC-KERNEL TERMINÉ (US-0→8, US-6 CADUQUE). Maintenance.

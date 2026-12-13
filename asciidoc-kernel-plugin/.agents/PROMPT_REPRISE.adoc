@@ -1,49 +1,32 @@
 = PROMPT_REPRISE — AsciiDoc Kernel (N1)
 
-:session: 004
-:date: 2026-12-12
-:etat: ✅ S-003 — author text (`asciidoc-kmp 0.2.0`) : projection `ParseResult.sourceText` ; release `0.1.2` ; US-8 ✅.
-:epic_actif: — (aucun ; EPIC ASCIIDOC-KERNEL TERMINÉ)
-:epic_suivant: — US-6 CADUQUE ; maintenance + suivi des consommateurs.
+:session: 005
+:date: 2026-12-13
+:etat: ✅ S-004 — US-2 (parité author-text inter-moteurs + D6) ; US-6 CADUQUE ; EPIC ASCIIDOC-KERNEL TERMINÉ (US-0→8).
+:epic_actif: — (aucun ; EPIC TERMINÉ)
+:epic_suivant: — maintenance + suivi des consommateurs.
 
-== Ordre du jour — prochaine session (S-004)
+== Ordre du jour — prochaine session (S-005)
 
 1. Maintenance / suivre les consommateurs (`hyperframes 0.0.22`).
-2. US-6 `document` : **CADUQUE** (un seul renderer AsciidoctorJ, pas de besoin de
-   modèle neutre).
 
-== Session 003 (CLÔTURÉE) — author text (`asciidoc-kmp 0.2.0`)
+== Session 004 (CLÔTURÉE) — US-2 parité + D6 + US-6 CADUQUE
 
-* PR amont #1 (Michal Harakal) reviewée : compile (`InlineText.text`),
-  ktlint, et surtout la projection de texte.
-* `AsciidocKmpEngine.mapInlines` projette chaque `AsgInlineText` via
-  `parsed.sourceText(location)` : **author text** (caractères source, sans
-  substitution typographique ni résolution d'attribut). Suppression de
-  `SMART_CHARACTERS`/`sourceLike`/`mapTitle` (inverse lossy + non récursif).
-* Nouveau `AsciidocKmpTextProjectionTest` (apostrophe dans un span, guillemets
-  littéraux, paragraphes, séquence `--`).
-* Release Central `0.1.2` (bundle `2717a08e`), propagation repo1 200. PR #2
-  mergée (rebase, commit de Michal conservé) ; CI verte.
-* Rapport `.agents/sessions/003-author-text-0.2.0.adoc`.
+* `AsciiDocEngineContractTest` : parité inter-moteurs des paragraphes
+  (apostrophe, guillemets littéraux, `{attr}`).
+* `AsciidocKmpEngine` : suppression branche morte `ConditionalBlock` + `depth` ;
+  include URL → `include-url`.
+* `AsciidocKmpPreprocessorTest` : garde (zéro nœud include/conditional).
+* US-6 `document` marquée CADUQUE. CI `Test` `49050149459` verte.
+* Rapport `.agents/sessions/004-us2-parity-d6-us6-caduque.adoc`.
 
-== Session 002 (CLÔTURÉE)
+== Session 003 (CLÔTURÉE)
 
-* Import BOM `0.0.178` (MEM-AK-2) + `plainTitle` (titres normalisés).
-* Release Central `0.1.1` (bundle `e995903b`).
-
-== Session 001 (CLÔTURÉE)
-
-* Architecture 0124 (racine conteneur + build autonome) + publication `0.1.0`
-  (bundle `faacb4ce`).
-
-== Session 000 (CLÔTURÉE)
-
-* Modèle neutre + `AsciiDocEngine` + resolver + adapters + suite de contrat.
+* Author text (`ParseResult.sourceText`), release `0.1.2`, US-8 ✅.
 
 == Règles
 
-* Local = Build, Tests = CI (bootstrap du module : tests locaux consignés).
+* Local = Build, Tests = CI.
 * Zéro Python ; English only code/tests.
 * API publique neutre ; pas de types moteur dans le contrat.
-* Architecture 0124 : le build vit dans `asciidoc-kernel-plugin/`, la racine
-  est un conteneur (jamais de `src/` ni de build.gradle.kts métier à la racine).
+* Architecture 0124 : build dans `asciidoc-kernel-plugin/`, racine conteneur.
