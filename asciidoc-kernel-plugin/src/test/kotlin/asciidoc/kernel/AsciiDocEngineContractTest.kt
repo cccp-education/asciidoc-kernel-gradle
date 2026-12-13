@@ -115,6 +115,48 @@ class AsciiDocEngineContractTest {
         }
     }
 
+    @Test
+    fun `both engines project the same author text on titles and paragraphs`() {
+        val source =
+            """
+            == L'atelier d'application
+
+            Un concepteur d'application chevronné.
+
+            Le pattern “QQOQCP” est cité.
+
+            Un attribut {product} non résolu.
+            """.trimIndent()
+
+        val projections =
+            engines.associate { engine ->
+                val result =
+                    engine.read(
+                        AsciiDocSource(text = source, path = "deck.adoc"),
+                        AsciiDocReadOptions(),
+                    )
+                engine.id to projection(result.document.blocks)
+            }
+
+        assertEquals(
+            projections["asciidoctorj"],
+            projections["asciidoc-kmp"],
+            "author-text drift:\nasciidoctorj: ${projections["asciidoctorj"]}\nasciidoc-kmp: ${projections["asciidoc-kmp"]}",
+        )
+    }
+
+    private fun projection(blocks: List<AsciiDocBlock>): List<String> =
+        blocks.flatMap { block ->
+            when (block) {
+                is AsciiDocSection -> listOf("title:${block.title.plainText().trim()}") + projection(block.blocks)
+                is AsciiDocParagraph -> listOf("para:${block.inlines.plainText().trim()}")
+                is AsciiDocContainer -> projection(block.blocks)
+                is AsciiDocAdmonition -> projection(block.blocks)
+                is AsciiDocDescriptionList -> block.items.flatMap { projection(it.blocks) }
+                else -> emptyList()
+            }
+        }
+
     private fun shape(blocks: List<AsciiDocBlock>): List<String> =
         blocks.flatMap { block ->
             val head =

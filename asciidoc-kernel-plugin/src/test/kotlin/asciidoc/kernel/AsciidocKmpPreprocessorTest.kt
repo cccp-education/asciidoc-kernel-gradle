@@ -83,4 +83,43 @@ class AsciidocKmpPreprocessorTest {
         assertEquals(AsciiDocDiagnosticSeverity.ERROR, missing.severity)
         assertEquals(SourceLocation("deck.adoc", 5), missing.location)
     }
+
+    @Test
+    fun `file includes and conditionals leave no include or conditional node`() {
+        val result = read("Intro.\n\ninclude::scenes/part.adoc[]\n\nifdef::draft[]\nDraft.\nendif::[]\n\nFinal.\n")
+
+        val unknown =
+            allBlocks(result.document.blocks)
+                .mapNotNull { (it as? AsciiDocUnknownBlock)?.name }
+
+        assertTrue(
+            unknown.none { it == "include-url" || it.lowercase().contains("conditional") },
+            unknown.toString(),
+        )
+    }
+
+    @Test
+    fun `a url include stays as an include-url block with a warning`() {
+        val result = read("include::https://example.com/part.adoc[]\n")
+
+        val unknown =
+            allBlocks(result.document.blocks)
+                .mapNotNull { (it as? AsciiDocUnknownBlock)?.name }
+        assertTrue(unknown.any { it == "include-url" }, unknown.toString())
+
+        val warning = result.diagnostics.single()
+        assertEquals(AsciiDocDiagnosticSeverity.WARNING, warning.severity)
+    }
+
+    private fun allBlocks(blocks: List<AsciiDocBlock>): List<AsciiDocBlock> =
+        blocks.flatMap { block ->
+            listOf(block) +
+                when (block) {
+                    is AsciiDocSection -> allBlocks(block.blocks)
+                    is AsciiDocContainer -> allBlocks(block.blocks)
+                    is AsciiDocAdmonition -> allBlocks(block.blocks)
+                    is AsciiDocDescriptionList -> block.items.flatMap { allBlocks(it.blocks) }
+                    else -> emptyList()
+                }
+        }
 }

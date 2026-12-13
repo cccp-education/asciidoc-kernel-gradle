@@ -37,7 +37,6 @@ import org.markup.poet.asciidoc.asg.BlockMacro
 import org.markup.poet.asciidoc.asg.BlockMacroName
 import org.markup.poet.asciidoc.asg.BreakBlock
 import org.markup.poet.asciidoc.asg.CommentBlock
-import org.markup.poet.asciidoc.asg.ConditionalBlock
 import org.markup.poet.asciidoc.asg.DListBlock
 import org.markup.poet.asciidoc.asg.DiscreteHeading
 import org.markup.poet.asciidoc.asg.IncludeBlock
@@ -122,7 +121,7 @@ class AsciidocKmpEngine : AsciiDocEngine {
                         ?.map { it.fullname }
                         .orEmpty(),
                 attributes = parsed.document.attributes,
-                blocks = mapBlocks(parsed.document.blocks, source.path, context, 0),
+                blocks = mapBlocks(parsed.document.blocks, source.path, context),
             )
         val diagnostics =
             parsed.errors.map {
@@ -150,8 +149,7 @@ class AsciidocKmpEngine : AsciiDocEngine {
         blocks: List<Block>,
         path: String,
         context: Context,
-        depth: Int,
-    ): List<AsciiDocBlock> = blocks.map { block -> mapBlock(block, path, context, depth) }
+    ): List<AsciiDocBlock> = blocks.map { block -> mapBlock(block, path, context) }
 
     /**
      * The text of an included file. The path is relative to the root directory
@@ -185,21 +183,20 @@ class AsciidocKmpEngine : AsciiDocEngine {
         block: Block,
         path: String,
         context: Context,
-        depth: Int,
     ): AsciiDocBlock =
         when (block) {
             is SectionBlock ->
                 AsciiDocSection(
                     level = block.level,
                     title = mapInlines(block.title, context),
-                    blocks = mapBlocks(block.blocks, path, context, depth),
+                    blocks = mapBlocks(block.blocks, path, context),
                     metadata = metadata(block.metadata, context),
                     location = location(block.location, path),
                 )
             is LeafBlock -> mapLeaf(block, path, context)
-            is ParentBlock -> mapParent(block, path, context, depth)
+            is ParentBlock -> mapParent(block, path, context)
             is ListBlock -> mapList(block, path, context)
-            is DListBlock -> mapDList(block, path, context, depth)
+            is DListBlock -> mapDList(block, path, context)
             is TableBlock -> mapTable(block, path, context)
             is BlockMacro ->
                 if (block.name == BlockMacroName.IMAGE) {
@@ -227,14 +224,10 @@ class AsciidocKmpEngine : AsciiDocEngine {
                     location = location(block.location, path),
                 )
             is CommentBlock -> AsciiDocComment(block.text, location(block.location, path))
-            is ConditionalBlock ->
-                AsciiDocContainer(
-                    kind = "conditional:${block.variant.name.lowercase()}",
-                    blocks = mapBlocks(block.blocks + block.elseBlocks, path, context, depth),
-                    location = location(block.location, path),
-                )
             is RawBlock -> AsciiDocUnknownBlock("raw:${block.format}", block.content, null, location(block.location, path))
-            is IncludeBlock -> AsciiDocUnknownBlock("include-unresolved", block.path, null, location(block.location, path))
+            // Only an include whose target is a URL stays as an IncludeBlock (the
+            // preprocessor resolves file includes); it is surfaced, never resolved.
+            is IncludeBlock -> AsciiDocUnknownBlock("include-url", block.path, null, location(block.location, path))
             else ->
                 AsciiDocUnknownBlock(
                     name = block::class.simpleName ?: "unknown",
@@ -273,11 +266,10 @@ class AsciidocKmpEngine : AsciiDocEngine {
         block: ParentBlock,
         path: String,
         context: Context,
-        depth: Int,
     ): AsciiDocBlock {
         val meta = metadata(block.metadata, context)
         val location = location(block.location, path)
-        val children = mapBlocks(block.blocks, path, context, depth)
+        val children = mapBlocks(block.blocks, path, context)
         return when (block.name) {
             ParentBlockName.ADMONITION -> AsciiDocAdmonition(block.variant ?: "NOTE", children, meta?.copy(style = null), location)
             ParentBlockName.OPEN -> AsciiDocContainer("open", children, meta, location)
@@ -303,7 +295,6 @@ class AsciidocKmpEngine : AsciiDocEngine {
         block: DListBlock,
         path: String,
         context: Context,
-        depth: Int,
     ): AsciiDocBlock =
         AsciiDocDescriptionList(
             items =
@@ -311,7 +302,7 @@ class AsciidocKmpEngine : AsciiDocEngine {
                     AsciiDocDescriptionList.Item(
                         terms = item.terms.map { mapInlines(it, context) },
                         description = mapInlines(item.principal, context),
-                        blocks = mapBlocks(item.blocks, path, context, depth),
+                        blocks = mapBlocks(item.blocks, path, context),
                     )
                 },
             metadata = metadata(block.metadata, context),
