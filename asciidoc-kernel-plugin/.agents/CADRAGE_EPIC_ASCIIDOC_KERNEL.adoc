@@ -53,7 +53,7 @@ l'artefact publié `0.1.5`**.
 . **Tests de contrat** : fixture + 5 decks réels ; comparaison structure/meta
    normalisée (pas le rendu inline exact).
 . **Version initiale `0.1.0`** ; publication Central/Portal et catalogue
-   MEMPHIS à faire (US-7).
+   workspace-bom à faire (US-7).
 . **Seuil de factorisation (S-195) atteint** : hyperframes + document = deux
    consommateurs du reader. Le noyau est donc N1, pas un module local.
 
@@ -69,7 +69,7 @@ l'artefact publié `0.1.5`**.
 | US-4 | Suite de contrat + fixture + 5 decks réels | 3 | ✅ S-000
 | US-5 | Adoption hyperframes : reader derrière un port, parseurs maison remplacés | 5 | 🟡 À FAIRE (HF)
 | US-6 | Adoption document : reader pour diagnostics/structure, renderer inchangé | 3 | 🟡 À FAIRE (DOC)
-| US-7 | Release `0.1.0` + catalogue MEMPHIS + consommateurs | 2 | 🟡 À FAIRE (MEM)
+| US-7 | Release `0.1.0` + catalogue workspace-bom + consommateurs | 2 | 🟡 À FAIRE (MEM)
 | US-8 | Préprocesseur KMP (includes/leveloffset/tags/conditionnels) quand publié | 3 | 🟡 À FAIRE (attente release amont)
 | *Total* | | *23* |
 |===

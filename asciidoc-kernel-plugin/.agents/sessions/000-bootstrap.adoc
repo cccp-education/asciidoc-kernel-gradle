@@ -5,7 +5,7 @@
 
 == Livré
 
-* Nouveau borough N1 `asciidoc-kernel-gradle/asciidoc-kernel-plugin/`
+* Nouveau projet N1 `asciidoc-kernel-gradle/asciidoc-kernel-plugin/`
   (architecture 0124, wrapper autonome, conventions 0.0.28, Kotlin 2.5.0,
   catalogue `0.0.176`).
 * Modèle neutre `asciidoc.kernel.*` : document, sections, paragraphes,
@@ -38,6 +38,6 @@
 == Suite
 
 US-5 hyperframes (adoption reader), US-6 document, US-7 release `0.1.0` +
-catalogue MEMPHIS, US-8 préprocesseur KMP.
+catalogue workspace-bom, US-8 préprocesseur KMP.
 
 * Preuve CI : `Test` `48812355083` ✅ (build + ktlint + 4 tests de contrat).

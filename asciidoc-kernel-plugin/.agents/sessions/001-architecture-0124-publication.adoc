@@ -67,7 +67,7 @@ Détail : `hyperframes-gradle/hyperframes-plugin/.agents/sessions/067-hf-ak-1-as
 
 == Reste
 
-* MEM-AK-1/MEM-AK-2 : catalogue/BOM MEMPHIS `0.0.177` déclare `asciidoc-kernel`
+* MEM-AK-1/MEM-AK-2 : catalogue/BOM workspace-bom `0.0.177` déclare `asciidoc-kernel`
   0.1.0 (suivi workspace-bom).
 * US-5 HF-AK-2→4 (remplacement des parseurs source restants, parité, nettoyage).
 * US-6 adoption document ; US-8 préprocesseur KMP.

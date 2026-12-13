@@ -45,4 +45,4 @@ préparer l'adoption côté hyperframes.
 
 * US-8 ✅ (préprocesseur publié en amont et consommé).
 * Reste US-6 : adoption `document`.
-* Côté hyperframes : garde KMP retirée + parité paragraphes (session Watts 076).
+* Côté hyperframes : garde KMP retirée + parité paragraphes (session hyperframes 076).
