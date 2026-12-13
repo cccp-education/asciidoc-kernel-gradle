@@ -2,7 +2,7 @@
 
 == Identité
 
-* **Borough** : AsciiDoc Kernel 🧩
+* **Projet** : AsciiDoc Kernel 🧩
 * **Chemin** : `foundry/public/asciidoc-kernel-gradle/asciidoc-kernel-plugin/`
 * **DAG** : N1 — bibliothèque utilitaire pure (modèle neutre + ports), sans plugin Gradle.
 * **Licence** : Apache 2.0.

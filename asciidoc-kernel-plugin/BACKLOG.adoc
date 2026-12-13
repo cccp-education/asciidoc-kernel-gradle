@@ -20,7 +20,7 @@ AsciiDoc.
 | US-4 | Suite de contrat (fixture + 5 decks réels) | 3 | ✅ S-000
 | US-5 | Adoption `hyperframes` (reader port, parseurs maison remplacés) | 5 | ✅ S-067/S-068 (HF-AK-1→4) ; release hyperframes 0.0.18/0.0.19/0.0.22
 | US-6 | Adoption `document` (diagnostics/structure, renderer inchangé) | 3 | 🟡 À FAIRE
-| US-7 | Release (Central) + catalogue MEMPHIS + consommateurs | 2 | ✅ `0.1.0` S-001 (bundle `faacb4ce`), `0.1.1` S-002 (bundle `e995903b`) et `0.1.2` S-003 (bundle `2717a08e`) ; catalogue MEMPHIS `0.0.177`/`0.0.178`/`0.0.186` ; consommateur hyperframes `0.0.18`/`0.0.19`/`0.0.22`
+| US-7 | Release (Central) + catalogue workspace-bom + consommateurs | 2 | ✅ `0.1.0` S-001 (bundle `faacb4ce`), `0.1.1` S-002 (bundle `e995903b`) et `0.1.2` S-003 (bundle `2717a08e`) ; catalogue workspace-bom `0.0.177`/`0.0.178`/`0.0.186` ; consommateur hyperframes `0.0.18`/`0.0.19`/`0.0.22`
 | US-8 | Préprocesseur KMP (includes/leveloffset/tags/conditionnels) quand publié | 3 | ✅ S-003 — `asciidoc-kmp 0.2.0` (`ParseOptions` : include/leveloffset/tags/lines/indent + ifdef/ifndef/ifeval)
 | *Total* | | *23* |
 |===
@@ -50,6 +50,6 @@ AsciiDoc.
   le texte (author text) est désormais comparé côté hyperframes (S-076).
 * Publication **faite** (Maven Central `0.1.0` S-001, `0.1.1` S-002,
   `0.1.2` S-003) ; le POM `0.1.2` importe `workspace-bom` et le catalogue
-  MEMPHIS `0.0.186` déclare l'artefact (MEM-AK-1).
+  workspace-bom `0.0.186` déclare l'artefact (MEM-AK-1).
 * Architecture 0124 : le build vit dans `asciidoc-kernel-plugin/` ; la racine
   du dépôt est un conteneur (pas de `src/` ni de build métier à la racine).
