@@ -1,41 +1,61 @@
 = PROMPT_REPRISE — AsciiDoc Kernel (N1)
 
-:session: 006
+:session: 007
 :date: 2026-12-13
-:etat: ✅ S-005 — cadrage EPIC **AK-REVEALJS** (capacité Reveal.js engine-neutre, 3 moteurs : AsciidoctorJ référence / asciidoc-kmp expérimental / asciidoctor-gradle legacy). Gouvernance pure.
-:epic_actif: AK-REVEALJS (cadré ; **exécution cross-borough pilotée depuis le borough `slider`**)
-:epic_suivant: exécution pilotée depuis `slider` (S-089) — AK-RJ-1 contrat pur puis AK-RJ-2 adapter AsciidoctorJ. Le noyau reste **propriétaire du contrat**.
+:etat: ✅ S-006 — AK-RJ-1 (contrat Reveal.js pur) + AK-RJ-2 (adapter AsciidoctorJ + suite de contrat) livrés, commits `8cc4c1d`/`4da80d1`
+:epic_actif: AK-REVEALJS (US-0/1/2 ✅ ; US-3→6 restantes)
+:epic_suivant: AK-RJ-2b (runtime Reveal.js 5.2.1 pinné en ressources) puis AK-RJ-3/6 et adoption slider
 
-== Ordre du jour — prochaine session (S-006, pilotée depuis slider)
+== État du code (sortie de session)
 
-1. AK-RJ-1 : contrat pur + unit exhaustifs (zéro moteur) — édition cross-borough de ce N1.
-2. AK-RJ-2 : adapter AsciidoctorJ (référence) + suite de contrat.
+* Package `asciidoc.kernel.revealjs` : `RevealJsOptions`, `RevealJsOption`,
+  `RevealJsAttributeCatalog`, `RevealJsCapabilities`, `RevealJsRequest`,
+  `RevealJsResult`/`RevealJsOutcome`, `RevealJsRenderer`,
+  `RevealJsRendererResolver`, `RevealJsException`, `RevealJsEngineIds`.
+* Adapter `AsciidoctorJRevealJsRenderer` (backend `revealjs`, attributs,
+  baseDir, copie d'assets, dégradation totale, zéro throw).
+* Tests : 6 suites (fakes, zéro moteur) + contrat réel skip-gated
+  (`-Drevealjs.gem.home`).
+* Dernière version publiée : `0.1.2` ; le contrat Reveal.js n'est **pas publié**.
+* Working tree propre ; CI `Test` du push = preuve.
+
+== Ordre du jour — prochaine session (S-007)
+
+1. **AK-RJ-2b (D8)** : embarquer Reveal.js 5.2.1 (dist + plugins + licence MIT)
+   en ressources `src/main/resources/revealjs/`, copie par l'adapter
+   (`RevealJsRequest.outputDir`), golden matrice exécutable en CI sans
+   `revealjs.gem.home` externe.
+2. **AK-RJ-3** : suite de contrat inter-moteurs réutilisable (golden normalisé +
+   matrice + dégradation) — prête pour `asciidoc-kmp`.
+3. **AK-RJ-6** : publication `0.1.3` (Central/Portal) + catalogue MEMPHIS +
+   doc consommateur (slider).
+
+== Session 006 (CLÔTURÉE) — AK-RJ-1 + AK-RJ-2
+
+* AK-RJ-1 : contrat pur (options, catalogue, capabilities, request/result,
+  port, resolver) — 6 suites de tests (~48).
+* AK-RJ-2 : `AsciidoctorJRevealJsRenderer` + suite de contrat (unit proxy +
+  réel skip-gated).
+* Découvertes : CSS additionnelle = `customcss` (pas `revealjs_customcss`) ;
+  clés `revealjs_*` minuscules ; le gem ne livre pas le runtime Reveal.js.
+* Doc `.agents/sessions/006-ak-rj-1-2-contract-adapter.adoc`.
 
 == Session 005 (CLÔTURÉE) — cadrage EPIC AK-REVEALJS
 
 * Capacité Reveal.js engine-neutre en N1 : `RevealJsOptions` + port
   `RevealJsRenderer` + `RevealJsCapabilities`, **3 stratégies** (AsciidoctorJ
   direct = défaut IP-safe ; asciidoc-kmp = expérimental capability-gated ;
-  asciidoctor-gradle = legacy preuve de parité), **une** suite de contrat
-  (golden HTML + matrice d'options + dégradation déclarée).
+  asciidoctor-gradle = legacy preuve de parité), **une** suite de contrat.
 * Motif : `asciidoctor-gradle`→`grolifant5` appelle
-  `Gradle.addProjectEvaluationListener` (IP interdit ; toutes versions ;
-  dépôt archivé) → correctif durable pour slider.
-* Doc `.agents/CADRAGE_EPIC_AK_REVEALJS.adoc`. Consommé par `SLD-ASCIIDOCTORJ`.
+  `Gradle.addProjectEvaluationListener` (IP interdit ; toutes versions ; dépôt
+  archivé) → correctif durable pour slider.
+* Doc `.agents/CADRAGE_EPIC_AK_REVEALJS.adoc`.
 
 == Session 004 (CLÔTURÉE) — US-2 parité + D6 + US-6 CADUQUE
 
-* `AsciiDocEngineContractTest` : parité inter-moteurs des paragraphes
-  (apostrophe, guillemets littéraux, `{attr}`).
-* `AsciidocKmpEngine` : suppression branche morte `ConditionalBlock` + `depth` ;
-  include URL → `include-url`.
-* `AsciidocKmpPreprocessorTest` : garde (zéro nœud include/conditional).
-* US-6 `document` marquée CADUQUE. CI `Test` `49050149459` verte.
-* Rapport `.agents/sessions/004-us2-parity-d6-us6-caduque.adoc`.
-
-== Session 003 (CLÔTURÉE)
-
-* Author text (`ParseResult.sourceText`), release `0.1.2`, US-8 ✅.
+* `AsciiDocEngineContractTest` : parité inter-moteurs des paragraphes.
+* `AsciidocKmpEngine` : suppression branche morte + include URL → `include-url`.
+* US-6 `document` CADUQUE. CI `Test` `49050149459` verte.
 
 == Règles
 
@@ -43,3 +63,4 @@
 * Zéro Python ; English only code/tests.
 * API publique neutre ; pas de types moteur dans le contrat.
 * Architecture 0124 : build dans `asciidoc-kernel-plugin/`, racine conteneur.
+* Version = bump avant tag/publication ; jamais republier une version servie.

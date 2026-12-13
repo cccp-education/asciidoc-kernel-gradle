@@ -1,0 +1,83 @@
+= Session 006 — AK-RJ-1 + AK-RJ-2 (contrat Reveal.js + adapter AsciidoctorJ)
+:date: 2026-12-13
+:borough: asciidoc-kernel (N1) — session pilotée depuis slider (S-089)
+:score: 9/10
+
+== Mission
+
+Exécuter `AK-RJ-1` (contrat Reveal.js engine-neutre) puis `AK-RJ-2` (adapter
+AsciidoctorJ de référence + suite de contrat), conformément au cadrage
+`.agents/CADRAGE_EPIC_AK_REVEALJS.adoc` (S-005), pour débloquer l'EPIC
+`SLD-ASCIIDOCTORJ` (slider : suppression de grolifant, réactivation IP).
+
+== AK-RJ-1 — contrat pur (commit `8cc4c1d`)
+
+Package `asciidoc.kernel.revealjs`, zéro moteur/Gradle/I-O :
+
+* `RevealJsOption` (14 options) + `RevealJsOptions` (défauts slider,
+  invariants : dimensions, transitions, slide number, controls layout, toc,
+  icons, docinfo, CSS/images optionnels non blancs).
+* `RevealJsAttributeCatalog` : source unique du mapping option → attribut
+  AsciiDoc ; `WIDTH_HEIGHT` → deux clés ; optionnels omis si `null` ;
+  constantes documentaires (`setanchors`, `idprefix`, `idseparator`,
+  `coderay-css`) hors mapping.
+* `RevealJsCapabilities` : un flag par option, `ALL`/`NONE`/`of(...)`.
+* `RevealJsRequest` (source neutre, outputDir, options, assetsDir, language)
+  + `attributes()` (attributs source puis catalogue — l'option explicite gagne).
+* `RevealJsOutcome` sealed (`Rendered`/`Degraded(reason)`) + `RevealJsResult`
+  enveloppe avec accesseurs totaux.
+* Port `RevealJsRenderer` (interface régulière : id + capabilities + render),
+  `RevealJsRendererResolver` (ids uniques, défaut, refus explicite d'une option
+  non prouvée), `RevealJsException`, `RevealJsEngineIds`.
+* 6 suites de tests (~48 tests, fakes, zéro moteur).
+
+== AK-RJ-2 — adapter de référence (commit `4da80d1`)
+
+* `AsciidoctorJRevealJsRenderer` : AsciidoctorJ injecté (aucun fetch de gem,
+  aucun process) ; `Options` = backend `revealjs`, `standalone`, `SafeMode.UNSAFE`,
+  `baseDir` (si fourni), attributs du catalogue ; écrit `<source>.html`
+  (`index.html` pour une source mémoire) ; copie récursive déterministe de
+  `assetsDir` ; **jamais de throw** (échec récupérable → `Degraded`).
+* Suite de contrat : tests unitaires par proxy `Asciidoctor` (backend/options/
+  attributs/baseDir, nommage, copie d'assets, dégradation avec et sans message,
+  id/capabilities) + contrat réel **skip-gated** (`-Drevealjs.gem.home`) qui
+  vérifie la structure Reveal.js et la matrice d'options dans la sortie.
+
+== Découvertes (gem `asciidoctor-revealjs` 5.2.0)
+
+* La CSS additionnelle est **`customcss`** ; `revealjs_customcss` (utilisé par
+  slider) n'existe pas et est ignoré. `revealjs_customtheme` **remplace** le
+  thème — non utilisé par le contrat.
+* Les attributs sont normalisés en minuscules par Asciidoctor : clés
+  canoniques `revealjs_slidenumber`, `revealjs_controlslayout`,
+  `revealjs_fragmentinurl`.
+* Le gem **ne livre pas le runtime Reveal.js** (dist/plugins) : le plugin Gradle
+  le télécharge. D8 (runtime pinné en ressources) reste à livrer (AK-RJ-2b)
+  avant l'adoption consommateur.
+
+== Décisions
+
+* Port en `interface` (pas `fun interface`) : l'esquisse du cadrage (propriété
+  + méthode abstraites) n'est pas du Kotlin valide ; mirror `AsciiDocEngine`.
+* `RevealJsResult` enveloppe `RevealJsOutcome` ; `Degraded` exige une raison
+  non vide.
+* D8 reporté en AK-RJ-2b (lot distinct : assets binaires + licence MIT +
+  golden exécutable en CI).
+
+== Assainissement
+
+* `AsciidocKmpEngine.kt` (modification non committée, refactor `(val …)` Kotlin
+  2.5) cassait `ktlintCheck` (ktlint 1.5.0) : restauré (backup
+  `/tmp/opencode/asciidoc-kernel-wip.patch`). Arbre propre avant commit.
+
+== Gates
+
+* `compileKotlin`, `compileTestKotlin`, `ktlintCheck`, `assemble` **VERTS**.
+* Tests non exécutés en local (Local = Build, Tests = CI) ; le contrat réel est
+  skip-gated sans `revealjs.gem.home`. CI `Test` du push = preuve.
+
+== Suite
+
+* **AK-RJ-2b** (runtime Reveal.js 5.2.1), **AK-RJ-3** (suite inter-moteurs,
+  à réutiliser par `asciidoc-kmp`), **AK-RJ-6** (publication `0.1.3` +
+  catalogue MEMPHIS), puis adoption slider (`SLD-ASCIIDOCTORJ-1`).

@@ -1,5 +1,7 @@
 = INDEX — AsciiDoc Kernel (N1)
 
+_Derniere mise a jour_ : 2026-12-13 — Session **006** — **AK-RJ-1 + AK-RJ-2** : contrat Reveal.js engine-neutre (`asciidoc.kernel.revealjs` : options/catalogue/capabilities/request/result/port/resolver) + adapter `AsciidoctorJRevealJsRenderer` (backend revealjs, assets, **dégradation totale**) + suite de contrat (unit + réel skip-gated). Découverte : CSS additionnelle = `customcss` ; runtime Reveal.js non livré par le gem (AK-RJ-2b/D8). Commits `8cc4c1d`, `4da80d1`. Rapport `.agents/sessions/006-ak-rj-1-2-contract-adapter.adoc`.
+
 _Derniere mise a jour_ : 2026-12-13 — Session **005** — **cadrage EPIC `AK-REVEALJS`** : capacité Reveal.js engine-neutre (contrat `RevealJsOptions`/port `RevealJsRenderer`/capabilities) intégrant **trois stratégies** (AsciidoctorJ direct = référence IP-safe, asciidoc-kmp = expérimental capability-gated, asciidoctor-gradle = legacy preuve de parité). Débloque `SLD-ASCIIDOCTORJ` (slider, suppression grolifant + réactivation IP). Doc `.agents/CADRAGE_EPIC_AK_REVEALJS.adoc`. Gouvernance pure (zéro code).
 
 _Derniere mise a jour_ : 2026-12-13 — Session **004** — **US-2** (parité author-text inter-moteurs des paragraphes + nettoyage D6 : branche `ConditionalBlock` morte + `depth` retirés, include URL → `include-url`) **+ US-6 CADUQUE**. EPIC ASCIIDOC-KERNEL TERMINÉ. Rapport `.agents/sessions/004-us2-parity-d6-us6-caduque.adoc`.
@@ -18,8 +20,11 @@ hyperframes (reader port, défaut `asciidoctorj`, opt-in `asciidoc-kmp`).
 * **ASCIIDOC-KERNEL** ✅ TERMINÉ : US-0→US-5, US-7, US-8 ✅ ;
   **US-6 CADUQUE** (`document` n'a qu'un renderer AsciidoctorJ, pas de besoin de
   modèle neutre).
-* **AK-REVEALJS** 🟡 CADRÉ (S-005) — capacité Reveal.js engine-neutre (contrat +
-  port + capabilities + 3 adapters + suite de contrat). 6 US (AK-RJ-0 ✅ → 6).
+* **AK-REVEALJS** 🟡 EN COURS — capacité Reveal.js engine-neutre (contrat +
+  port + capabilities + 3 adapters + suite de contrat). **AK-RJ-0 ✅ (S-005),
+  AK-RJ-1 ✅ + AK-RJ-2 ✅ (S-006)** ; restantes : AK-RJ-2b (runtime Reveal.js
+  5.2.1 pinné, D8), AK-RJ-3 (suite inter-moteurs), AK-RJ-4/5 (adapters
+  expérimental/legacy), AK-RJ-6 (publication `0.1.3` + catalogue MEMPHIS).
   Consommé par `SLD-ASCIIDOCTORJ` (slider). Doc `CADRAGE_EPIC_AK_REVEALJS.adoc`.
 * Voir `BACKLOG.adoc` et `.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.
 
@@ -32,6 +37,7 @@ asciidoc-kernel-gradle/            ← racine conteneur (settings/build/wrapper/
     ├── src/main/kotlin/asciidoc/kernel/Model.kt
     ├── src/main/kotlin/asciidoc/kernel/engine/AsciidoctorJEngine.kt
     ├── src/main/kotlin/asciidoc/kernel/engine/AsciidocKmpEngine.kt
+    ├── src/main/kotlin/asciidoc/kernel/revealjs/     ← contrat + adapter Reveal.js (AK-RJ-1/2)
     ├── src/test/kotlin/asciidoc/kernel/AsciiDocEngineContractTest.kt
     └── src/test/resources/fixtures/
 ----

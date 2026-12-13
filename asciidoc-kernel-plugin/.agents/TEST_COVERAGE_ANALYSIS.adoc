@@ -32,3 +32,33 @@
 * `AsciiDocEngineContractTest` préservé (parité structure/locations sur 5 decks).
 * Preuve : CI PR #2 verte (`49032795780`) ; CI `Test` `main` verte ; publication
   `0.1.2` Central.
+
+== Session 006 — AK-RJ-1 + AK-RJ-2 (Reveal.js)
+
+* `RevealJsOptionsTest` (20 tests) : défauts consommateur, invariants
+  dimensions/transition/slide number/controls layout/theme, valeurs optionnelles
+  (CSS/images non blancs, syntax highlighter vide autorisé), toc/icons/docinfo
+  (valeurs supportées + rejet), copie immuable.
+* `RevealJsAttributeCatalogTest` (9 tests) : chaque option → ≥ 1 clé, mapping
+  `WIDTH_HEIGHT` → 2 clés, mapping par défaut (13 attributs), optionnels omis /
+  émis, booléens minuscules, attributs dynamiques et document-level exclus,
+  clés canoniques (`customcss`, `revealjs_slidenumber`, etc.).
+* `RevealJsCapabilitiesTest` (5 tests) : tout supporté par défaut et `ALL`,
+  `of(...)` sélectif, `NONE`, flags explicites.
+* `RevealJsRequestTest` (6 tests) : défauts, fusion attributs source/catalogue
+  (option explicite gagnante), chemins/langue non blancs.
+* `RevealJsResultTest` (6 tests) : `Rendered`/`Degraded` (accesseurs, raison
+  obligatoire, HTML optionnel, chemin HTML non blanc, outcome source unique).
+* `RevealJsRendererResolverTest` (9 tests) : résolution/ids, défaut, ids
+  dupliqués, défaut inconnu, engine inconnu, registre vide, `require`
+  supporté/refusé, délégation `supports`.
+* `AsciidoctorJRevealJsRendererTest` (8 tests) : id/capabilities, nommage
+  `<source>.html`/`index.html`, mapping backend/standalone/safe/attributs,
+  `baseDir`, copie d'assets, dégradation (message/absence de message, aucun HTML
+  écrit).
+* `AsciidoctorJRevealJsRendererContractTest` (2 tests, **skip-gated**
+  `-Drevealjs.gem.home`) : structure Reveal.js (`.reveal`/`.slides`/`<section>`)
+  et matrice d'options dans la sortie (`theme/sky.css`, `transition: 'fade'`,
+  `slideNumber: 'c/t'`, `width: 1408`, `height: 792`, `talaria.css`).
+* Tests délégués CI (Local = Build) ; le vrai moteur n'est requis que par le
+  contrat skip-gated.

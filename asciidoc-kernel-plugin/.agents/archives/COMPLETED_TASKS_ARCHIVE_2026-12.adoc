@@ -1,0 +1,19 @@
+= Archive des tâches complétées — Décembre 2026 (AsciiDoc Kernel)
+
+== Session 006 — 2026-12-13 — AK-RJ-1 + AK-RJ-2 (pilotée depuis slider S-089)
+
+* **AK-RJ-1** (commit `8cc4c1d`) : contrat pur `asciidoc.kernel.revealjs`
+  (`RevealJsOption`, `RevealJsOptions`, `RevealJsAttributeCatalog`,
+  `RevealJsCapabilities`, `RevealJsRequest`, `RevealJsResult`/`Outcome`, port
+  `RevealJsRenderer`, resolver, exception, ids) — zéro moteur.
+* **AK-RJ-2** (commit `4da80d1`) : `AsciidoctorJRevealJsRenderer` (backend
+  revealjs, attributs, baseDir, copie d'assets, dégradation totale) + suite de
+  contrat (unit proxy + réel skip-gated).
+* Découvertes : CSS additionnelle = `customcss` ; runtime Reveal.js non livré
+  par le gem (AK-RJ-2b/D8).
+* Gates : compile/ktlint/assemble VERTS ; tests délégués CI.
+
+== Session 005 — 2026-12-13 — cadrage EPIC AK-REVEALJS
+
+* Capacité Reveal.js engine-neutre (contrat + port + capabilities, 3 moteurs,
+  une suite de contrat). Doc `.agents/CADRAGE_EPIC_AK_REVEALJS.adoc`.
