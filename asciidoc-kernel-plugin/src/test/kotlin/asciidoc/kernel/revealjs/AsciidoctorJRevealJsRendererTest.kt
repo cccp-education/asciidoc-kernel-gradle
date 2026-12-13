@@ -146,12 +146,25 @@ class AsciidoctorJRevealJsRendererTest {
             AsciidoctorJRevealJsRenderer(RecordingAsciidoctor().engine)
                 .render(deckRequest(outputDir, assetsDir = assetsDir))
 
-        assertEquals(
-            listOf("images/logo.svg", "talaria.css"),
-            result.assets.map { file -> outputDir.toPath().relativize(file.toPath()).toString() },
-        )
+        val relativeAssets = result.assets.map { file -> outputDir.toPath().relativize(file.toPath()).toString() }
+        assertTrue(relativeAssets.contains("images/logo.svg"))
+        assertTrue(relativeAssets.contains("talaria.css"))
+        assertTrue(relativeAssets.contains("reveal.js/dist/reveal.js"))
         assertTrue(outputDir.resolve("images/logo.svg").isFile)
         assertTrue(outputDir.resolve("talaria.css").isFile)
+    }
+
+    @Test
+    fun `copies the bundled reveal js runtime without consumer assets`() {
+        val outputDir = tempDir()
+
+        val result = AsciidoctorJRevealJsRenderer(RecordingAsciidoctor().engine).render(deckRequest(outputDir))
+
+        val runtimeEntry = outputDir.resolve("reveal.js/dist/reveal.js")
+        assertTrue(runtimeEntry.isFile)
+        assertTrue(runtimeEntry.length() > 0)
+        assertTrue(result.assets.any { file -> file.name == "reveal.css" })
+        assertTrue(outputDir.resolve("reveal.js/LICENSE").isFile)
     }
 
     @Test

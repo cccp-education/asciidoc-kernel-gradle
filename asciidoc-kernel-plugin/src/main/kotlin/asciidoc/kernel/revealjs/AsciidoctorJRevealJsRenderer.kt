@@ -65,22 +65,32 @@ class AsciidoctorJRevealJsRenderer(
         assetsDir: File?,
         outputDir: File,
     ): List<File> {
-        if (assetsDir == null || !assetsDir.isDirectory) return emptyList()
-        val root = assetsDir.toPath()
-        val copied = mutableListOf<File>()
-        Files.walk(root).use { paths ->
-            paths
-                .filter { Files.isRegularFile(it) }
-                .sorted()
-                .forEach { source ->
-                    val target = outputDir.toPath().resolve(root.relativize(source))
-                    Files.createDirectories(target.parent)
-                    Files.copy(source, target, StandardCopyOption.REPLACE_EXISTING)
-                    copied += target.toFile()
-                }
+        val copied = sortedMapOf<String, File>()
+        RevealJsRuntime.copyTo(outputDir).forEach { file ->
+            copied[relativePath(outputDir, file)] = file
         }
-        return copied
+        if (assetsDir != null && assetsDir.isDirectory) {
+            val root = assetsDir.toPath()
+            Files.walk(root).use { paths ->
+                paths
+                    .filter { Files.isRegularFile(it) }
+                    .sorted()
+                    .forEach { source ->
+                        val relative = root.relativize(source)
+                        val target = outputDir.toPath().resolve(relative)
+                        Files.createDirectories(target.parent)
+                        Files.copy(source, target, StandardCopyOption.REPLACE_EXISTING)
+                        copied[relative.toString()] = target.toFile()
+                    }
+            }
+        }
+        return copied.values.toList()
     }
+
+    private fun relativePath(
+        outputDir: File,
+        file: File,
+    ): String = outputDir.toPath().relativize(file.toPath()).toString()
 
     private fun reasonOf(failure: RuntimeException): String {
         val message = failure.message
