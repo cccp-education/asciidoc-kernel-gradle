@@ -28,6 +28,7 @@ class AsciidoctorJRevealJsRenderer(
 
     override val capabilities: RevealJsCapabilities = RevealJsCapabilities.ALL
 
+    @Suppress("TooGenericExceptionCaught")
     override fun render(request: RevealJsRequest): RevealJsResult {
         val htmlFile = request.outputDir.resolve(htmlFileName(request.source.path))
         return try {
@@ -81,8 +82,11 @@ class AsciidoctorJRevealJsRenderer(
         return copied
     }
 
-    private fun reasonOf(failure: RuntimeException): String =
-        failure.message?.takeIf { it.isNotBlank() } ?: "asciidoctorj reveal.js rendering failed (${failure.javaClass.simpleName})"
+    private fun reasonOf(failure: RuntimeException): String {
+        val message = failure.message
+        return message?.takeIf { it.isNotBlank() }
+            ?: "asciidoctorj reveal.js rendering failed (${failure.javaClass.simpleName})"
+    }
 
     private fun htmlFileName(path: String): String {
         if (path.isBlank() || path == IN_MEMORY_PATH) return "index.html"

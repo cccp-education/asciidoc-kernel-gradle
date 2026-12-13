@@ -15,7 +15,7 @@ class RevealJsRendererResolverTest {
             override val id: String = id
             override val capabilities: RevealJsCapabilities = capabilities
 
-            override fun render(request: RevealJsRequest): RevealJsResult = RevealJsResult.degraded("not used by the resolver tests")
+            override fun render(request: RevealJsRequest): RevealJsResult = RevealJsResult.degraded("unused")
         }
 
     @Test

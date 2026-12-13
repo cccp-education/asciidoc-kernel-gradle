@@ -24,23 +24,25 @@ data class RevealJsCapabilities(
     val docInfo: Boolean = true,
     val assets: Boolean = true,
 ) {
-    fun supports(option: RevealJsOption): Boolean =
-        when (option) {
-            RevealJsOption.THEME -> theme
-            RevealJsOption.TRANSITION -> transition
-            RevealJsOption.SLIDE_NUMBER -> slideNumber
-            RevealJsOption.WIDTH_HEIGHT -> widthHeight
-            RevealJsOption.CONTROLS -> controls
-            RevealJsOption.CONTROLS_LAYOUT -> controlsLayout
-            RevealJsOption.HISTORY -> history
-            RevealJsOption.FRAGMENT_IN_URL -> fragmentInUrl
-            RevealJsOption.CUSTOM_CSS -> customCss
-            RevealJsOption.IMAGES_DIR -> assets
-            RevealJsOption.SYNTAX_HIGHLIGHTING -> syntaxHighlighting
-            RevealJsOption.TOC -> toc
-            RevealJsOption.ICONS -> icons
-            RevealJsOption.DOC_INFO -> docInfo
-        }
+    private val supportFlags: Map<RevealJsOption, Boolean> =
+        mapOf(
+            RevealJsOption.THEME to theme,
+            RevealJsOption.TRANSITION to transition,
+            RevealJsOption.SLIDE_NUMBER to slideNumber,
+            RevealJsOption.WIDTH_HEIGHT to widthHeight,
+            RevealJsOption.CONTROLS to controls,
+            RevealJsOption.CONTROLS_LAYOUT to controlsLayout,
+            RevealJsOption.HISTORY to history,
+            RevealJsOption.FRAGMENT_IN_URL to fragmentInUrl,
+            RevealJsOption.CUSTOM_CSS to customCss,
+            RevealJsOption.IMAGES_DIR to assets,
+            RevealJsOption.SYNTAX_HIGHLIGHTING to syntaxHighlighting,
+            RevealJsOption.TOC to toc,
+            RevealJsOption.ICONS to icons,
+            RevealJsOption.DOC_INFO to docInfo,
+        )
+
+    fun supports(option: RevealJsOption): Boolean = supportFlags.getValue(option)
 
     companion object {
         /** A full-support engine (the reference adapter). */

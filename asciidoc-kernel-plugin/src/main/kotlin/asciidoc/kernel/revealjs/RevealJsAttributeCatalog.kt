@@ -33,27 +33,29 @@ object RevealJsAttributeCatalog {
     const val REVEALJS_WIDTH: String = "revealjs_width"
     const val REVEALJS_HEIGHT: String = "revealjs_height"
 
+    private val optionAttributes: Map<RevealJsOption, List<String>> =
+        mapOf(
+            RevealJsOption.THEME to listOf(REVEALJS_THEME),
+            RevealJsOption.TRANSITION to listOf(REVEALJS_TRANSITION),
+            RevealJsOption.SLIDE_NUMBER to listOf(REVEALJS_SLIDENUMBER),
+            RevealJsOption.WIDTH_HEIGHT to listOf(REVEALJS_WIDTH, REVEALJS_HEIGHT),
+            RevealJsOption.CONTROLS to listOf(REVEALJS_CONTROLS),
+            RevealJsOption.CONTROLS_LAYOUT to listOf(REVEALJS_CONTROLS_LAYOUT),
+            RevealJsOption.HISTORY to listOf(REVEALJS_HISTORY),
+            RevealJsOption.FRAGMENT_IN_URL to listOf(REVEALJS_FRAGMENT_IN_URL),
+            RevealJsOption.CUSTOM_CSS to listOf(CUSTOMCSS),
+            RevealJsOption.IMAGES_DIR to listOf(IMAGESDIR),
+            RevealJsOption.SYNTAX_HIGHLIGHTING to listOf(SOURCE_HIGHLIGHTER),
+            RevealJsOption.TOC to listOf(TOC),
+            RevealJsOption.ICONS to listOf(ICONS),
+            RevealJsOption.DOC_INFO to listOf(DOCINFO),
+        )
+
     /**
      * Attribute keys driven by [option]. [RevealJsOption.WIDTH_HEIGHT] yields
      * two keys because a single option carries the two viewport dimensions.
      */
-    fun attributeKeys(option: RevealJsOption): List<String> =
-        when (option) {
-            RevealJsOption.THEME -> listOf(REVEALJS_THEME)
-            RevealJsOption.TRANSITION -> listOf(REVEALJS_TRANSITION)
-            RevealJsOption.SLIDE_NUMBER -> listOf(REVEALJS_SLIDENUMBER)
-            RevealJsOption.WIDTH_HEIGHT -> listOf(REVEALJS_WIDTH, REVEALJS_HEIGHT)
-            RevealJsOption.CONTROLS -> listOf(REVEALJS_CONTROLS)
-            RevealJsOption.CONTROLS_LAYOUT -> listOf(REVEALJS_CONTROLS_LAYOUT)
-            RevealJsOption.HISTORY -> listOf(REVEALJS_HISTORY)
-            RevealJsOption.FRAGMENT_IN_URL -> listOf(REVEALJS_FRAGMENT_IN_URL)
-            RevealJsOption.CUSTOM_CSS -> listOf(CUSTOMCSS)
-            RevealJsOption.IMAGES_DIR -> listOf(IMAGESDIR)
-            RevealJsOption.SYNTAX_HIGHLIGHTING -> listOf(SOURCE_HIGHLIGHTER)
-            RevealJsOption.TOC -> listOf(TOC)
-            RevealJsOption.ICONS -> listOf(ICONS)
-            RevealJsOption.DOC_INFO -> listOf(DOCINFO)
-        }
+    fun attributeKeys(option: RevealJsOption): List<String> = optionAttributes.getValue(option)
 
     /**
      * Renders [options] as the AsciiDoc attribute map. Optional values are

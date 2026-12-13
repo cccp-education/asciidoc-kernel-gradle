@@ -27,7 +27,21 @@ class AsciidoctorJRevealJsRendererContractTest {
 
     private fun deck(outputDir: File): RevealJsRequest =
         RevealJsRequest(
-            source = AsciiDocSource(text = "= Deck\n\n== First\n\nHello\n\n== Second\n\nWorld"),
+            source =
+                AsciiDocSource(
+                    text =
+                        """
+                        = Deck
+
+                        == First
+
+                        Hello
+
+                        == Second
+
+                        World
+                        """.trimIndent(),
+                ),
             outputDir = outputDir,
             options =
                 RevealJsOptions(

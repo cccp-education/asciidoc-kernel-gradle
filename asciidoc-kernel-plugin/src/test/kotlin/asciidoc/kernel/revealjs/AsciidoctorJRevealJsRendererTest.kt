@@ -2,7 +2,6 @@ package asciidoc.kernel.revealjs
 
 import asciidoc.kernel.AsciiDocSource
 import org.asciidoctor.Asciidoctor
-import org.asciidoctor.Attributes
 import org.asciidoctor.Options
 import org.asciidoctor.SafeMode
 import java.io.File
@@ -16,7 +15,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-@Suppress("DEPRECATION")
+@Suppress("DEPRECATION", "UNCHECKED_CAST")
 class AsciidoctorJRevealJsRendererTest {
     private class RecordingAsciidoctor(
         private val html: String = "<html><body><div class=\"reveal\"></div></body></html>",
@@ -103,14 +102,19 @@ class AsciidoctorJRevealJsRendererTest {
         val recording = RecordingAsciidoctor()
 
         AsciidoctorJRevealJsRenderer(recording.engine)
-            .render(deckRequest(tempDir(), options = RevealJsOptions(customCss = "talaria.css", imagesDir = "./images")))
+            .render(
+                deckRequest(
+                    tempDir(),
+                    options = RevealJsOptions(customCss = "talaria.css", imagesDir = "./images"),
+                ),
+            )
 
         val options = recording.options.orFail()
         assertEquals("revealjs", options.map()[Options.BACKEND])
         assertEquals(true, options.map()[Options.STANDALONE])
         assertEquals(SafeMode.UNSAFE.level, options.map()[Options.SAFE])
 
-        val attributes = (options.map()[Options.ATTRIBUTES] as Attributes).map()
+        val attributes = options.map()[Options.ATTRIBUTES] as Map<*, *>
         assertEquals("sky", attributes[RevealJsAttributeCatalog.REVEALJS_THEME])
         assertEquals("slide", attributes[RevealJsAttributeCatalog.REVEALJS_TRANSITION])
         assertEquals("talaria.css", attributes[RevealJsAttributeCatalog.CUSTOMCSS])
@@ -138,7 +142,9 @@ class AsciidoctorJRevealJsRendererTest {
         image.writeText("<svg/>")
         assetsDir.resolve("talaria.css").writeText(".reveal {}")
 
-        val result = AsciidoctorJRevealJsRenderer(RecordingAsciidoctor().engine).render(deckRequest(outputDir, assetsDir = assetsDir))
+        val result =
+            AsciidoctorJRevealJsRenderer(RecordingAsciidoctor().engine)
+                .render(deckRequest(outputDir, assetsDir = assetsDir))
 
         assertEquals(
             listOf("images/logo.svg", "talaria.css"),
