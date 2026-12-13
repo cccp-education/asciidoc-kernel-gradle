@@ -130,7 +130,7 @@ can read the five real workspace decks. `AsciidocKmpTextProjectionTest` and
 ## Status
 
 - US-0→US-5, US-7 and US-8 delivered. `0.1.2` is on Maven Central and catalogued
-  by MEMPHIS (`workspace-bom`/`workspace-catalog 0.0.186`).
+  in the workspace BOM/catalog (`workspace-bom`/`workspace-catalog 0.0.186`).
 - Consumer: `hyperframes 0.0.22` reads through this kernel (`asciidoctorj`
   default, `asciidoc-kmp` opt-in) and compares paragraph text across both engines
   (`RealDeckReadParityTest`).

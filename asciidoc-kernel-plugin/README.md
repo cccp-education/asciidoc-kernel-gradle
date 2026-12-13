@@ -81,7 +81,7 @@ can read the five real workspace decks. `AsciidocKmpTextProjectionTest` and
 
 ## Status
 
-- `0.1.2` published on Maven Central, catalogued by MEMPHIS
+- `0.1.2` published on Maven Central, catalogued in the workspace BOM/catalog
   (`workspace-bom`/`workspace-catalog 0.0.186`).
 - US-0→US-5, US-7 and US-8 delivered. Remaining: US-6 — `document` adoption
   (diagnostics/structure, renderer unchanged).
