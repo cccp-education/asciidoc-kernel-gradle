@@ -73,8 +73,15 @@ Package `asciidoc.kernel.revealjs`, zéro moteur/Gradle/I-O :
 == Gates
 
 * `compileKotlin`, `compileTestKotlin`, `ktlintCheck`, `assemble` **VERTS**.
-* Tests non exécutés en local (Local = Build, Tests = CI) ; le contrat réel est
-  skip-gated sans `revealjs.gem.home`. CI `Test` du push = preuve.
+* Tests non exécutés en local (Local = Build, Tests = CI).
+* **CI** : run `49156683857` **rouge** — `AsciidoctorJRevealJsRendererTest`
+  supposait que `Options` stocke un objet `Attributes` ; `Options.setAttributes`
+  stocke `Attributes.map()` → `ClassCastException`. Correctif `d601b62`
+  (inspection en `Map`), + suppression des nouveaux findings detekt (lignes,
+  complexité des mappings, catch générique, fixture raw-string).
+* **CI verte `49157027771`** (build + 80 tests, 3 skip-gated) = preuve de la
+  session. Les findings detekt préexistants (moteurs reader) sont non bloquants
+  (`ignoreFailures`), constatés aussi sur le run vert précédent.
 
 == Suite
 
