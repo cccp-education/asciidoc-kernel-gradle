@@ -1,5 +1,7 @@
 = INDEX — AsciiDoc Kernel (N1)
 
+_Derniere mise a jour_ : 2026-12-13 — Session **005** — **cadrage EPIC `AK-REVEALJS`** : capacité Reveal.js engine-neutre (contrat `RevealJsOptions`/port `RevealJsRenderer`/capabilities) intégrant **trois stratégies** (AsciidoctorJ direct = référence IP-safe, asciidoc-kmp = expérimental capability-gated, asciidoctor-gradle = legacy preuve de parité). Débloque `SLD-ASCIIDOCTORJ` (slider, suppression grolifant + réactivation IP). Doc `.agents/CADRAGE_EPIC_AK_REVEALJS.adoc`. Gouvernance pure (zéro code).
+
 _Derniere mise a jour_ : 2026-12-13 — Session **004** — **US-2** (parité author-text inter-moteurs des paragraphes + nettoyage D6 : branche `ConditionalBlock` morte + `depth` retirés, include URL → `include-url`) **+ US-6 CADUQUE**. EPIC ASCIIDOC-KERNEL TERMINÉ. Rapport `.agents/sessions/004-us2-parity-d6-us6-caduque.adoc`.
 
 _Derniere mise a jour_ : 2026-12-12 — Session **003** — **author text** : `asciidoc-kmp 0.2.0` (préprocesseur `ParseOptions` + `ParseResult.sourceText`) adopté ; projection source exacte (fin de `SMART_CHARACTERS`/`sourceLike`/`mapTitle`) ; release `0.1.2` (bundle `2717a08e`) ; US-8 ✅. Rapport `.agents/sessions/003-author-text-0.2.0.adoc`.
@@ -16,6 +18,9 @@ hyperframes (reader port, défaut `asciidoctorj`, opt-in `asciidoc-kmp`).
 * **ASCIIDOC-KERNEL** ✅ TERMINÉ : US-0→US-5, US-7, US-8 ✅ ;
   **US-6 CADUQUE** (`document` n'a qu'un renderer AsciidoctorJ, pas de besoin de
   modèle neutre).
+* **AK-REVEALJS** 🟡 CADRÉ (S-005) — capacité Reveal.js engine-neutre (contrat +
+  port + capabilities + 3 adapters + suite de contrat). 6 US (AK-RJ-0 ✅ → 6).
+  Consommé par `SLD-ASCIIDOCTORJ` (slider). Doc `CADRAGE_EPIC_AK_REVEALJS.adoc`.
 * Voir `BACKLOG.adoc` et `.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.
 
 == Layout (article 0124)

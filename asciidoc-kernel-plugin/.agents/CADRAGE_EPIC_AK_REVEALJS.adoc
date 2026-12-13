@@ -1,0 +1,214 @@
+= CADRAGE — EPIC AK-REVEALJS (capacité Reveal.js engine-neutre, N1)
+:date: 2026-12-13
+:statut: 🟡 CADRÉ — à prioriser (US-0 → US-6)
+:epic: AK-REVEALJS
+:portee: N1 `asciidoc-kernel-gradle` (contrat + adapters) ; consommateurs N2 (slider, …)
+:consomme_par: `SLD-ASCIIDOCTORJ` (slider)
+:depend_de: `ASCIIDOC-KERNEL` (reader, ✅ terminé), `video-kernel` (pattern port/adapter)
+
+== Contexte & demande
+
+Le consommateur `slider` convertit aujourd'hui AsciiDoc → HTML **Reveal.js** via le
+plugin Gradle `org.asciidoctor.jvm.revealjs` (`org.asciidoctor:asciidoctor-gradle-jvm:5.0.0-alpha.1`).
+Ce plugin tire `org.ysb33r.gradle:grolifant5`, dont `GrolifantServicePlugin` appelle
+`Gradle.addProjectEvaluationListener` — **interdit par Isolated Projects**. Résultat :
+le seul build consommateur de slider doit désactiver IP (exception locale documentée).
+
+Décision pilote : ouvrir une **capacité Reveal.js engine-neutre** dans le noyau
+`asciidoc-kernel` (N1), qui intègre **toutes les options** existantes et propose
+**plusieurs stratégies de moteur** avec un **contrat unique** :
+
+. **AsciidoctorJ direct** (correctif durable proposé — sans `asciidoctor-gradle`/
+  grolifant, IP-compatible, référence) ;
+. **asciidoc-kmp** (moteur Kotlin, expérimental, capability-gated) ;
+. **asciidoctor-gradle** (legacy, conservé uniquement comme preuve de parité, jamais
+  appliqué en production).
+
+Le noyau devient le propriétaire du contrat ; `slider` n'est plus qu'un consommateur
+(EPIC `SLD-ASCIIDOCTORJ`).
+
+== Constat (audit)
+
+* **grolifant5 est le blocage IP, toutes versions.** `grolifant5-core:5.4.0` et la
+  dernière `5.13.0` contiennent `invokeinterface Gradle.addProjectEvaluationListener`
+  (`javap`). Le dépôt grolifant est **archivé** (août 2024) → pas de correctif amont.
+* **Un seul build affecté** : `slider-gradle/` (build consommateur) est le seul à
+  appliquer `education.cccp.slider` (donc asciidoctor-gradle). `capsule` n'utilise
+  pas grolifant (un commentaire seulement) ; `plantuml`/`readme` déclarent les
+  coordonnées `asciidoctor-gradle-jvm*` mais n'appliquent **pas** le plugin (ils
+  utilisent `asciidoctorj`/diagram) ; `document`/`hyperframes`/`codex`/`asciidoc-kernel`/
+  `bakery` = `asciidoctorj` (bibliothèque) uniquement. CIs vertes sous CC+IP.
+* **Le noyau v1 est reader-only** : le cadrage `ASCIIDOC-KERNEL` excluait les renderers
+  (« AsciidoctorJ garde PDF/EPUB »), mais `AsciiDocEngine.capabilities` déclare déjà
+  `HTML`/`PDF`/`EPUB` « pour les futurs renderers ». Cette EPIC **ajoute une capacité**,
+  elle ne réécrit pas le reader.
+* **`asciidoc-kmp`** expose un HTML renderer + TCK 48/48 ; la couverture Reveal.js et
+  des attributs AsciiDoc avancés est **incertaine** → moteur expérimental.
+* **Surface d'options slider** (à unifier dans le contrat) :
+  `RevealJsContext` (`theme`, `transition`, `slideNumber`, `width`, `height`,
+  `controls`, `controlsLayout`, `history`, `fragmentInURL`) + attributs AsciiDoc
+  (`source-highlighter`, `coderay-css`, `imagesdir`, `toc`, `icons`, `setanchors`,
+  `idprefix`, `idseparator`, `docinfo`, `revealjs_theme`, `revealjs_customcss`,
+  `revealjs_transition`, `revealjs_history`, `revealjs_slideNumber`) + dynamiques
+  (`build-gradle`, `endpoint-url`).
+
+== Décisions
+
+D1. **Nouveau sous-domaine pur** `asciidoc.kernel.revealjs` (contrat, N1).
+D2. **Contrat immuable** `RevealJsOptions` : toutes les options slider (valeurs par
+    défaut = celles de slider), invariants (`width`/`height` > 0, `transition` ∈
+    {none,fade,slide,convex,concave,zoom}, `slideNumber` ∈ {false,true,h/v,c,c/t,t},
+    `controlsLayout` ∈ {bottom-right,edges}), `customCss` + `imagesDir` optionnels.
+D3. **Catalogue d'attributs** `RevealJsAttributeCatalog` : union des clés AsciiDoc
+    (constantes, mapping option→attribut). Pure, testable, source unique du mapping.
+D4. **Requête/résultat** : `RevealJsRequest(document|source, options, assetsDir,
+    language)` → `RevealJsResult(htmlFile, copiedAssets, outcome)` avec `outcome`
+    sealed `Rendered`/`Degraded(reason)` ; **jamais de throw** (pattern `VideoOutcome`).
+D5. **Port** `fun interface RevealJsRenderer { render(request): RevealJsResult }`
+    + **capabilities** `RevealJsCapabilities` (feature par option : `theme`,
+    `customCss`, `transition`, `slideNumber`, `controls`, `controlsLayout`, `history`,
+    `fragmentInURL`, `widthHeight`, `syntaxHighlighting`, `toc`, `icons`, `docinfo`,
+    `assets`) + resolver `revealJsRenderer(engineId)`.
+D6. **Trois adapters** (dans le noyau, dépendances moteurs autorisées, **zéro Gradle**,
+    zéro réseau, zéro `processbuilder`) :
+    A. `AsciidoctorJRevealJsRenderer` — **référence / défaut** (AsciidoctorJ +
+        convertisseur reveal.js, support complet des options, IP-compatible).
+    B. `AsciidocKmpRevealJsRenderer` — **expérimental** (asciidoc-kmp HTML + template
+        reveal.js), capability-gated, dégradation explicite des options non supportées.
+    C. `AsciidoctorGradleRevealJsRenderer` — **legacy, preuve de parité seulement**
+        (n'applique jamais le plugin en production ; documente l'incompatibilité IP
+        grolifant) ; candidat à suppression une fois A validé.
+D7. **Une seule suite de contrat** `RevealJsRendererContractTest` : (a) golden HTML
+    **normalisé** sur un fixture et un deck réel ; (b) **matrice d'options** (chaque
+    option/valeur → assertion dans la sortie) ; (c) **dégradation déclarée** (option
+    non supportée par un moteur = `Degraded`/ignorée **selon ses capabilities**,
+    jamais silencieuse). Les trois adapters sont comparés sur le même contrat.
+D8. **Frontière** : N1 pur (pas de Gradle/réseau/processbuilder) ; `AsciidoctorJ`/
+    `asciidoc-kmp` ne vivent que dans les adapters ; template Reveal.js + assets
+    **embarqués en ressources** (version pinnée pour la stabilité des goldens).
+D9. **Défaut = AsciidoctorJ** (prouvé, IP-safe). `asciidoc-kmp` **opt-in** derrière
+    `-Prevealjs.engine=kmp` ; `asciidoctor-gradle` jamais en prod.
+D10. **Seuil « factoriser à 2 » (S-195) atteint** : slider + futurs producteurs de
+    decks (document/bakery) → le contrat vit en N1, pas dans slider.
+D11. **Versioning** : bumps patch `0.1.z` du noyau ; publication Central/Portal +
+    catalogue MEMPHIS ; slider consomme via le catalogue `ws`.
+
+== Contrat cible (esquisse)
+
+[source,kotlin]
+----
+// pure, N1
+data class RevealJsOptions(
+    val theme: String = "sky",
+    val transition: String = "slide",
+    val slideNumber: String = "c/t",
+    val width: Int = 1408,
+    val height: Int = 792,
+    val controls: Boolean = true,
+    val controlsLayout: String = "edges",
+    val history: Boolean = true,
+    val fragmentInURL: Boolean = true,
+    val customCss: String? = null,
+    val imagesDir: String? = null,
+    val syntaxHighlighter: String = "coderay",
+    val toc: String = "left",
+    val icons: String = "font",
+    val docInfo: String = "shared",
+) { /* invariants */ }
+
+data class RevealJsRequest(
+    val source: AsciiDocSource,   // modèle neutre ou source (author text)
+    val options: RevealJsOptions,
+    val assetsDir: File,
+    val language: String,
+)
+
+sealed interface RevealJsOutcome {
+    data class Rendered(val htmlFile: File, val assets: List<File>) : RevealJsOutcome
+    data class Degraded(val reason: String) : RevealJsOutcome
+}
+
+fun interface RevealJsRenderer {
+    val capabilities: RevealJsCapabilities
+    fun render(request: RevealJsRequest): RevealJsResult
+}
+----
+
+== Matrice des options (support attendu)
+
+[cols="3,1,1,1", options="header"]
+|===
+| Option | AsciidoctorJ (réf.) | asciidoc-kmp (exp.) | asciidoctor-gradle (legacy)
+
+| theme / customCss | ✅ | ✅ (template) | ✅
+| transition / slideNumber / controls / controlsLayout / history / fragmentInURL | ✅ | ✅ (JS init) | ✅
+| widthHeight | ✅ | ✅ | ✅
+| syntax highlighter (coderay) | ✅ | ⚠️ | ✅
+| toc / icons | ✅ | ⚠️ | ✅
+| docinfo / setanchors / idprefix / idseparator | ✅ | ⚠️ | ✅
+| includes / conditionnels (préprocesseur) | ✅ | ⚠️ (US-8) | ✅
+| assets (imagesdir, copie) | ✅ | ✅ | ✅
+|=== 
+
+Légende : ✅ supporté, ⚠️ support partiel → `Degraded` déclaré (jamais silencieux).
+
+== Découpage US
+
+[cols="1,4,1", options="header"]
+|===
+| US | Livrable | Pts
+
+| AK-RJ-0 | Cadrage (ce document) | 1
+| AK-RJ-1 | **Contrat pur** : `RevealJsOptions` + `RevealJsAttributeCatalog` +
+  `RevealJsCapabilities` + `RevealJsRequest/Result/Outcome` + port + resolver ;
+  invariants + unit exhaustifs (zéro moteur) | 3
+| AK-RJ-2 | **Adapter AsciidoctorJ (référence)** : rendu reveal.js full-options +
+  copie d'assets ; suite de contrat (golden + matrice d'options) | 5
+| AK-RJ-3 | **Suite de contrat inter-moteurs** : golden normalisé + matrice + dégradation
+  (réutilisable par tous les adapters) | 3
+| AK-RJ-4 | **Adapter asciidoc-kmp** (expérimental) : HTML + template reveal.js,
+  capability-gating, tests de dégradation ; opt-in `-Prevealjs.engine=kmp` | 5
+| AK-RJ-5 | **Adapter asciidoctor-gradle (legacy)** : parité prouvée uniquement,
+  KDoc incompatibilité IP/grolifant ; jamais appliqué en prod | 2
+| AK-RJ-6 | **Publication + catalogue + docs** : `0.1.z` Central/Portal, MEMPHIS
+  `asciidoc-kernel`, guide consommateur (slider) | 2
+|===
+
+_Ordre_ : AK-RJ-1 → AK-RJ-2 → AK-RJ-3 → (AK-RJ-4 / AK-RJ-5 en parallèle) → AK-RJ-6.
+`SLD-ASCIIDOCTORJ` consomme AK-RJ-1/2/3 + AK-RJ-6.
+
+== Dépendances croisées
+
+* **`SLD-ASCIIDOCTORJ` (slider)** : adoption du port (AsciidoctorJ par défaut),
+  suppression `org.asciidoctor.jvm.revealjs` + grolifant, **réactivation IP** sur le
+  build consommateur, migration CI. Peut précéder AK-RJ-4/5.
+* **MEMPHIS** : catalogue `asciidoc-kernel` `0.1.z` + `slider-plugin` bump.
+
+== Risques & mitigations
+
+* **Maturité asciidoc-kmp** (reveal.js/attributs) → moteur **non défaut**, capabilities
+  + dégradation testées ; AsciidoctorJ reste la référence.
+* **Stabilité des goldens** (version Reveal.js/assets) → template **pinné** + HTML
+  normalisé ; tests de contrat sur fixture + deck réel.
+* **Élargissement du périmètre noyau** (reader-only → capability) → D2/D8 : le reader
+  est inchangé, la capacité est additive et capability-gated.
+* **Legacy asciidoctor-gradle et IP** → jamais appliqué en prod ; si la parité est
+  obtenue par fixtures, l'adapter legacy peut être supprimé dès AK-RJ-3.
+* **Cycle slider ↔ noyau** → le noyau ne référence jamais slider ; le port est pur.
+
+== Hors scope
+
+* PDF/EPUB (restent AsciidoctorJ côté `document`).
+* Rendu reveal.js côté runtime Node / serveur ; ici seulement la génération HTML.
+* Éditeur / preview interactif.
+
+== Traçabilité
+
+* Blocage IP : `slider-gradle/gradle.properties` (`org.gradle.unsafe.isolated-projects=false`,
+  commenté grolifant/asciidoctor) ; `slider-plugin/build.gradle.kts` (`asciidoctor-gradle`).
+* Noyau existant : `.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc` (renderers hors v1,
+  capabilities `HTML`/`PDF`/`EPUB`), `asciidoc/kernel/engine/*`.
+* Surface slider : `slider/Models.kt` (`RevealJsContext`), `slider/revealjs/RevealJsDomain.kt`
+  (`RevealJsAttributeKeys`/`RevealJsAttributesSpec`).
+* Preuve grolifant : `grolifant5-core:5.4.0`/`5.13.0` →
+  `invokeinterface Gradle.addProjectEvaluationListener` ; dépôt archivé 2024-08.

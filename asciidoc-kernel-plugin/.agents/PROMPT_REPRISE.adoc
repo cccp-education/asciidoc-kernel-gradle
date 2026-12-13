@@ -1,14 +1,27 @@
 = PROMPT_REPRISE — AsciiDoc Kernel (N1)
 
-:session: 005
+:session: 006
 :date: 2026-12-13
-:etat: ✅ S-004 — US-2 (parité author-text inter-moteurs + D6) ; US-6 CADUQUE ; EPIC ASCIIDOC-KERNEL TERMINÉ (US-0→8).
-:epic_actif: — (aucun ; EPIC TERMINÉ)
-:epic_suivant: — maintenance + suivi des consommateurs.
+:etat: ✅ S-005 — cadrage EPIC **AK-REVEALJS** (capacité Reveal.js engine-neutre, 3 moteurs : AsciidoctorJ référence / asciidoc-kmp expérimental / asciidoctor-gradle legacy). Gouvernance pure.
+:epic_actif: AK-REVEALJS (cadré)
+:epic_suivant: AK-RJ-1 contrat pur (`RevealJsOptions`/port/capabilities) ; puis AK-RJ-2 adapter AsciidoctorJ.
 
-== Ordre du jour — prochaine session (S-005)
+== Ordre du jour — prochaine session (S-006)
 
-1. Maintenance / suivre les consommateurs (`hyperframes 0.0.22`).
+1. AK-RJ-1 : contrat pur + unit exhaustifs (zéro moteur).
+2. AK-RJ-2 : adapter AsciidoctorJ (référence) + suite de contrat.
+
+== Session 005 (CLÔTURÉE) — cadrage EPIC AK-REVEALJS
+
+* Capacité Reveal.js engine-neutre en N1 : `RevealJsOptions` + port
+  `RevealJsRenderer` + `RevealJsCapabilities`, **3 stratégies** (AsciidoctorJ
+  direct = défaut IP-safe ; asciidoc-kmp = expérimental capability-gated ;
+  asciidoctor-gradle = legacy preuve de parité), **une** suite de contrat
+  (golden HTML + matrice d'options + dégradation déclarée).
+* Motif : `asciidoctor-gradle`→`grolifant5` appelle
+  `Gradle.addProjectEvaluationListener` (IP interdit ; toutes versions ;
+  dépôt archivé) → correctif durable pour slider.
+* Doc `.agents/CADRAGE_EPIC_AK_REVEALJS.adoc`. Consommé par `SLD-ASCIIDOCTORJ`.
 
 == Session 004 (CLÔTURÉE) — US-2 parité + D6 + US-6 CADUQUE
 

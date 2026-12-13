@@ -12,3 +12,14 @@
 == Session 388 — maintenance transverse (2026-12-12)
 
 Workspace Gradle 9.9.4 (wrapper + conventions 0.0.29), dépendances sûres alignées sur le BOM 0.0.183 (jackson 2.21.2, cucumber 7.34.3, junit-platform 1.14.3, testcontainers 1.21.4, logback 1.5.32, mockito 5.23/6.2.3, assertj 3.27.7, docker-java 3.7.0, jgit 7.8, rdbc-pool 1.0.2, xz 1.12, asciidoctorj-diagram 3.2.1/1.2026.2). Changements build-only.
+
+== Session 005 — cadrage EPIC AK-REVEALJS (2026-12-13)
+
+Gouvernance pure. Capacité Reveal.js engine-neutre en N1 : `RevealJsOptions`
++ port `RevealJsRenderer` + `RevealJsCapabilities`, **trois stratégies**
+(AsciidoctorJ direct = référence IP-safe ; asciidoc-kmp = expérimental
+capability-gated ; asciidoctor-gradle = legacy preuve de parité), **une** suite
+de contrat (golden HTML + matrice d'options + dégradation déclarée). Motif :
+`asciidoctor-gradle`→`grolifant5` appelle `Gradle.addProjectEvaluationListener`
+(IP interdit, toutes versions ; dépôt archivé). Consommé par `SLD-ASCIIDOCTORJ`
+(slider). Doc `.agents/CADRAGE_EPIC_AK_REVEALJS.adoc`.
