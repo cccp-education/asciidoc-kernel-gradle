@@ -54,7 +54,7 @@ class RevealJsOptionsTest {
 
     @Test
     fun `accepts every supported slide number`() {
-        listOf("false", "true", "h/v", "c", "c/t", "t").forEach { slideNumber ->
+        listOf("false", "true", "h.v", "h/v", "c", "c/t", "t").forEach { slideNumber ->
             assertEquals(slideNumber, RevealJsOptions(slideNumber = slideNumber).slideNumber)
         }
     }

@@ -2,6 +2,9 @@ package asciidoc.kernel.revealjs
 
 import java.io.File
 import java.io.InputStream
+import java.nio.file.AtomicMoveNotSupportedException
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 
 /**
  * The pinned `asciidoctor-revealjs` converter embedded in the kernel resources.
@@ -19,6 +22,8 @@ object RevealJsConverter {
     const val RESOURCE_ROOT: String = "asciidoc/kernel/revealjs/converter"
 
     private const val INDEX_RESOURCE: String = "$RESOURCE_ROOT/converter-index.txt"
+
+    private const val GEMSPEC_ENTRY: String = "specifications/asciidoctor-revealjs-$VERSION.gemspec"
 
     /** The gem home entries to materialize, relative to the gem home root. */
     fun entries(): List<String> {
@@ -45,23 +50,55 @@ object RevealJsConverter {
         return gemHome
     }
 
-    /** Writes every [entries] file under [gemHome] and returns the gem home. */
+    /**
+     * Writes every [entries] file under [gemHome] and returns the gem home.
+     *
+     * The gemspec marker is written **last**, and every entry is written through
+     * a temporary file moved into place, so a concurrent [cachedGemHome] never
+     * observes a half-materialized gem home.
+     */
     fun materializeGemHome(gemHome: File): File {
-        entries().forEach { entry ->
-            val target = gemHome.resolve(entry)
-            target.parentFile?.mkdirs()
-            val input =
-                openStream("$RESOURCE_ROOT/$entry")
-                    ?: throw RevealJsException("bundled asciidoctor-revealjs entry '$entry' is missing")
-            input.use { stream ->
-                target.outputStream().use { output -> stream.copyTo(output) }
-            }
-        }
+        val entries = entries()
+        entries.filter { it != GEMSPEC_ENTRY }.forEach { entry -> copyEntry(entry, gemHome) }
+        copyEntry(GEMSPEC_ENTRY, gemHome)
         return gemHome
     }
 
+    private fun copyEntry(
+        entry: String,
+        gemHome: File,
+    ) {
+        val target = gemHome.resolve(entry)
+        target.parentFile?.mkdirs()
+        val input =
+            openStream("$RESOURCE_ROOT/$entry")
+                ?: throw RevealJsException("bundled asciidoctor-revealjs entry '$entry' is missing")
+        val temporary = File(target.parentFile, "${target.name}.tmp")
+        input.use { stream ->
+            temporary.outputStream().use { output -> stream.copyTo(output) }
+        }
+        moveIntoPlace(temporary, target)
+    }
+
+    @Suppress("SwallowedException")
+    private fun moveIntoPlace(
+        temporary: File,
+        target: File,
+    ) {
+        try {
+            Files.move(
+                temporary.toPath(),
+                target.toPath(),
+                StandardCopyOption.REPLACE_EXISTING,
+                StandardCopyOption.ATOMIC_MOVE,
+            )
+        } catch (_: AtomicMoveNotSupportedException) {
+            Files.move(temporary.toPath(), target.toPath(), StandardCopyOption.REPLACE_EXISTING)
+        }
+    }
+
     private fun isMaterialized(gemHome: File): Boolean =
-        gemHome.resolve("specifications/asciidoctor-revealjs-$VERSION.gemspec").isFile &&
+        gemHome.resolve(GEMSPEC_ENTRY).isFile &&
             gemHome.resolve("gems/asciidoctor-revealjs-$VERSION/lib/asciidoctor-revealjs.rb").isFile
 
     private fun readText(path: String): String? {

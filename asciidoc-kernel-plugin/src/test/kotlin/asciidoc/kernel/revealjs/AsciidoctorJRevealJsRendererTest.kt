@@ -190,5 +190,29 @@ class AsciidoctorJRevealJsRendererTest {
         assertTrue(result.degradationReason.orEmpty().isNotBlank())
     }
 
+    @Test
+    fun `an IO failure during the write degrades instead of throwing`() {
+        val outputAsFile = tempDir().resolve("output")
+        outputAsFile.writeText("not a directory")
+
+        val result =
+            AsciidoctorJRevealJsRenderer(RecordingAsciidoctor().engine)
+                .render(deckRequest(outputAsFile))
+
+        assertTrue(result.isDegraded)
+        assertTrue(result.degradationReason.orEmpty().isNotBlank())
+        assertNull(result.htmlFile)
+    }
+
+    @Test
+    fun `the external gem home factory builds a usable renderer`() {
+        val gemHome = RevealJsConverter.materializeGemHome(tempDir())
+
+        val renderer = AsciidoctorJRevealJsRenderer.withConverterGemHome(gemHome)
+
+        assertEquals(RevealJsEngineIds.ASCIIDOCTORJ, renderer.id)
+        assertEquals(RevealJsCapabilities.ALL, renderer.capabilities)
+    }
+
     private fun <T> T?.orFail(): T = requireNotNull(this) { "expected a value" }
 }

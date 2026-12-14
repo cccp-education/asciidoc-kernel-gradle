@@ -15,14 +15,14 @@ import java.nio.file.StandardCopyOption
  * It converts the neutral [RevealJsRequest] into an AsciidoctorJ call using the
  * `revealjs` backend, then writes the returned HTML into
  * [RevealJsRequest.outputDir] and copies [RevealJsRequest.assetsDir] alongside.
- * The engine is injected so a consumer can supply an AsciidoctorJ instance
- * configured with the `asciidoctor-revealjs` converter (and the pinned
- * Reveal.js runtime); the kernel never fetches gems or runs a process.
+ * The engine is an internal detail: consumers use [withBundledConverter]
+ * (vendored converter + runtime) or [withConverterGemHome] (external gem home).
+ * The kernel never fetches gems or runs a process.
  *
- * A recoverable engine failure (missing converter, malformed source) never
+ * A recoverable failure (missing converter, malformed source, I/O error) never
  * throws: it returns [RevealJsOutcome.Degraded].
  */
-class AsciidoctorJRevealJsRenderer(
+class AsciidoctorJRevealJsRenderer internal constructor(
     private val asciidoctor: Asciidoctor = Asciidoctor.Factory.create(),
 ) : RevealJsRenderer {
     override val id: String = RevealJsEngineIds.ASCIIDOCTORJ
@@ -37,7 +37,7 @@ class AsciidoctorJRevealJsRenderer(
             request.outputDir.mkdirs()
             htmlFile.writeText(html, Charsets.UTF_8)
             RevealJsResult.rendered(htmlFile, copyAssets(request.assetsDir, request.outputDir))
-        } catch (failure: RuntimeException) {
+        } catch (failure: Exception) {
             RevealJsResult.degraded(reasonOf(failure), htmlFile.takeIf { it.isFile })
         }
     }
@@ -93,7 +93,7 @@ class AsciidoctorJRevealJsRenderer(
         file: File,
     ): String = outputDir.toPath().relativize(file.toPath()).toString()
 
-    private fun reasonOf(failure: RuntimeException): String {
+    private fun reasonOf(failure: Exception): String {
         val message = failure.message
         return message?.takeIf { it.isNotBlank() }
             ?: "asciidoctorj reveal.js rendering failed (${failure.javaClass.simpleName})"
@@ -115,5 +115,9 @@ class AsciidoctorJRevealJsRenderer(
             AsciidoctorJRevealJsRenderer(
                 AsciidoctorJRuby.Factory.create(RevealJsConverter.cachedGemHome().absolutePath),
             )
+
+        /** A renderer using an externally prepared AsciidoctorJ gem home. */
+        fun withConverterGemHome(gemHome: File): AsciidoctorJRevealJsRenderer =
+            AsciidoctorJRevealJsRenderer(AsciidoctorJRuby.Factory.create(gemHome.absolutePath))
     }
 }

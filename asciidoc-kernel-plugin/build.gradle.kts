@@ -42,6 +42,11 @@ java {
     withSourcesJar()
 }
 
+tasks.named<Jar>("sourcesJar") {
+    // The vendored Reveal.js runtime and converter are binary resources, not sources.
+    exclude("asciidoc/kernel/revealjs/runtime/**", "asciidoc/kernel/revealjs/converter/**")
+}
+
 publishing {
     publications {
         create<MavenPublication>("maven") {

@@ -43,6 +43,20 @@ class RevealJsConverterTest {
     }
 
     @Test
+    fun `materializeGemHome leaves no temporary file behind`() {
+        val gemHome = Files.createTempDirectory("revealjs-gem-home-tmp").toFile()
+
+        RevealJsConverter.materializeGemHome(gemHome)
+
+        val temporaries =
+            gemHome
+                .walkTopDown()
+                .filter { it.isFile && it.name.endsWith(".tmp") }
+                .toList()
+        assertTrue(temporaries.isEmpty(), "leftover temporaries: $temporaries")
+    }
+
+    @Test
     fun `cachedGemHome materializes once and reuses the cache`() {
         val gemHome = RevealJsConverter.cachedGemHome()
 

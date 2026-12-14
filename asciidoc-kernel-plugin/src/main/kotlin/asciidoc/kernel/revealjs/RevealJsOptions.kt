@@ -84,7 +84,7 @@ data class RevealJsOptions(
         const val DEFAULT_DOC_INFO: String = "shared"
 
         val TRANSITIONS: Set<String> = setOf("none", "fade", "slide", "convex", "concave", "zoom")
-        val SLIDE_NUMBERS: Set<String> = setOf("false", "true", "h/v", "c", "c/t", "t")
+        val SLIDE_NUMBERS: Set<String> = setOf("false", "true", "h.v", "h/v", "c", "c/t", "t")
         val CONTROLS_LAYOUTS: Set<String> = setOf("bottom-right", "edges")
         val TOC_PLACEMENTS: Set<String> = setOf("", "auto", "left", "right", "preamble", "macro")
         val ICONS_MODES: Set<String> = setOf("", "font", "image")
