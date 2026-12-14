@@ -1,0 +1,69 @@
+= Session 011 — asciidoc-kmp 0.3.0 : InlineReplacement + author text
+:date: 2026-12-14
+:borough: asciidoc-kernel (N1)
+:score: 9/10
+
+== Mission
+
+Débloquer la mise à jour amont `asciidoc-parser` / `html-renderer` **0.2.0 → 0.3.0**
+(la S-010 avait épinglé 0.2.0 en constatant que 0.3.0 casse la projection
+author-text). Revue de code amont `markup-poets/asciidoc-kmp` : verdict
+« compilation douce, micro-correctif comportemental requis ».
+
+== Constats (revue amont v0.2.0..v0.3.0)
+
+* 6 commits, 25 fichiers ; une seule rupture de modèle, volontairement minor :
+  un remplacement typographique (`'` entre lettres, `--`, `...`, `(C)`, `(R)`,
+  `(TM)`, les flèches) devient un nœud `InlineReplacement(source, value)` au lieu
+  d'être écrit dans `InlineText.value`. `plainText(inlines)` = texte lecteur
+  (`value`), nouveau `authorText(inlines)` = caractères auteur (`source`).
+* HTML et JSON ASG **inchangés** (le nœud est sérialisé en texte).
+* `ParseOptions` / `ParseResult` inchangés depuis 0.2.0 ; API `html-renderer`
+  utilisée (`RenderConfig`, `OutputOptions`, `DocumentTemplate`, `Default*`)
+  stable → **compile-compatible**.
+* Le `when (inline)` de `AsciidocKmpEngine.mapInlines` a un `else -> plainText(...)` :
+  le nouveau nœud y tombait → `value` (typographique), violation du contrat
+  author-text. Effet mesuré : **5 tests** (`AsciidocKmpTextProjectionTest` ×3,
+  `AsciiDocEngineContractTest` ×2) auraient divergé de `AsciidoctorJEngine`
+  (qui décode `&#8217;`→`'`, `&#8212;`→`--`).
+* Préflight : compilation d'une copie temporaire bumpée 0.3.0 →
+  `compileKotlin compileTestKotlin` **BUILD SUCCESSFUL** (zéro erreur de source).
+
+== Livré
+
+* `gradle/libs.versions.toml` : `asciidoc-parser = 0.3.0`,
+  `asciidoc-html-renderer = 0.3.0`.
+* `AsciidocKmpEngine` : branche
+  `is AsgInlineReplacement -> InlineText(inline.source)` avant le `else`, donc la
+  projection reste **author text** (`--`, `'`, `...`), jamais la valeur rendue.
+  KDoc de classe et de `mapInlines` mis à jour (contrat 0.2.0 → 0.3.0).
+* `AsciidocKmpTextProjectionTest` : nouveau test
+  `a typographic replacement node keeps the author characters`
+  (apostrophe, `--`, `(C)`, `(R)`, `(TM)`, `->`, `...` ; rejet de `’`, `—`, `→`, `…`).
+* `README.md` (racine + plugin) : versions engines 0.3.0, note `InlineReplacement`,
+  coordonnées `0.1.4`.
+
+== Décisions
+
+* **Projeter `InlineReplacement.source`** (et non `value`, ni une re-projection
+  `sourceText`) : c'est exactement la sémantique `authorText` amont, sans dépendre
+  de la forme de `Location` pour un remplacement (les espaces de ` -- ` sont dans
+  `source`).
+* Conserver `plainText` pour les listing/literal : les blocs verbatim ne
+  contiennent pas de remplacement (contrat amont).
+* **Pas de bump de version / publication cette session** : `0.1.4` est servie ;
+  le delta 0.3.0 sera publié en `0.1.5` après un run CI vert (Règle 2).
+
+== Gates
+
+* Local = Build : `compileKotlin compileTestKotlin` **BUILD SUCCESSFUL** (Gradle
+  9.9.4, JDK 25).
+* Tests délégués CI (règle EAGER) : `test` doit prouver les 5 tests author-text
+  et les deux moteurs ; aucun test lancé localement.
+
+== Suite
+
+* Push → CI `Test` verte → publication `asciidoc-kernel 0.1.5` (Central + Portal)
+  + catalogue MEMPHIS (`PlatformCatalogAlignmentTest` à dériver, dette N0).
+* Consommateurs : `hyperframes` / `document` (artefact kernel) et opt-in
+  `asciidoc-kmp` côté slider (`-Prevealjs.engine=kmp`).

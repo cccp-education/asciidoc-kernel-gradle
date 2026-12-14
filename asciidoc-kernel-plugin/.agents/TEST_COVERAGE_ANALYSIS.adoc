@@ -79,3 +79,16 @@
 * `AsciidoctorJRevealJsRendererTest` (9 tests) : id/capabilities, nommage,
   mapping backend/attributs/baseDir, copie runtime + assets consommateur,
   dégradation sans throw.
+
+== Session 011 — asciidoc-kmp 0.3.0 (`InlineReplacement`)
+
+* `AsciidocKmpTextProjectionTest` +1 test
+  (`a typographic replacement node keeps the author characters`) : un nœud
+  `InlineReplacement` est projeté sur son `source` (`L'atelier`, `--`, `(C)`,
+  `(R)`, `(TM)`, `->`, `...`) et jamais sur `value` (`’`, `—`, `→`, `…`).
+* Tests existants qui verrouillent la non-régression du bump : les 3 tests
+  author-text de `AsciidocKmpTextProjectionTest` et les 2 tests de parité de
+  `AsciiDocEngineContractTest` (fixture `L'atelier *AsciiDoc*` + source avec
+  apostrophes).
+* Aucun test lancé localement ; preuve = CI `Test` du commit poussé.
+

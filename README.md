@@ -4,7 +4,7 @@ Engine-neutral AsciiDoc **reader** contract — the `video-kernel` pattern appli
 to AsciiDoc: a neutral document model plus an `AsciiDocEngine` port, a resolver,
 and two adapters (`AsciidoctorJEngine` reference, `AsciidocKmpEngine` opt-in).
 
-Coordinates: `education.cccp:asciidoc-kernel:0.1.2` (Apache 2.0, Maven Central).
+Coordinates: `education.cccp:asciidoc-kernel:0.1.4` (Apache 2.0, Maven Central).
 
 ## Repository layout — article 0124
 
@@ -51,7 +51,7 @@ AsciiDocSource ──▶ AsciiDocEngine ──▶ AsciiDocResult
                      ▲
         ┌────────────┴────────────┐
  AsciidoctorJEngine         AsciidocKmpEngine
- (reference)                (ASG, asciidoc-kmp 0.2.0)
+ (reference)                (ASG, asciidoc-kmp 0.3.0)
 ```
 
 ## Public API
@@ -126,11 +126,15 @@ can read the five real workspace decks. `AsciidocKmpTextProjectionTest` and
 - `0.1.1` — POM imports the workspace BOM; titles normalized.
 - `0.1.2` — author-text projection via `ParseResult.sourceText`;
   `asciidoc-kmp 0.2.0` preprocessor (`ParseOptions`).
+- `0.1.3` — Reveal.js runtime/converter bundled.
+- `0.1.4` — engine-neutral Reveal.js adapter over `html-renderer`.
+- Working tree — engines on `asciidoc-kmp 0.3.0`: the new `InlineReplacement`
+  node is projected to its author `source`, so author text is preserved.
 
 ## Status
 
-- US-0→US-5, US-7 and US-8 delivered. `0.1.2` is on Maven Central and catalogued
-  in the workspace BOM/catalog (`workspace-bom`/`workspace-catalog 0.0.186`).
+- US-0→US-5, US-7 and US-8 delivered. `0.1.4` is on Maven Central and catalogued
+  in the workspace BOM/catalog (`workspace-bom`/`workspace-catalog 0.0.176+`).
 - Consumer: `hyperframes 0.0.22` reads through this kernel (`asciidoctorj`
   default, `asciidoc-kmp` opt-in) and compares paragraph text across both engines
   (`RealDeckReadParityTest`).

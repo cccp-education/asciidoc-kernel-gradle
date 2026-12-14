@@ -16,12 +16,12 @@ AsciiDoc.
 | US-0 | Cadrage (topologie, risque, contrat) | 1 | ✅ S-000
 | US-1 | Modèle neutre + `AsciiDocEngine` + resolver + capabilities | 3 | ✅ S-000
 | US-2 | Adapter `AsciidoctorJEngine` (AST, sourcemap, metadata) | 3 | ✅ S-000
-| US-3 | Adapter `AsciidocKmpEngine` (ASG, préprocesseur `ParseOptions` 0.2.0) | 3 | ✅ S-000 (splice) / S-003 (`ParseOptions`)
+| US-3 | Adapter `AsciidocKmpEngine` (ASG, préprocesseur `ParseOptions` 0.3.0, `InlineReplacement`) | 3 | ✅ S-000 (splice) / S-003 (`ParseOptions`) / S-011 (author text)
 | US-4 | Suite de contrat (fixture + 5 decks réels) | 3 | ✅ S-000
 | US-5 | Adoption `hyperframes` (reader port, parseurs maison remplacés) | 5 | ✅ S-067/S-068 (HF-AK-1→4) ; release hyperframes 0.0.18/0.0.19/0.0.22
 | US-6 | Adoption `document` (diagnostics/structure, renderer inchangé) | 3 | ✅ CADUQUE — `document` n'a qu'un renderer (AsciidoctorJ), pas de second moteur à basculer
 | US-7 | Release (Central) + catalogue workspace-bom + consommateurs | 2 | ✅ `0.1.0` S-001 (bundle `faacb4ce`), `0.1.1` S-002 (bundle `e995903b`) et `0.1.2` S-003 (bundle `2717a08e`) ; catalogue workspace-bom `0.0.177`/`0.0.178`/`0.0.186` ; consommateur hyperframes `0.0.18`/`0.0.19`/`0.0.22`
-| US-8 | Préprocesseur KMP (includes/leveloffset/tags/conditionnels) quand publié | 3 | ✅ S-003 — `asciidoc-kmp 0.2.0` (`ParseOptions` : include/leveloffset/tags/lines/indent + ifdef/ifndef/ifeval)
+| US-8 | Préprocesseur KMP (includes/leveloffset/tags/conditionnels) quand publié | 3 | ✅ S-003 — `asciidoc-kmp 0.2.0` (`ParseOptions` : include/leveloffset/tags/lines/indent + ifdef/ifndef/ifeval) ; engines 0.3.0 en S-011
 | *Total* | | *23* |
 |===
 
@@ -38,13 +38,17 @@ AsciiDoc.
   caractères source (sans substitution typographique ni résolution d'attribut),
   projetés via `ParseResult.sourceText` côté KMP et le décodage d'entités côté
   AsciidoctorJ.
-* **Includes KMP** : le préprocesseur `0.2.0` (`ParseOptions`) résout `include::`
+* **Includes KMP** : le préprocesseur `ParseOptions` (0.2.0 → 0.3.0) résout `include::`
   (leveloffset/tags/lines/indent) et les conditionnels ; l'adapter lit via
   `ParseOptions` (plus de splice).
 * **Renderer hors v1** : `document` garde AsciidoctorJ pour PDF/EPUB.
 
 == Dette / vigilance
 
+* `asciidoc-kmp 0.3.0` adopté en S-011 : le remplacement typographique est un
+  nœud `InlineReplacement(source, value)` ; l'adapter projette `source` pour
+  conserver le contrat **author text**. `0.1.4` est servie ; le delta 0.3.0 est
+  à publier en `0.1.5` après CI verte.
 * `asciidoc-kmp 0.2.0` publie le préprocesseur ; US-8 ✅ (S-003).
 * Parité inline non comparée dans le contrat v1 (structure/meta/locations) ;
   le texte (author text) est désormais comparé côté hyperframes (S-076).

@@ -57,4 +57,23 @@ class AsciidocKmpTextProjectionTest {
         assertTrue(text.contains("--"), text)
         assertFalse(text.contains('\u2014'), text)
     }
+
+    @Test
+    fun `a typographic replacement node keeps the author characters`() {
+        val paragraph =
+            read("L'atelier -- (C) (R) (TM) -> ...\n")
+                .document.blocks
+                .filterIsInstance<AsciiDocParagraph>()
+                .single()
+        val text = paragraph.inlines.plainText()
+        assertTrue(text.contains("L'atelier"), text)
+        assertTrue(text.contains("--"), text)
+        assertTrue(text.contains("(C)"), text)
+        assertTrue(text.contains("->"), text)
+        assertTrue(text.contains("..."), text)
+        assertFalse(text.contains('\u2019'), text)
+        assertFalse(text.contains('\u2014'), text)
+        assertFalse(text.contains('\u2192'), text)
+        assertFalse(text.contains('\u2026'), text)
+    }
 }

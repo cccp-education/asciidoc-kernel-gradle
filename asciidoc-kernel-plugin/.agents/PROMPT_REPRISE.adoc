@@ -1,37 +1,48 @@
 = PROMPT_REPRISE — AsciiDoc Kernel (N1)
 
-:session: 011
+:session: 012
 :date: 2026-12-14
-:etat: ✅ S-010 — AK-RJ-4 livré (`AsciidocKmpRevealJsRenderer` via `html-renderer` 0.2.0) ; `asciidoc-kernel 0.1.4` publié ; EPIC AK-REVEALJS TERMINÉ
+:etat: ✅ S-011 — engines bumpés `asciidoc-kmp 0.3.0` (`InlineReplacement` → author text) ; compile VERT ; tests délégués CI ; `0.1.4` servie, delta non publié
 :epic_actif: aucun
-:epic_suivant: maintenance/dette ciblée uniquement (2 moteurs disponibles)
+:epic_suivant: publication `0.1.5` après CI verte (sur demande)
 
 == État du code (sortie de session)
 
 * **`asciidoc-kernel 0.1.4`** publié Central (bundle `101065f1`, repo1 200) ;
   consommé par slider `0.0.22` + catalogue MEMPHIS `0.0.210`.
+* **Engines du working tree : `asciidoc-parser` / `html-renderer` 0.3.0**
+  (delta non publié ; `0.1.4` servie utilise 0.2.0).
 * Deux moteurs Reveal.js :
   * `AsciidoctorJRevealJsRenderer.withBundledConverter()` — **défaut**,
     converter + runtime embarqués, capabilities `ALL` ;
   * `AsciidocKmpRevealJsRenderer.withBundledRenderer()` — **expérimental**
-    (`html-renderer` 0.2.0, parser 0.2.0), capability-gated : syntax/TOC/icons/
-    docinfo → `Degraded` déclaré ; sections → `<section>` dans `.slides`.
+    (`html-renderer` 0.3.0), capability-gated : syntax/TOC/icons/docinfo →
+    `Degraded` déclaré ; sections → `<section>` dans `.slides`.
+* `AsciidocKmpEngine.mapInlines` projette `InlineReplacement.source` (nouveau
+  nœud 0.3.0) : la projection **author text** est préservée (`--`, `'`, `...`),
+  parité `AsciidoctorJEngine` (décode `&#8217;`/`&#8212;`).
 * `RevealJsFiles` (nommage HTML + copie runtime/assets) factorisé.
-* Parser épinglé **0.2.0** : 0.3.0 casse la projection author-text (5 tests).
-* CI `Test` verte `49202004170` (97 tests, 1 skip) ; working tree propre.
-* Revue P2 déjà soldée : catch I/O → `Degraded`, `h.v` accepté, cache gem home
-  atomique (gemspec écrit en dernier, temp+move), constructeur moteur `internal`
-  + factories, `sourcesJar` sans ressources (22 Ko au lieu de 1,4 Mo).
+* CI `Test` dernière verte `49202004170` (0.1.4, 97 tests, 1 skip) ; working tree
+  contient le delta 0.3.0 à pousser.
 
-== Ordre du jour — prochaine session (S-011)
+== Ordre du jour — prochaine session (S-012)
 
-1. **Aucun EPIC feature ouvert** ; ne pas rouvrir AK-RJ-5 (CADUQUE : legacy
-   `asciidoctor-gradle` incompatible Isolated Projects, sans consommateur).
-2. **Dette N0 (MEMPHIS)** : `PlatformCatalogAlignmentTest` épingle chaque release
-   en dur → dériver (cause de deux échecs N0 consécutifs).
-3. Optionnel : `DefaultHtmlRenderer`/template — suivre les releases amont
-   `html-renderer` (0.3.0 requiert parser 0.3.0, bloqué par la projection
-   author-text) ; aucune migration sans run CI vert.
+1. **Pousser le delta 0.3.0** ; attendre CI `Test` verte (preuve des 5 tests
+   author-text + parité moteurs). Aucun test local.
+2. Si vert et demandé : **publication `0.1.5`** (Central + Portal) — bump
+   version + tag, puis catalogue MEMPHIS (dériver
+   `PlatformCatalogAlignmentTest`, dette N0).
+3. Consommateurs : `hyperframes` / `document` (kernel) et opt-in
+   `-Prevealjs.engine=kmp` côté slider.
+4. Ne pas rouvrir AK-RJ-5 (CADUQUE : legacy IP, sans consommateur).
+
+== Session 011 (CLÔTURÉE) — asciidoc-kmp 0.3.0
+
+* Revue amont v0.2.0..v0.3.0 : nouveau nœud `InlineReplacement(source, value)` ;
+  HTML/JSON ASG inchangés ; `ParseOptions`/`ParseResult` stables.
+* Fix `AsciidocKmpEngine` (`inline.source`) + test de verrouillage.
+* `compileKotlin compileTestKotlin` **BUILD SUCCESSFUL** ; tests = CI.
+* Rapport `.agents/sessions/011-asciidoc-kmp-0.3.0-author-text.adoc`.
 
 == Session 010 (CLÔTURÉE) — AK-RJ-4 livré (asciidoc-kmp)
 
@@ -39,13 +50,6 @@
   `AsciidocKmpRevealJsRenderer` (capability-gated, `Degraded` explicite),
   `RevealJsFiles` factorisé, 4 tests ; CI verte `49202004170` ; publication
   `0.1.4` (bundle `101065f1`).
-* Rapport `.agents/sessions/010-akrj4-asciidoc-kmp-adapter.adoc`.
-
-== Session 009 (CLÔTURÉE) — verdict AK-RJ-4/5 (superseded S-010)
-
-* AK-RJ-5 CADUQUE (IP + sans consommateur) ; AK-RJ-3 ✅ (suite de contrat
-  réutilisable). AK-RJ-4 avait été déclaré CADUQUE faute de renderer HTML
-  amont — **débloqué par la release `html-renderer` et livré en S-010**.
 
 == Règles
 

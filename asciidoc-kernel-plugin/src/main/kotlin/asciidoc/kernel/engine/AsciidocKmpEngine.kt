@@ -59,6 +59,7 @@ import java.io.File
 import asciidoc.kernel.plainText as authorText
 import org.markup.poet.asciidoc.asg.InlineMacro as AsgInlineMacro
 import org.markup.poet.asciidoc.asg.InlineRef as AsgInlineRef
+import org.markup.poet.asciidoc.asg.InlineReplacement as AsgInlineReplacement
 import org.markup.poet.asciidoc.asg.InlineSpan as AsgInlineSpan
 import org.markup.poet.asciidoc.asg.InlineText as AsgInlineText
 
@@ -77,6 +78,11 @@ import org.markup.poet.asciidoc.asg.InlineText as AsgInlineText
  * resolution). The parser's own source map (`ParseResult.sourceText`) gives that text
  * for every text node, so titles, paragraphs, nested spans and included files all share
  * the same projection — the same one [AsciidoctorJEngine] decodes back for titles.
+ *
+ * Since `asciidoc-parser:0.3.0` a typographic replacement (`'`, `--`, `...`, `(C)`, the
+ * arrows) is its own inline node, [org.markup.poet.asciidoc.asg.InlineReplacement], with
+ * the author's `source` and the rendered `value`; the adapter projects `source`, so the
+ * author-text contract is unchanged across the 0.2.0 → 0.3.0 upgrade.
  */
 class AsciidocKmpEngine : AsciiDocEngine {
     override val id: String = "asciidoc-kmp"
@@ -329,8 +335,10 @@ class AsciidocKmpEngine : AsciiDocEngine {
      * Projects the ASG inlines to the neutral model.
      *
      * A text node carries the **author text**: the source characters the parser's own
-     * source map holds for the node's location, not the substituted value. This is the
-     * single projection point, so titles, paragraphs and nested spans share it.
+     * source map holds for the node's location, not the substituted value. A typographic
+     * replacement node carries its author characters in [AsgInlineReplacement.source]
+     * (`--`, `'`, `...`), which is the same author text — never the rendered `value`. This
+     * is the single projection point, so titles, paragraphs and nested spans share it.
      */
     private fun mapInlines(
         inlines: List<Inline>,
@@ -339,6 +347,7 @@ class AsciidocKmpEngine : AsciiDocEngine {
         inlines.map { inline ->
             when (inline) {
                 is AsgInlineText -> InlineText(context.sourceText(inline.location) ?: inline.value)
+                is AsgInlineReplacement -> InlineText(inline.source)
                 is AsgInlineSpan -> InlineSpan(inline.variant.asgName, mapInlines(inline.inlines, context))
                 is AsgInlineRef ->
                     if (inline.variant.asgName == "xref") {

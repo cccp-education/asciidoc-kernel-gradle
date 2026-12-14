@@ -4,14 +4,14 @@ Engine-neutral AsciiDoc **reader** contract — the `video-kernel` pattern appli
 to AsciiDoc: a neutral document model plus an `AsciiDocEngine` port, a resolver,
 and two adapters.
 
-Coordinates: `education.cccp:asciidoc-kernel:0.1.2` (Apache 2.0, Maven Central).
+Coordinates: `education.cccp:asciidoc-kernel:0.1.4` (Apache 2.0, Maven Central).
 
 ```text
 AsciiDocSource ──▶ AsciiDocEngine ──▶ AsciiDocResult
                      ▲
         ┌────────────┴────────────┐
  AsciidoctorJEngine         AsciidocKmpEngine
- (reference)                (ASG, asciidoc-kmp 0.2.0)
+ (reference)                (ASG, asciidoc-kmp 0.3.0)
 ```
 
 ## Public API
@@ -45,11 +45,16 @@ Attribute references (`{attr}`) are not resolved — that is the renderer's job.
 
 ## Preprocessor and includes
 
-`asciidoc-kmp 0.2.0` ships the line-based preprocessor. The adapter reads through
+`asciidoc-kmp 0.3.0` ships the line-based preprocessor. The adapter reads through
 `ParseOptions`, so `include::` (with `leveloffset`, `tag`/`tags`, `lines`,
 `indent`, `opts=optional`) and `ifdef`/`ifndef`/`ifeval` are handled as in
 Asciidoctor. Nested includes resolve from the including file, and locations name
 the real source file and line; preprocessor problems surface as diagnostics.
+
+From `0.3.0` a typographic replacement (`'`, `--`, `...`, `(C)`, the arrows) is
+its own `InlineReplacement(source, value)` node instead of text written into
+`InlineText.value`. The adapter projects `source`, so the author-text contract is
+unchanged: `--` stays `--`, `d'application` keeps the straight apostrophe.
 
 ## Usage
 
@@ -81,8 +86,10 @@ can read the five real workspace decks. `AsciidocKmpTextProjectionTest` and
 
 ## Status
 
-- `0.1.2` published on Maven Central, catalogued in the workspace BOM/catalog
-  (`workspace-bom`/`workspace-catalog 0.0.186`).
+- `0.1.4` published on Maven Central, catalogued in the workspace BOM/catalog
+  (`workspace-bom`/`workspace-catalog` 0.0.176+).
+- Working tree upgrades the engines to `asciidoc-kmp 0.3.0`
+  (`InlineReplacement` author-text projection); the next release publishes it.
 - US-0→US-5, US-7 and US-8 delivered. Remaining: US-6 — `document` adoption
   (diagnostics/structure, renderer unchanged).
 - Consumer adoption (`hyperframes 0.0.22`) and the roadmap are tracked in
