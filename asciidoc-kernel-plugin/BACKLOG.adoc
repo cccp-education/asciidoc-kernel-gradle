@@ -47,8 +47,8 @@ AsciiDoc.
 
 * `asciidoc-kmp 0.3.0` adopté en S-011 : le remplacement typographique est un
   nœud `InlineReplacement(source, value)` ; l'adapter projette `source` pour
-  conserver le contrat **author text**. `0.1.4` est servie ; le delta 0.3.0 est
-  à publier en `0.1.5` après CI verte.
+  conserver le contrat **author text**. Publié en `asciidoc-kernel 0.1.5`
+  (bundle `6189cb04`, repo1 200) ; reste le catalogue MEMPHIS.
 * `asciidoc-kmp 0.2.0` publie le préprocesseur ; US-8 ✅ (S-003).
 * Parité inline non comparée dans le contrat v1 (structure/meta/locations) ;
   le texte (author text) est désormais comparé côté hyperframes (S-076).

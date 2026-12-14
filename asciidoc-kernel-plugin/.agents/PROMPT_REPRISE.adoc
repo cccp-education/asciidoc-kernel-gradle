@@ -2,16 +2,17 @@
 
 :session: 012
 :date: 2026-12-14
-:etat: ✅ S-011 — engines bumpés `asciidoc-kmp 0.3.0` (`InlineReplacement` → author text) ; compile VERT ; tests délégués CI ; `0.1.4` servie, delta non publié
+:etat: ✅ S-011 — engines `asciidoc-kmp 0.3.0` (`InlineReplacement` → author text) ; CI verte `49242651177` ; `asciidoc-kernel 0.1.5` publié Central (bundle `6189cb04`, repo1 200)
 :epic_actif: aucun
-:epic_suivant: publication `0.1.5` après CI verte (sur demande)
+:epic_suivant: catalogue MEMPHIS (`asciidoc-kernel 0.1.5`)
 
 == État du code (sortie de session)
 
-* **`asciidoc-kernel 0.1.4`** publié Central (bundle `101065f1`, repo1 200) ;
-  consommé par slider `0.0.22` + catalogue MEMPHIS `0.0.210`.
-* **Engines du working tree : `asciidoc-parser` / `html-renderer` 0.3.0**
-  (delta non publié ; `0.1.4` servie utilise 0.2.0).
+* **`asciidoc-kernel 0.1.5`** publié Central (bundle `6189cb04-600d-4fb1-a685-11f7d6bf34dc`,
+  repo1 POM/JAR/module 200) ; remplace `0.1.4` (bundle `101065f1`, servie par
+  slider `0.0.22` + catalogue MEMPHIS `0.0.210`).
+* **Engines : `asciidoc-parser` / `html-renderer` 0.3.0** (publiés dans
+  `0.1.5` ; POM importe `workspace-bom:0.0.178`).
 * Deux moteurs Reveal.js :
   * `AsciidoctorJRevealJsRenderer.withBundledConverter()` — **défaut**,
     converter + runtime embarqués, capabilities `ALL` ;
@@ -27,21 +28,19 @@
 
 == Ordre du jour — prochaine session (S-012)
 
-1. **Pousser le delta 0.3.0** ; attendre CI `Test` verte (preuve des 5 tests
-   author-text + parité moteurs). Aucun test local.
-2. Si vert et demandé : **publication `0.1.5`** (Central + Portal) — bump
-   version + tag, puis catalogue MEMPHIS (dériver
-   `PlatformCatalogAlignmentTest`, dette N0).
-3. Consommateurs : `hyperframes` / `document` (kernel) et opt-in
-   `-Prevealjs.engine=kmp` côté slider.
-4. Ne pas rouvrir AK-RJ-5 (CADUQUE : legacy IP, sans consommateur).
+1. **Catalogue MEMPHIS** : déclarer `asciidoc-kernel 0.1.5` (BOM/catalog) ;
+   dériver `PlatformCatalogAlignmentTest` (dette N0 récurrente).
+2. Consommateurs : `hyperframes` / `document` (kernel) et opt-in
+   `-Prevealjs.engine=kmp` côté slider ; vérifier la résolution depuis Central.
+3. Ne pas rouvrir AK-RJ-5 (CADUQUE : legacy IP, sans consommateur).
 
-== Session 011 (CLÔTURÉE) — asciidoc-kmp 0.3.0
+== Session 011 (CLÔTURÉE) — asciidoc-kmp 0.3.0 + release 0.1.5
 
 * Revue amont v0.2.0..v0.3.0 : nouveau nœud `InlineReplacement(source, value)` ;
   HTML/JSON ASG inchangés ; `ParseOptions`/`ParseResult` stables.
 * Fix `AsciidocKmpEngine` (`inline.source`) + test de verrouillage.
-* `compileKotlin compileTestKotlin` **BUILD SUCCESSFUL** ; tests = CI.
+* CI `Test` verte `49242651177` ; publication `0.1.5` (bundle `6189cb04`,
+  propagation repo1 200).
 * Rapport `.agents/sessions/011-asciidoc-kmp-0.3.0-author-text.adoc`.
 
 == Session 010 (CLÔTURÉE) — AK-RJ-4 livré (asciidoc-kmp)

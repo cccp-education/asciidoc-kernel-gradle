@@ -58,12 +58,21 @@ author-text). Revue de code amont `markup-poets/asciidoc-kmp` : verdict
 
 * Local = Build : `compileKotlin compileTestKotlin` **BUILD SUCCESSFUL** (Gradle
   9.9.4, JDK 25).
-* Tests délégués CI (règle EAGER) : `test` doit prouver les 5 tests author-text
-  et les deux moteurs ; aucun test lancé localement.
+* CI `Test` **verte** `49242651177` (`build` du sous-build, 1m27s) : 5 tests
+  author-text + parité des deux moteurs prouvés.
+
+== Publication
+
+* `asciidoc-kernel 0.1.5` : `publishToMavenLocal` signé GPG, puis
+  `publishAggregationToCentralPortal` (AUTOMATIC) — bundle
+  **`6189cb04-600d-4fb1-a685-11f7d6bf34dc`**.
+* Propagation repo1 vérifiée : POM / JAR / `.module` `0.1.5` **HTTP 200** ;
+  POM importe `workspace-bom:0.0.178` et déclare `asciidoc-parser 0.3.0` +
+  `html-renderer 0.3.0`.
 
 == Suite
 
-* Push → CI `Test` verte → publication `asciidoc-kernel 0.1.5` (Central + Portal)
-  + catalogue MEMPHIS (`PlatformCatalogAlignmentTest` à dériver, dette N0).
+* Catalogue MEMPHIS (`PlatformCatalogAlignmentTest` à dériver, dette N0) :
+  déclarer `asciidoc-kernel 0.1.5`.
 * Consommateurs : `hyperframes` / `document` (artefact kernel) et opt-in
   `asciidoc-kmp` côté slider (`-Prevealjs.engine=kmp`).

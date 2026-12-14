@@ -4,7 +4,7 @@ Engine-neutral AsciiDoc **reader** contract — the `video-kernel` pattern appli
 to AsciiDoc: a neutral document model plus an `AsciiDocEngine` port, a resolver,
 and two adapters.
 
-Coordinates: `education.cccp:asciidoc-kernel:0.1.4` (Apache 2.0, Maven Central).
+Coordinates: `education.cccp:asciidoc-kernel:0.1.5` (Apache 2.0, Maven Central).
 
 ```text
 AsciiDocSource ──▶ AsciiDocEngine ──▶ AsciiDocResult
@@ -86,10 +86,9 @@ can read the five real workspace decks. `AsciidocKmpTextProjectionTest` and
 
 ## Status
 
-- `0.1.4` published on Maven Central, catalogued in the workspace BOM/catalog
-  (`workspace-bom`/`workspace-catalog` 0.0.176+).
-- Working tree upgrades the engines to `asciidoc-kmp 0.3.0`
-  (`InlineReplacement` author-text projection); the next release publishes it.
+- `0.1.5` published on Maven Central, catalogued in the workspace BOM/catalog
+  (`workspace-bom` 0.0.178); engines on `asciidoc-kmp 0.3.0`
+  (`InlineReplacement` author-text projection).
 - US-0→US-5, US-7 and US-8 delivered. Remaining: US-6 — `document` adoption
   (diagnostics/structure, renderer unchanged).
 - Consumer adoption (`hyperframes 0.0.22`) and the roadmap are tracked in

@@ -90,5 +90,6 @@
   author-text de `AsciidocKmpTextProjectionTest` et les 2 tests de parité de
   `AsciiDocEngineContractTest` (fixture `L'atelier *AsciiDoc*` + source avec
   apostrophes).
-* Aucun test lancé localement ; preuve = CI `Test` du commit poussé.
+* Aucun test lancé localement ; preuve = CI `Test` verte `49242651177`
+  (`build` du sous-build, 1m27s) — 5 tests author-text + parité des deux moteurs.
 
