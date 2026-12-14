@@ -2,82 +2,55 @@
 
 :session: 011
 :date: 2026-12-14
-:etat: ✅ S-010 — AK-RJ-4 livré (`AsciidocKmpRevealJsRenderer` via `html-renderer` 0.2.0) ; publication `0.1.4` ; EPIC AK-REVEALJS TERMINÉ
+:etat: ✅ S-010 — AK-RJ-4 livré (`AsciidocKmpRevealJsRenderer` via `html-renderer` 0.2.0) ; `asciidoc-kernel 0.1.4` publié ; EPIC AK-REVEALJS TERMINÉ
 :epic_actif: aucun
-:epic_suivant: maintenance/dette ciblée (2 moteurs disponibles)
+:epic_suivant: maintenance/dette ciblée uniquement (2 moteurs disponibles)
 
 == État du code (sortie de session)
 
-* Noyau **auto-suffisant** : `RevealJsRuntime` (Reveal.js 5.2.1 : dist,
-  thèmes, polices, MIT, manifeste) et `RevealJsConverter`
-  (`asciidoctor-revealjs` 5.2.0 : gem home matérialisé, gemspec sans
-  dépendance).
-* `AsciidoctorJRevealJsRenderer.withBundledConverter()` rend sans chaîne Ruby
-  externe ; `render` copie runtime + assets consommateur (override).
-* Contrat réel **exécuté en CI** (plus de skip-gate) ; override
-  `-Drevealjs.gem.home` conservé.
-* Tests revealjs : 10 suites (~75 tests, 2 contrat réel).
-* **Dernière version publiée : `0.1.3`** (Maven Central, bundle `009f8fe2`,
-  repo1 200) — consommée par slider (CI `49160265811`).
-* CI `Test` verte au dernier commit de code ; working tree propre.
+* **`asciidoc-kernel 0.1.4`** publié Central (bundle `101065f1`, repo1 200) ;
+  consommé par slider `0.0.22` + catalogue MEMPHIS `0.0.210`.
+* Deux moteurs Reveal.js :
+  * `AsciidoctorJRevealJsRenderer.withBundledConverter()` — **défaut**,
+    converter + runtime embarqués, capabilities `ALL` ;
+  * `AsciidocKmpRevealJsRenderer.withBundledRenderer()` — **expérimental**
+    (`html-renderer` 0.2.0, parser 0.2.0), capability-gated : syntax/TOC/icons/
+    docinfo → `Degraded` déclaré ; sections → `<section>` dans `.slides`.
+* `RevealJsFiles` (nommage HTML + copie runtime/assets) factorisé.
+* Parser épinglé **0.2.0** : 0.3.0 casse la projection author-text (5 tests).
+* CI `Test` verte `49202004170` (97 tests, 1 skip) ; working tree propre.
+* Revue P2 déjà soldée : catch I/O → `Degraded`, `h.v` accepté, cache gem home
+  atomique (gemspec écrit en dernier, temp+move), constructeur moteur `internal`
+  + factories, `sourcesJar` sans ressources (22 Ko au lieu de 1,4 Mo).
 
-== Ordre du jour — prochaine session (S-010)
+== Ordre du jour — prochaine session (S-011)
 
-1. **Aucun EPIC feature ouvert** ; catalogue MEMPHIS `0.1.3` publié (0.0.209).
-2. Optionnel — maintenance : dette N0 (`PlatformCatalogAlignmentTest` à dériver),
-   revue P2 (catch I/O, `h.v`, cache atomique, sourcesJar, `api(asciidoctorj)`,
-   wiring mort, TestKit rendu, README).
-3. Ne pas rouvrir AK-RJ-4/5 : blocage amont documenté (S-009).
+1. **Aucun EPIC feature ouvert** ; ne pas rouvrir AK-RJ-5 (CADUQUE : legacy
+   `asciidoctor-gradle` incompatible Isolated Projects, sans consommateur).
+2. **Dette N0 (MEMPHIS)** : `PlatformCatalogAlignmentTest` épingle chaque release
+   en dur → dériver (cause de deux échecs N0 consécutifs).
+3. Optionnel : `DefaultHtmlRenderer`/template — suivre les releases amont
+   `html-renderer` (0.3.0 requiert parser 0.3.0, bloqué par la projection
+   author-text) ; aucune migration sans run CI vert.
 
 == Session 010 (CLÔTURÉE) — AK-RJ-4 livré (asciidoc-kmp)
 
 * `html-renderer 0.2.0` (`DocumentTemplate`) + parser 0.2.0 :
   `AsciidocKmpRevealJsRenderer` (capability-gated, `Degraded` explicite),
-  `RevealJsFiles` factorisé, 4 tests ; CI verte `49202004170`.
-* AK-RJ-4 CADUQUE → ✅ TERMINÉ ; AK-RJ-5 reste CADUQUE ; EPIC TERMINÉ.
-  Rapport `.agents/sessions/010-akrj4-asciidoc-kmp-adapter.adoc`.
+  `RevealJsFiles` factorisé, 4 tests ; CI verte `49202004170` ; publication
+  `0.1.4` (bundle `101065f1`).
+* Rapport `.agents/sessions/010-akrj4-asciidoc-kmp-adapter.adoc`.
 
 == Session 009 (CLÔTURÉE) — verdict AK-RJ-4/5 (superseded S-010)
 
-* AK-RJ-4 **CADUQUE** : `asciidoc-kmp` ne publie aucun renderer HTML
-  (`AsciidocRenderer` = round-trip AsciiDoc source, 0 balise HTML).
-* AK-RJ-5 **CADUQUE** : `asciidoctor-gradle`/grolifant incompatible Isolated
-  Projects et sans consommateur. AK-RJ-3 ✅ (suite de contrat réutilisable).
-* Conséquence : slider `SLD-ASCIIDOCTORJ-4` CADUQUE. Rapport
-  `.agents/sessions/009-verdict-akrj4-akrj5.adoc`.
-
-== Session 008 (CLÔTURÉE) — publication 0.1.3
-
-* Bump `0.1.3` + `publishAggregationToCentralPortal` (bundle `009f8fe2`,
-  AUTOMATIC) ; propagation repo1 POM/JAR 200. Commit `fb866d3`.
-* Doc `.agents/sessions/008-release-0.1.3.adoc`.
-
-== Session 007 (CLÔTURÉE) — AK-RJ-2b/2c
-
-* AK-RJ-2b : runtime Reveal.js 5.2.1 pinné en ressources + copie par l'adapter.
-* AK-RJ-2c : converter `asciidoctor-revealjs` 5.2.0 en gem home + factory
-  `withBundledConverter()` ; contrat réel exécuté en CI.
-* Commits `48388d8`, `67a9497` ; CI `49157393796`, `49157772630`.
-* Doc `.agents/sessions/007-ak-rj-2b-2c-runtime-converter.adoc`.
-
-== Session 006 (CLÔTURÉE) — AK-RJ-1 + AK-RJ-2
-
-* Contrat pur `asciidoc.kernel.revealjs` + adapter `AsciidoctorJRevealJsRenderer`
-  + suite de contrat (unit proxy + réel). Commits `8cc4c1d`, `4da80d1`
-  (+ fix `d601b62`) ; CI `49157027771`.
-* Découvertes : CSS additionnelle = `customcss` ; clés `revealjs_*` minuscules.
-
-== Session 005 (CLÔTURÉE) — cadrage EPIC AK-REVEALJS
-
-* Capacité Reveal.js engine-neutre en N1 : contrat/port/capabilities,
-  **3 stratégies** (AsciidoctorJ référence IP-safe, asciidoc-kmp expérimental,
-  asciidoctor-gradle legacy), une suite de contrat. Doc
-  `.agents/CADRAGE_EPIC_AK_REVEALJS.adoc`.
+* AK-RJ-5 CADUQUE (IP + sans consommateur) ; AK-RJ-3 ✅ (suite de contrat
+  réutilisable). AK-RJ-4 avait été déclaré CADUQUE faute de renderer HTML
+  amont — **débloqué par la release `html-renderer` et livré en S-010**.
 
 == Règles
 
 * Local = Build, Tests = CI.
 * Zéro Python ; English only code/tests.
-* API publique neutre ; pas de types moteur dans le contrat.
+* API publique neutre ; les types moteur restent dans les adapters.
 * Architecture 0124 : build dans `asciidoc-kernel-plugin/`, racine conteneur.
 * Version = bump avant tag/publication ; jamais republier une version servie.
