@@ -1,10 +1,10 @@
 = PROMPT_REPRISE — AsciiDoc Kernel (N1)
 
-:session: 009
-:date: 2026-12-13
-:etat: ✅ S-008 — publication `asciidoc-kernel 0.1.3` sur Maven Central (bundle `009f8fe2`, repo1 200)
-:epic_actif: AK-REVEALJS (US-0/1/2 + 2b/2c ✅ ; AK-RJ-3/4/5/6-catalogue restantes)
-:epic_suivant: catalogue MEMPHIS (`asciidoc-kernel 0.1.3`) puis AK-RJ-3/4/5
+:session: 010
+:date: 2026-12-14
+:etat: ✅ S-009 — EPIC `AK-REVEALJS` TERMINÉ ; AK-RJ-4/AK-RJ-5 CADUQUES (blocage amont documenté)
+:epic_actif: aucun (noyau sans EPIC feature ouvert)
+:epic_suivant: maintenance/dette ciblée uniquement
 
 == État du code (sortie de session)
 
@@ -21,13 +21,22 @@
   repo1 200) — consommée par slider (CI `49160265811`).
 * CI `Test` verte au dernier commit de code ; working tree propre.
 
-== Ordre du jour — prochaine session (S-009)
+== Ordre du jour — prochaine session (S-010)
 
-1. **Catalogue MEMPHIS** : déclarer `asciidoc-kernel 0.1.3` (+ `slider-plugin
-   0.0.21`) et publier BOM/catalog — session MEMPHIS dédiée.
-2. **AK-RJ-3** : suite de contrat inter-moteurs réutilisable (golden normalisé +
-   matrice + dégradation), prête pour `asciidoc-kmp`.
-3. **AK-RJ-4/5** : adapters expérimental/legacy (parité).
+1. **Aucun EPIC feature ouvert** ; catalogue MEMPHIS `0.1.3` publié (0.0.209).
+2. Optionnel — maintenance : dette N0 (`PlatformCatalogAlignmentTest` à dériver),
+   revue P2 (catch I/O, `h.v`, cache atomique, sourcesJar, `api(asciidoctorj)`,
+   wiring mort, TestKit rendu, README).
+3. Ne pas rouvrir AK-RJ-4/5 : blocage amont documenté (S-009).
+
+== Session 009 (CLÔTURÉE) — verdict AK-RJ-4/5, EPIC clos
+
+* AK-RJ-4 **CADUQUE** : `asciidoc-kmp` ne publie aucun renderer HTML
+  (`AsciidocRenderer` = round-trip AsciiDoc source, 0 balise HTML).
+* AK-RJ-5 **CADUQUE** : `asciidoctor-gradle`/grolifant incompatible Isolated
+  Projects et sans consommateur. AK-RJ-3 ✅ (suite de contrat réutilisable).
+* Conséquence : slider `SLD-ASCIIDOCTORJ-4` CADUQUE. Rapport
+  `.agents/sessions/009-verdict-akrj4-akrj5.adoc`.
 
 == Session 008 (CLÔTURÉE) — publication 0.1.3
 

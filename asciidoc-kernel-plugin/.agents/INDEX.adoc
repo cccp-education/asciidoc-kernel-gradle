@@ -1,5 +1,7 @@
 = INDEX — AsciiDoc Kernel (N1)
 
+_Derniere mise a jour_ : 2026-12-14 — Session **009** — **verdict AK-RJ-4/5** : `asciidoc-kmp` ne publie **aucun renderer HTML** (`AsciidocRenderer` = round-trip AsciiDoc source, 0 balise HTML) → **AK-RJ-4 CADUQUE** ; `asciidoctor-gradle` incompatible IP + sans consommateur → **AK-RJ-5 CADUQUE** ; **AK-RJ-3 ✅** (suite de contrat réutilisable déjà livrée) ; **EPIC `AK-REVEALJS` TERMINÉ**. Conséquence : `SLD-ASCIIDOCTORJ-4` (slider) CADUQUE. Rapport `.agents/sessions/009-verdict-akrj4-akrj5.adoc`.
+
 _Derniere mise a jour_ : 2026-12-13 — Session **008** — **publication `asciidoc-kernel 0.1.3`** (Maven Central, bundle `009f8fe2`, AUTOMATIC, repo1 POM/JAR HTTP 200) ; commit `fb866d3`. Consommée par slider (CI `49160265811`). Rapport `.agents/sessions/008-release-0.1.3.adoc`.
 
 _Derniere mise a jour_ : 2026-12-13 — Session **007** — **AK-RJ-2b/2c** : noyau auto-suffisant — runtime **Reveal.js 5.2.1** pinné en ressources (`RevealJsRuntime`, dist/thèmes/polices + MIT) et converter **`asciidoctor-revealjs` 5.2.0** embarqué (`RevealJsConverter`, gem home matérialisé, `withBundledConverter()`) ; **le contrat réel tourne en CI** sans gem externe. Commits `48388d8`, `67a9497` ; CI verte `49157393796`, `49157772630`. Rapport `.agents/sessions/007-ak-rj-2b-2c-runtime-converter.adoc`.
@@ -24,15 +26,7 @@ hyperframes (reader port, défaut `asciidoctorj`, opt-in `asciidoc-kmp`).
 * **ASCIIDOC-KERNEL** ✅ TERMINÉ : US-0→US-5, US-7, US-8 ✅ ;
   **US-6 CADUQUE** (`document` n'a qu'un renderer AsciidoctorJ, pas de besoin de
   modèle neutre).
-* **AK-REVEALJS** 🟡 EN COURS — capacité Reveal.js engine-neutre (contrat +
-  port + capabilities + 3 adapters + suite de contrat). **AK-RJ-0 ✅ (S-005),
-  AK-RJ-1 ✅ + AK-RJ-2 ✅ (S-006), AK-RJ-2b ✅ + AK-RJ-2c ✅ (S-007), publication
-  0.1.3 ✅ (S-008)** ; restantes : AK-RJ-3 (suite inter-moteurs), AK-RJ-4/5
-  (adapters expérimental/legacy), catalogue MEMPHIS 0.1.3 (AK-RJ-6). Le noyau
-  est **auto-suffisant** : runtime Reveal.js 5.2.1 + converter
-  `asciidoctor-revealjs` 5.2.0 embarqués, contrat réel exécuté en CI.
-  Consommé par `SLD-ASCIIDOCTORJ` (slider, EPIC fermé S-091).
-  Doc `CADRAGE_EPIC_AK_REVEALJS.adoc`.
+* **AK-REVEALJS** ✅ TERMINÉ (S-009) — capacité Reveal.js engine-neutre (contrat, adapter AsciidoctorJ, runtime + converter embarqués, suite de contrat exécutée en CI, publication `0.1.3`). **AK-RJ-4 (asciidoc-kmp) et AK-RJ-5 (legacy) CADUQUES** : pas de renderer HTML amont ; legacy incompatible IP. Doc `CADRAGE_EPIC_AK_REVEALJS.adoc`.
 * **Publication** : `asciidoc-kernel 0.1.3` sur Maven Central (S-008) ; catalogue
   MEMPHIS `0.1.3` restant (AK-RJ-6).
 * Voir `BACKLOG.adoc` et `.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.

@@ -31,3 +31,11 @@
 * Bump `0.1.3` + publication Maven Central (bundle `009f8fe2`, AUTOMATIC),
   propagation repo1 POM/JAR 200. Commit `fb866d3`.
 * Consommé par slider (CI `49160265811`). Catalogue MEMPHIS restant (AK-RJ-6).
+
+== Session 009 — 2026-12-14 — verdict AK-RJ-4/5, EPIC AK-REVEALJS clos
+
+* AK-RJ-4 CADUQUE : `asciidoc-kmp` n'expose aucun renderer HTML (`AsciidocRenderer`
+  = round-trip AsciiDoc source, versions 0.2.0/0.3.0).
+* AK-RJ-5 CADUQUE : `asciidoctor-gradle`/grolifant incompatible Isolated Projects
+  et sans consommateur. AK-RJ-3 ✅ (suite de contrat réutilisable).
+* Conséquence : slider `SLD-ASCIIDOCTORJ-4` CADUQUE. Zéro code.

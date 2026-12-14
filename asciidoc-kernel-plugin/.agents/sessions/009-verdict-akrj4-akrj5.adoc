@@ -1,0 +1,53 @@
+= Session 009 — Verdict AK-RJ-4/AK-RJ-5 : blocage amont, EPIC AK-REVEALJS clos
+:date: 2026-12-14
+:borough: asciidoc-kernel (N1) — session pilotée depuis slider
+:score: 9/10
+
+== Mission
+
+Attaquer les deux US bloquées de `AK-REVEALJS` : AK-RJ-4 (adapter `asciidoc-kmp`)
+et AK-RJ-5 (adapter legacy `asciidoctor-gradle`), et statuer.
+
+== Constats (preuves)
+
+* **`asciidoc-kmp` n'expose pas de renderer HTML.** Artefacts publiés
+  `org.markup-poet` : `asciidoc-asg`, `asciidoc-parser`, `document-processing`
+  (vérifié jusqu'à `0.3.0`). `asciidoc-parser-jvm` ne contient que
+  `parser`/`asg`/`preprocessor`/`error` — aucune classe `Html`/`Slide`/
+  `Template`.
+* `document-processing` (0.2.0/0.3.0) expose `AsciidocRenderer.render(AsgDocument): String`,
+  mais c'est un **round-trip vers l'AsciiDoc source** : il émet `=`, `----`,
+  `[source]`, etc. (`grep 'append("<'` = **0**). Ce n'est pas un renderer HTML.
+* `AK-RJ-5` exigerait d'appliquer `asciidoctor-gradle` (→ `grolifant5` →
+  `Gradle.addProjectEvaluationListener`), interdit par **Isolated Projects** ;
+  le noyau CI est en `org.gradle.unsafe.isolated-projects=true`. De plus le
+  legacy n'a plus aucun consommateur depuis S-091.
+
+== Décisions
+
+* **AK-RJ-4 -> CADUQUE** : capacité amont absente (pas de renderer HTML/reveal.js).
+  La contourner = réécrire un renderer AsciiDoc→Reveal.js dans le noyau, hors
+  périmètre (le noyau n'est pas un rewrite d'Asciidoctor) et sans valeur vs la
+  référence AsciidoctorJ.
+* **AK-RJ-5 -> CADUQUE** : incompatible IP par construction, et sans objet.
+* **AK-RJ-3 -> ✅ TERMINÉ** : la suite de contrat réutilisable existe
+  (`AsciidoctorJRevealJsRendererContractTest`, matrice d'options + structure,
+  exécutée en CI) ; elle est prête si un second moteur viable apparaît. Sans
+  second moteur, « inter-moteurs » n'a plus d'objet.
+* **EPIC `AK-REVEALJS` TERMINÉ** : AK-RJ-0/1/2/2b/2c/3/6 ✅ (6 publication) ;
+  AK-RJ-4/5 CADUQUES. Un seul moteur de référence : AsciidoctorJ (embarqué).
+
+== Conséquences aval
+
+* `SLD-ASCIIDOCTORJ-4` (slider, `-Prevealjs.engine=kmp`) devient **CADUQUE** :
+  elle dépendait d'AK-RJ-4. L'EPIC slider `SLD-ASCIIDOCTORJ` est donc
+  intégralement clos.
+* Aucune publication : `asciidoc-kernel 0.1.3` reste la version courante.
+* Zéro code modifié : verdict documentaire (preuves ci-dessus).
+
+== Suite
+
+* Maintenance éventuelle : dette N0 (`PlatformCatalogAlignmentTest` à dériver),
+  revue P2 (catch I/O, `h.v`, cache atomique, sourcesJar, `api(asciidoctorj)`,
+  wiring mort, TestKit rendu, README).
+* Pas de nouvelle US feature ouverte sur le noyau.
