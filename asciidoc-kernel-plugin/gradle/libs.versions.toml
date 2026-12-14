@@ -1,8 +1,8 @@
 [versions]
 kotlin = "2.5.0"
 asciidoctorj = "3.0.1"
-asciidoc-parser = "0.3.0"
-asciidoc-html-renderer = "0.3.0"
+asciidoc-parser = "0.2.0"
+asciidoc-html-renderer = "0.2.0"
 junit-platform = "1.14.3"
 assertj = "3.27.7"
 
