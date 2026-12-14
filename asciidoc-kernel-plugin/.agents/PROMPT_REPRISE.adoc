@@ -4,7 +4,7 @@
 :date: 2026-12-14
 :etat: ✅ S-011 — engines `asciidoc-kmp 0.3.0` (`InlineReplacement` → author text) ; CI verte `49242651177` ; `asciidoc-kernel 0.1.5` publié Central (bundle `6189cb04`, repo1 200)
 :epic_actif: aucun
-:epic_suivant: catalogue MEMPHIS (`asciidoc-kernel 0.1.5`)
+:epic_suivant: maintenance/consommateurs ; aucun EPIC feature ouvert (catalogue 0.1.5 = MEMPHIS 0.0.213/0.0.215 ✅)
 
 == État du code (sortie de session)
 
@@ -23,16 +23,15 @@
   nœud 0.3.0) : la projection **author text** est préservée (`--`, `'`, `...`),
   parité `AsciidoctorJEngine` (décode `&#8217;`/`&#8212;`).
 * `RevealJsFiles` (nommage HTML + copie runtime/assets) factorisé.
-* CI `Test` dernière verte `49202004170` (0.1.4, 97 tests, 1 skip) ; working tree
-  contient le delta 0.3.0 à pousser.
+* CI `Test` verte `49242651177` (0.1.5, 97 tests, 1 skip) ; working tree propre.
 
 == Ordre du jour — prochaine session (S-012)
 
-1. **Catalogue MEMPHIS** : déclarer `asciidoc-kernel 0.1.5` (BOM/catalog) ;
-   dériver `PlatformCatalogAlignmentTest` (dette N0 récurrente).
-2. Consommateurs : `hyperframes` / `document` (kernel) et opt-in
+1. **Catalogue MEMPHIS** : ✅ `0.1.5` déclaré (0.0.213 S-406) et garde N0
+   dérivée + cache-compatible (S-409) — plus rien en attente.
+2. **Consommateurs** : `hyperframes` / `document` (artefact kernel) et opt-in
    `-Prevealjs.engine=kmp` côté slider ; vérifier la résolution depuis Central.
-3. Ne pas rouvrir AK-RJ-5 (CADUQUE : legacy IP, sans consommateur).
+3. Maintenance uniquement ; ne pas rouvrir AK-RJ-5 (CADUQUE : legacy IP).
 
 == Session 011 (CLÔTURÉE) — asciidoc-kmp 0.3.0 + release 0.1.5
 

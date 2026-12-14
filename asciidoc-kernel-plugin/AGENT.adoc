@@ -33,10 +33,10 @@ moteurs restent des détails d'implémentation (`implementation`).
 * Un moteur qui ne déclare pas une capacité doit être **refusé explicitement**
   par le resolver, jamais dégradé silencieusement.
 * Ne pas élargir le contrat sans fixture + test de contrat.
-* `asciidoc-kmp 0.1.5` publié **n'inclut pas** le préprocesseur ligne-à-ligne
-  (présent sur `develop`) : l'adapter résout les includes lui-même ; les
-  `leveloffset`/tags/conditionnels restent une dette à lever quand une release
-  les exposera.
+* `asciidoc-kmp 0.3.0` livre le préprocesseur ligne-à-ligne (`ParseOptions`) :
+  l'adapter résout `include::` (leveloffset/tags/lines/indent) et les
+  conditionnels ; l'adapter projette `InlineReplacement.source` pour l'**author
+  text** (dette préprocesseur US-8 ✅ S-003, author text renforcé S-011).
 * Tout move de version Kotlin est aligné sur le workspace (`2.5.0`).
 * Aucun secret commité.
 

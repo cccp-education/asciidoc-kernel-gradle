@@ -48,12 +48,12 @@ AsciiDoc.
 * `asciidoc-kmp 0.3.0` adopté en S-011 : le remplacement typographique est un
   nœud `InlineReplacement(source, value)` ; l'adapter projette `source` pour
   conserver le contrat **author text**. Publié en `asciidoc-kernel 0.1.5`
-  (bundle `6189cb04`, repo1 200) ; reste le catalogue MEMPHIS.
-* `asciidoc-kmp 0.2.0` publie le préprocesseur ; US-8 ✅ (S-003).
+  (bundle `6189cb04`, repo1 200) ; catalogue MEMPHIS `0.0.213`/`0.0.215` ✅.
+* `asciidoc-kmp 0.3.0` publie le préprocesseur (`ParseOptions`) ; US-8 ✅ (S-003).
 * Parité inline non comparée dans le contrat v1 (structure/meta/locations) ;
   le texte (author text) est désormais comparé côté hyperframes (S-076).
-* Publication **faite** (Maven Central `0.1.0` S-001, `0.1.1` S-002,
-  `0.1.2` S-003) ; le POM `0.1.2` importe `workspace-bom` et le catalogue
-  workspace-bom `0.0.186` déclare l'artefact (MEM-AK-1).
+* Publication **faite** (Maven Central `0.1.0`→`0.1.5`, S-001/S-002/S-003/S-008/
+  S-011) ; le POM `0.1.5` importe `workspace-bom:0.0.178` et le catalogue
+  MEMPHIS `0.0.213`/`0.0.215` déclare `0.1.5` (MEM-AK-1 / AK-RJ-6 ✅).
 * Architecture 0124 : le build vit dans `asciidoc-kernel-plugin/` ; la racine
   du dépôt est un conteneur (pas de `src/` ni de build métier à la racine).

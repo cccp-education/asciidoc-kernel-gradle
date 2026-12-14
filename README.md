@@ -106,7 +106,7 @@ unsupported capability instead of degrading silently.
 
 ## Preprocessor and includes
 
-`asciidoc-kmp 0.2.0` ships the line-based preprocessor. The adapter reads through
+`asciidoc-kmp 0.3.0` ships the line-based preprocessor. The adapter reads through
 `ParseOptions`, so `include::` (with `leveloffset`, `tag`/`tags`, `lines`,
 `indent`, `opts=optional`) and `ifdef`/`ifndef`/`ifeval` are handled as in
 Asciidoctor. Nested includes resolve from the including file, and locations name

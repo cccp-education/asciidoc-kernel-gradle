@@ -30,9 +30,8 @@ hyperframes (reader port, défaut `asciidoctorj`, opt-in `asciidoc-kmp`).
 * **ASCIIDOC-KERNEL** ✅ TERMINÉ : US-0→US-5, US-7, US-8 ✅ ;
   **US-6 CADUQUE** (`document` n'a qu'un renderer AsciidoctorJ, pas de besoin de
   modèle neutre).
-* **AK-REVEALJS** ✅ TERMINÉ (S-010) — contrat + **deux moteurs** : AsciidoctorJ (référence, converter + runtime embarqués) et **asciidoc-kmp** (`html-renderer` 0.3.0 depuis S-011, expérimental capability-gated), suite de contrat exécutée en CI. **AK-RJ-5 (legacy) CADUQUE** (IP). Publication `0.1.4`. Doc `CADRAGE_EPIC_AK_REVEALJS.adoc`.
-* **Publication** : `asciidoc-kernel 0.1.3` sur Maven Central (S-008) ; catalogue
-  MEMPHIS `0.1.3` restant (AK-RJ-6).
+* **AK-REVEALJS** ✅ TERMINÉ (S-010) — contrat + **deux moteurs** : AsciidoctorJ (référence, converter + runtime embarqués) et **asciidoc-kmp** (`html-renderer` 0.3.0 depuis S-011, expérimental capability-gated), suite de contrat exécutée en CI. **AK-RJ-5 (legacy) CADUQUE** (IP). Publication `0.1.5`. Doc `CADRAGE_EPIC_AK_REVEALJS.adoc`.
+* **Publication** : `asciidoc-kernel 0.1.5` sur Maven Central (S-011, bundle `6189cb04`) ; catalogue MEMPHIS `0.0.213` (S-406) / `0.0.215` (S-408) déclare `0.1.5`. **AK-RJ-6 ✅** (`MEM-CAT-ASCIIDOC-KERNEL`, S-406/S-408).
 * Voir `BACKLOG.adoc` et `.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.
 
 == Layout (article 0124)
