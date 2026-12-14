@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "education.cccp"
-version = providers.gradleProperty("version").getOrElse("0.1.3")
+version = providers.gradleProperty("version").getOrElse("0.1.4")
 
 kotlin.jvmToolchain(25)
 

@@ -1,0 +1,57 @@
+= Session 010 — AK-RJ-4 réouvert et livré (html-renderer asciidoc-kmp)
+:date: 2026-12-14
+:borough: asciidoc-kernel (N1) — session pilotée depuis slider
+:score: 9/10
+
+== Mission
+
+L'update amont `org.markup-poet:html-renderer` (0.2.0/0.3.0) fournit enfin un
+renderer HTML + `DocumentTemplate` : réouvrir AK-RJ-4 (déclaré CADUQUE en S-009
+faute de renderer) et livrer l'adapter `asciidoc-kmp`.
+
+== Constats
+
+* `html-renderer` expose `HtmlRenderer.render(AsgDocument): Result<String>` et
+  `RenderConfig.documentTemplate` — un template peut produire la coquille
+  Reveal.js ; `DefaultBlockRenderer` rend les sections en `<section>`.
+* **0.3.0 force `asciidoc-parser 0.3.0`**, dont le changement de source-map casse
+  la projection author-text et la parité du reader (5 tests rouges). Donc on
+  épingle **`html-renderer 0.2.0`** (même API) sur **`asciidoc-parser 0.2.0`**.
+
+== Livré
+
+* **`AsciidocKmpRevealJsRenderer`** (experimental) : parse → ASG →
+  `DefaultHtmlRenderer` → `RevealJsDocumentTemplate` (coquille Reveal.js :
+  thème, transition, slideNumber, controls, viewport, CSS custom,
+  `imagesdir` rebasé, `Reveal.initialize`). Copie runtime + assets via
+  **`RevealJsFiles`** (factorisé, 2ᵉ consommateur).
+* **Capabilities déclarées** : thème/CSS/transition/slideNumber/controls/
+  history/fragmentInURL/widthHeight/assets = ✅ ; `syntaxHighlighting`, `toc`,
+  `icons`, `docInfo` = ❌ → `Degraded` explicite (jamais silencieux).
+* Tests : `AsciidocKmpRevealJsRendererTest` (4 — rendu, `<section>`,
+  `theme/sky.css`, `transition: 'fade'`, `slideNumber: 'c/t'`, `width/height`,
+  `talaria.css`, dégradation `coderay`, rebase `images/`, capabilities).
+* `build.gradle.kts` / toml : `asciidoc-parser 0.2.0` (inchangé) +
+  `html-renderer 0.2.0`.
+
+== Décisions
+
+* **AK-RJ-4 : CADUQUE → ✅ TERMINÉ (S-010)** (la cause de la caducité a disparu).
+* **AK-RJ-5 reste CADUQUE** (legacy `asciidoctor-gradle`, incompatible IP, sans
+  consommateur) ; **AK-RJ-3 ✅** (suite de contrat réutilisable).
+* **EPIC `AK-REVEALJS` TERMINÉ** : AK-RJ-0/1/2/2b/2c/3/4/6 ✅, AK-RJ-5 CADUQUE.
+* Deux moteurs désormais : **AsciidoctorJ (référence)** et **asciidoc-kmp
+  (expérimental, capability-gated)**.
+
+== Gates
+
+* `compileKotlin`, `compileTestKotlin`, `ktlintCheck`, `detekt`, `assemble`
+  VERTS ; **CI noyau verte `49202004170`** (97 tests, 1 skip).
+* Publication `0.1.4` (bundle `101065f1`, propagation repo1 200) : débloque l opt-in slider
+  `SLD-ASCIIDOCTORJ-4` (`-Prevealjs.engine=kmp`).
+
+== Suite
+
+* Publication `asciidoc-kernel 0.1.4` (Central) + catalogue MEMPHIS.
+* Slider : opt-in `-Prevealjs.engine=kmp` (relâche syntax/toc/icons/docinfo),
+  plugin `0.0.22`, catalogue `0.0.210`, CI.

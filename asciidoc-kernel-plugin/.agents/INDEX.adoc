@@ -1,5 +1,7 @@
 = INDEX — AsciiDoc Kernel (N1)
 
+_Derniere mise a jour_ : 2026-12-14 — Session **010** — **AK-RJ-4 RÉOUVERT ET LIVRÉ** : l update amont `org.markup-poet:html-renderer` (0.2.0, `DocumentTemplate`) fournit le renderer HTML → `AsciidocKmpRevealJsRenderer` (ASG → HTML → coquille Reveal.js, capability-gated : syntax/toc/icons/docinfo non supportés → `Degraded`), `RevealJsFiles` factorisé. Parser épinglé 0.2.0 (0.3.0 casse la projection author-text). CI verte `49202004170`. **AK-RJ-5 reste CADUQUE** ; EPIC `AK-REVEALJS` TERMINÉ. Publication `0.1.4` (bundle `101065f1`, repo1 200). Rapport `.agents/sessions/010-akrj4-asciidoc-kmp-adapter.adoc`.
+
 _Derniere mise a jour_ : 2026-12-14 — Session **009** — **verdict AK-RJ-4/5** : `asciidoc-kmp` ne publie **aucun renderer HTML** (`AsciidocRenderer` = round-trip AsciiDoc source, 0 balise HTML) → **AK-RJ-4 CADUQUE** ; `asciidoctor-gradle` incompatible IP + sans consommateur → **AK-RJ-5 CADUQUE** ; **AK-RJ-3 ✅** (suite de contrat réutilisable déjà livrée) ; **EPIC `AK-REVEALJS` TERMINÉ**. Conséquence : `SLD-ASCIIDOCTORJ-4` (slider) CADUQUE. Rapport `.agents/sessions/009-verdict-akrj4-akrj5.adoc`.
 
 _Derniere mise a jour_ : 2026-12-13 — Session **008** — **publication `asciidoc-kernel 0.1.3`** (Maven Central, bundle `009f8fe2`, AUTOMATIC, repo1 POM/JAR HTTP 200) ; commit `fb866d3`. Consommée par slider (CI `49160265811`). Rapport `.agents/sessions/008-release-0.1.3.adoc`.
@@ -26,7 +28,7 @@ hyperframes (reader port, défaut `asciidoctorj`, opt-in `asciidoc-kmp`).
 * **ASCIIDOC-KERNEL** ✅ TERMINÉ : US-0→US-5, US-7, US-8 ✅ ;
   **US-6 CADUQUE** (`document` n'a qu'un renderer AsciidoctorJ, pas de besoin de
   modèle neutre).
-* **AK-REVEALJS** ✅ TERMINÉ (S-009) — capacité Reveal.js engine-neutre (contrat, adapter AsciidoctorJ, runtime + converter embarqués, suite de contrat exécutée en CI, publication `0.1.3`). **AK-RJ-4 (asciidoc-kmp) et AK-RJ-5 (legacy) CADUQUES** : pas de renderer HTML amont ; legacy incompatible IP. Doc `CADRAGE_EPIC_AK_REVEALJS.adoc`.
+* **AK-REVEALJS** ✅ TERMINÉ (S-010) — contrat + **deux moteurs** : AsciidoctorJ (référence, converter + runtime embarqués) et **asciidoc-kmp** (`html-renderer` 0.2.0, expérimental capability-gated), suite de contrat exécutée en CI. **AK-RJ-5 (legacy) CADUQUE** (IP). Publication `0.1.4`. Doc `CADRAGE_EPIC_AK_REVEALJS.adoc`.
 * **Publication** : `asciidoc-kernel 0.1.3` sur Maven Central (S-008) ; catalogue
   MEMPHIS `0.1.3` restant (AK-RJ-6).
 * Voir `BACKLOG.adoc` et `.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.

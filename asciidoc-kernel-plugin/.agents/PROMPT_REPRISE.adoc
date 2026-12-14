@@ -1,10 +1,10 @@
 = PROMPT_REPRISE — AsciiDoc Kernel (N1)
 
-:session: 010
+:session: 011
 :date: 2026-12-14
-:etat: ✅ S-009 — EPIC `AK-REVEALJS` TERMINÉ ; AK-RJ-4/AK-RJ-5 CADUQUES (blocage amont documenté)
-:epic_actif: aucun (noyau sans EPIC feature ouvert)
-:epic_suivant: maintenance/dette ciblée uniquement
+:etat: ✅ S-010 — AK-RJ-4 livré (`AsciidocKmpRevealJsRenderer` via `html-renderer` 0.2.0) ; publication `0.1.4` ; EPIC AK-REVEALJS TERMINÉ
+:epic_actif: aucun
+:epic_suivant: maintenance/dette ciblée (2 moteurs disponibles)
 
 == État du code (sortie de session)
 
@@ -29,7 +29,15 @@
    wiring mort, TestKit rendu, README).
 3. Ne pas rouvrir AK-RJ-4/5 : blocage amont documenté (S-009).
 
-== Session 009 (CLÔTURÉE) — verdict AK-RJ-4/5, EPIC clos
+== Session 010 (CLÔTURÉE) — AK-RJ-4 livré (asciidoc-kmp)
+
+* `html-renderer 0.2.0` (`DocumentTemplate`) + parser 0.2.0 :
+  `AsciidocKmpRevealJsRenderer` (capability-gated, `Degraded` explicite),
+  `RevealJsFiles` factorisé, 4 tests ; CI verte `49202004170`.
+* AK-RJ-4 CADUQUE → ✅ TERMINÉ ; AK-RJ-5 reste CADUQUE ; EPIC TERMINÉ.
+  Rapport `.agents/sessions/010-akrj4-asciidoc-kmp-adapter.adoc`.
+
+== Session 009 (CLÔTURÉE) — verdict AK-RJ-4/5 (superseded S-010)
 
 * AK-RJ-4 **CADUQUE** : `asciidoc-kmp` ne publie aucun renderer HTML
   (`AsciidocRenderer` = round-trip AsciiDoc source, 0 balise HTML).

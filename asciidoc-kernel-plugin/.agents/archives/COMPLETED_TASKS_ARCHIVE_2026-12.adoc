@@ -39,3 +39,10 @@
 * AK-RJ-5 CADUQUE : `asciidoctor-gradle`/grolifant incompatible Isolated Projects
   et sans consommateur. AK-RJ-3 ✅ (suite de contrat réutilisable).
 * Conséquence : slider `SLD-ASCIIDOCTORJ-4` CADUQUE. Zéro code.
+
+== Session 010 — 2026-12-14 — AK-RJ-4 livré (asciidoc-kmp html renderer)
+
+* `html-renderer 0.2.0` + parser 0.2.0 : `AsciidocKmpRevealJsRenderer`
+  (ASG → HTML → Reveal.js via `DocumentTemplate`), capability-gated, 4 tests.
+* AK-RJ-4 ✅, AK-RJ-5 CADUQUE, EPIC AK-REVEALJS TERMINÉ. Publication 0.1.4.
+* CI verte `49202004170`.
