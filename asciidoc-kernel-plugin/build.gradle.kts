@@ -17,6 +17,7 @@ dependencies {
     // Engine adapters are implementation details; the public API is the neutral model.
     implementation(libs.asciidoctorj)
     implementation(libs.asciidoc.parser)
+    implementation(libs.asciidoc.html.renderer)
 
     testImplementation(kotlin("test-junit5"))
     testRuntimeOnly(libs.junit.platform.launcher)
