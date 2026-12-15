@@ -1,10 +1,20 @@
 = PROMPT_REPRISE — AsciiDoc Kernel (N1)
 
-:session: 012
-:date: 2026-12-14
-:etat: ✅ S-011 — engines `asciidoc-kmp 0.3.0` (`InlineReplacement` → author text) ; CI verte `49242651177` ; `asciidoc-kernel 0.1.5` publié Central (bundle `6189cb04`, repo1 200)
+:session: 013
+:date: 2026-12-15
+:etat: ✅ S-012 — **EPIC BOM-PROPAGATION US-1** (dogfood) : pin unique `workspaceCatalogVersion=0.0.227`, plateforme BOM + version dérivées du catalogue ; CI verte `49545397316`
 :epic_actif: aucun
-:epic_suivant: maintenance/consommateurs ; aucun EPIC feature ouvert (catalogue 0.1.5 = MEMPHIS 0.0.213/0.0.215 ✅)
+:epic_suivant: release `0.1.6` (via `-Pversion=0.1.6`) pour matérialiser le POM BOM `0.0.227` + bump catalogue `asciidoc-kernel` ; adopter `conventions 0.0.32` (capteur disponible)
+
+== Session 012 — BOM-PROPAGATION US-1 (dogfood, 2026-12-15)
+
+* Un seul pin : `gradle.properties` `workspaceCatalogVersion=0.0.227`.
+* `build.gradle.kts` : `version` (`ws.versions.asciidoc.kernel`, override
+  `-Pversion`) et `platform(workspace-bom:$workspaceBomVersion)`
+  (`ws.versions.workspace.bom`) dérivés du catalogue.
+* `compileKotlin` VERT (BOM résolu `0.0.227`, version `0.1.5`) ; CI
+  `49545397316` verte (fix ktlint `2f50de3`).
+* Rapport `.agents/sessions/012-bom-propagation-us1.adoc`.
 
 == État du code (sortie de session)
 

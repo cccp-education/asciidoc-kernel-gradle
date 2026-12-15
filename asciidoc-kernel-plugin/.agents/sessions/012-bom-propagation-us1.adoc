@@ -1,0 +1,39 @@
+= Session 012 — BOM-PROPAGATION US-1 (dogfood)
+:date: 2026-12-15
+:statut: ✅ TERMINÉ
+:duree: 1 session
+:epic: BOM-PROPAGATION (US-1)
+
+== Objectif
+
+Supprimer la dérive des pins cross-borough : un **seul** pin par consommateur
+(`workspaceCatalogVersion`), le reste dérivé du catalogue publié — et servir de
+dogfood au nouvel EPIC transverse BOM-PROPAGATION (capteur + actuator dans
+`conventions-plugin 0.0.32`).
+
+== Avant / après
+
+* Avant : trois littéraux indépendants — catalogue `0.0.176` (`settings`),
+  plateforme BOM `0.0.178` (`build`), version `0.1.5` (`build`).
+* Après :
+  ** `gradle.properties` : `workspaceCatalogVersion=0.0.227` (le seul pin).
+  ** `settings.gradle.kts` : lit ce pin (fini le `0.0.176`).
+  ** `build.gradle.kts` : `version = providers.gradleProperty("version")
+     .getOrElse(ws.versions.asciidoc.kernel.get())` (override de release conservé) et
+     `api(platform("education.cccp:workspace-bom:$workspaceBomVersion"))` où
+     `workspaceBomVersion = ws.versions.workspace.bom.get()`.
+
+== Preuves
+
+* `compileKotlin` VERT ; `dependencyInsight` → `workspace-bom:0.0.227` ;
+  `version` = `0.1.5`.
+* CI verte `49545397316` (après un 1er run rouge sur ktlint `Expected newline
+  before '.'`, corrigé `2f50de3`).
+* `0.0.227` = dernier `workspace-catalog` publié au moment du pin.
+
+== Portée / suite
+
+* Le POM (`BOM 0.0.178 → 0.0.227`) ne change qu'à la **prochaine release** de
+  l'artefact (`0.1.6`, via `-Pversion=0.1.6`), avec bump catalogue `asciidoc-kernel`.
+* `conventions-plugin` est encore en `0.0.31` ici ; le rollout `0.0.32` (qui active
+  le capteur `reportOutdatedWorkspaceBom`) est couvert par la session conventions S-073.
