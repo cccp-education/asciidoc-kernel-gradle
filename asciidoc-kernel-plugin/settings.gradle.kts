@@ -39,6 +39,14 @@ nmcpSettings {
     }
 }
 
+// EPIC BOM-PROPAGATION — single source of truth of the consumer build.
+// The catalogue version lives in `gradle.properties` (`workspaceCatalogVersion`):
+// it is the ONE pin a borough bumps on a BOM release. The BOM platform and the
+// artefact version are derived from this catalogue in `build.gradle.kts`.
+val workspaceCatalogVersion: String =
+    providers.gradleProperty("workspaceCatalogVersion").orNull?.takeIf { it.isNotBlank() }
+        ?: error("workspaceCatalogVersion is missing from gradle.properties")
+
 dependencyResolutionManagement {
     repositories {
         mavenLocal()
@@ -47,8 +55,10 @@ dependencyResolutionManagement {
     versionCatalogs {
         create("ws") {
             if (publicationChannel == "central") {
-                from("education.cccp:workspace-catalog:0.0.176")
+                from("education.cccp:workspace-catalog:${workspaceCatalogVersion.removePrefix("v")}")
             } else {
+                // Legacy JitPack channel (deactivated by default since 2026-11-30):
+                // its tags stop at the last JitPack release, keep that pin.
                 from("com.github.cccp-education.workspace-bom:workspace-catalog:0.0.136")
             }
         }

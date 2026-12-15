@@ -7,13 +7,20 @@ plugins {
 }
 
 group = "education.cccp"
-version = providers.gradleProperty("version").getOrElse("0.1.5")
+// EPIC BOM-PROPAGATION — the artefact version is derived from the published
+// workspace catalogue (single source), with an explicit `-Pversion` override
+// for tag-driven releases. No literal fallback that can drift from the BOM.
+version = providers.gradleProperty("version").getOrElse(ws.versions.asciidoc.kernel.get())
 
 kotlin.jvmToolchain(25)
 
+// EPIC BOM-PROPAGATION — the BOM platform version is derived from the same
+// catalogue (`[versions].workspace-bom`), never a duplicated literal.
+val workspaceBomVersion: String = ws.versions.workspace.bom.get()
+
 dependencies {
     // MEM-AK-2 — the N1 POM imports the workspace BOM (single version source).
-    api(platform("education.cccp:workspace-bom:0.0.178"))
+    api(platform("education.cccp:workspace-bom:$workspaceBomVersion"))
     // Engine adapters are implementation details; the public API is the neutral model.
     implementation(libs.asciidoctorj)
     implementation(libs.asciidoc.parser)
