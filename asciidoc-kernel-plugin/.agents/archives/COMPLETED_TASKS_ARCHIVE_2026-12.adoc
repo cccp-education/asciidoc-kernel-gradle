@@ -46,3 +46,9 @@
   (ASG → HTML → Reveal.js via `DocumentTemplate`), capability-gated, 4 tests.
 * AK-RJ-4 ✅, AK-RJ-5 CADUQUE, EPIC AK-REVEALJS TERMINÉ. Publication 0.1.4.
 * CI verte `49202004170`.
+
+== Session 012 — 2026-12-15 — BOM-PROPAGATION US-1 (dogfood)
+
+* Pin unique `workspaceCatalogVersion=0.0.227` ; plateforme BOM (`ws.versions.workspace.bom`) et version (`ws.versions.asciidoc.kernel`, override `-Pversion`) dérivées du catalogue.
+* Build-only (aucun test modifié) ; CI verte `49545397316` (fix ktlint `2f50de3`).
+* Rapport `.agents/sessions/012-bom-propagation-us1.adoc`.

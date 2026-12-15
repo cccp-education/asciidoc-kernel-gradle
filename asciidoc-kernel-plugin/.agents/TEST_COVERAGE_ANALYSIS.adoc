@@ -93,3 +93,7 @@
 * Aucun test lancé localement ; preuve = CI `Test` verte `49242651177`
   (`build` du sous-build, 1m27s) — 5 tests author-text + parité des deux moteurs.
 
+== Session 012 — BOM-PROPAGATION US-1 (build-only)
+
+Aucun test modifié : la session ne touche que le build (`workspaceCatalogVersion`, dérivation BOM + version). Preuve = CI `49545397316` verte (build + tests existants).
+
