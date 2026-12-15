@@ -10,13 +10,18 @@ group = "education.cccp"
 // EPIC BOM-PROPAGATION — the artefact version is derived from the published
 // workspace catalogue (single source), with an explicit `-Pversion` override
 // for tag-driven releases. No literal fallback that can drift from the BOM.
-version = providers.gradleProperty("version").getOrElse(ws.versions.asciidoc.kernel.get())
+val derivedVersion: String =
+    ws.versions.asciidoc.kernel
+        .get()
+version = providers.gradleProperty("version").getOrElse(derivedVersion)
 
 kotlin.jvmToolchain(25)
 
 // EPIC BOM-PROPAGATION — the BOM platform version is derived from the same
 // catalogue (`[versions].workspace-bom`), never a duplicated literal.
-val workspaceBomVersion: String = ws.versions.workspace.bom.get()
+val workspaceBomVersion: String =
+    ws.versions.workspace.bom
+        .get()
 
 dependencies {
     // MEM-AK-2 — the N1 POM imports the workspace BOM (single version source).
