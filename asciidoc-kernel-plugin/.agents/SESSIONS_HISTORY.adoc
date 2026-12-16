@@ -30,3 +30,9 @@ de contrat (golden HTML + matrice d'options + dégradation déclarée). Motif :
 `asciidoctor-gradle`→`grolifant5` appelle `Gradle.addProjectEvaluationListener`
 (IP interdit, toutes versions ; dépôt archivé). Consommé par `SLD-ASCIIDOCTORJ`
 (slider). Doc `.agents/CADRAGE_EPIC_AK_REVEALJS.adoc`.
+
+== Session 014 — Hygiène AsciiDoc (2026-12-16)
+
+Passe documentaire : `SESSIONS_HISTORY.adoc` réparé (structure AsciiDoc),
+chargement **0 ERROR / 0 WARNING**. Aucun code/test/build. Commit `309bccc`.
+Rapport `.agents/sessions/014-hygiene-asciidoc.adoc`.

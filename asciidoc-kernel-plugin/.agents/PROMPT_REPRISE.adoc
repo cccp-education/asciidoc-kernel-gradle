@@ -1,10 +1,14 @@
 = PROMPT_REPRISE — AsciiDoc Kernel (N1)
 
-:session: 013
-:date: 2026-12-15
-:etat: ✅ S-012 — **EPIC BOM-PROPAGATION US-1** (dogfood) : pin unique `workspaceCatalogVersion=0.0.227`, plateforme BOM + version dérivées du catalogue ; CI verte `49545397316`
+:session: 014
+:date: 2026-12-16
+:etat: ✅ S-014 — hygiène AsciiDoc : 0 ERROR/0 WARNING (SESSIONS_HISTORY.adoc). ✅ S-012 — **EPIC BOM-PROPAGATION US-1** (dogfood) : pin unique `workspaceCatalogVersion=0.0.227`, plateforme BOM + version dérivées du catalogue ; CI verte `49545397316`
 :epic_actif: aucun
 :epic_suivant: release `0.1.6` (via `-Pversion=0.1.6`) pour matérialiser le POM BOM `0.0.227` + bump catalogue `asciidoc-kernel` ; adopter `conventions 0.0.32` (capteur disponible)
+
+== Session 014 — Hygiène AsciiDoc (2026-12-16)
+* Réparation documentaire : 0 ERROR / 0 WARNING (`SESSIONS_HISTORY.adoc`).
+* Aucun code/test/build modifié ; étapes 5/6/7 sans objet.
 
 == Session 012 — BOM-PROPAGATION US-1 (dogfood, 2026-12-15)
 
