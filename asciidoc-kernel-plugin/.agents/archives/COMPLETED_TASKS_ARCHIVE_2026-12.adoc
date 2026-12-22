@@ -57,3 +57,8 @@
 
 * `RevealJsCapabilityMatrix` + capability `speakerNotes` ; 5 UT.
 * Rapport `.agents/sessions/016-ak-sld-1-capability-matrix.adoc`.
+
+== Session 017 (2026-12-22) — Release 0.1.6 + train 0.0.257
+
+* Tag `v0.1.6`, Central `7a537dfa`, train `0.0.257` ; AK-SLD-1 clos.
+* Rapport `.agents/sessions/017-release-0.1.6-train-0.0.257.adoc`.

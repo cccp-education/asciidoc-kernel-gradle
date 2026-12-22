@@ -1,0 +1,13 @@
+= Session 017 — Release asciidoc-kernel 0.1.6 + train 0.0.257
+:session: 017
+:date: 2026-12-22
+:borough: AsciiDoc Kernel (N1)
+:type: release / clôture
+
+== Livré
+
+* CI `Test` verte `51031460595` (commit `cdb1170`).
+* Tag annoté `v0.1.6` poussé sur `cdb1170`.
+* Publication Maven Central `asciidoc-kernel 0.1.6` (bundle nmcp `7a537dfa-3f95-4e55-ae5f-b5f431ef0637`, propagation POM/JAR 200).
+* Train `0.0.257` : catalogue/BOM `0.0.257` publiés (bundle `1499976f-e38c-45e0-9e21-f53c67b22c31`), lock `release.lock.yml` et `sources.lock.yml` committés, gardes tags 28/28 + identité 18 repos + provenance 28 sources VERTS.
+* `AK-SLD-1` (contrat étendu + `RevealJsCapabilityMatrix`) fermé et publié.

@@ -49,3 +49,9 @@ Rapport `.agents/sessions/014-hygiene-asciidoc.adoc`.
 * 5 UT `RevealJsCapabilityMatrixTest` ; `compileKotlin` + `compileTestKotlin`
   + `ktlintCheck` VERTS ; aucun test local, aucune publication, zéro secret.
 * Rapport `.agents/sessions/016-ak-sld-1-capability-matrix.adoc`.
+
+== Session 017 (2026-12-22) — Release 0.1.6 + train 0.0.257 ✅ TERMINÉ
+
+* CI verte `51031460595` ; tag `v0.1.6` ; Central bundle `7a537dfa` ; propagation 200.
+* Train 0.0.257 (BOM/catalogue `1499976f`) ; gardes tags/identité/lock VERTS.
+* Rapport `.agents/sessions/017-release-0.1.6-train-0.0.257.adoc`.

@@ -72,7 +72,7 @@ AsciiDoc.
   AsciidoctorJ reste défaut, `asciidoc-kmp` opt-in capability-gated ; publication
   `0.1.6+` si le contrat est étendu (DAG MEMPHIS/train)
 | 3
-| 🟡 IMPLÉMENTÉ S-016 — `RevealJsCapabilityMatrix` + capability `speakerNotes` ; 5 UT `RevealJsCapabilityMatrixTest` ; compiles + `ktlintCheck` VERTS ; release `0.1.6` à train
+| ✅ TERMINÉ (S-016+017) — `RevealJsCapabilityMatrix` + capability `speakerNotes` ; 5 UT `RevealJsCapabilityMatrixTest` ; compiles + `ktlintCheck` VERTS ; release `0.1.6` à train
 
 |===
 
