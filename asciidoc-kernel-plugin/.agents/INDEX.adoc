@@ -1,5 +1,9 @@
 = INDEX — AsciiDoc Kernel (N1)
 
+_Derniere mise a jour_ : 2026-12-22 — Session **016** — **`AK-SLD-1` IMPLÉMENTÉ** (GBL-035) : `RevealJsCapabilityMatrix` (`RevealJsCapabilityRow`, `row`, `supportedOptions`/`unsupportedOptions`, `supportsSpeakerNotes`, `supportedByOption`, `commonOptions`), capability `speakerNotes` (false pour `asciidoc-kmp`, true pour AsciidoctorJ), 5 UT `RevealJsCapabilityMatrixTest` ; compiles + `ktlintCheck` VERTS ; release `0.1.6` à train (contrat étendu). Rapport `.agents/sessions/016-ak-sld-1-capability-matrix.adoc`._
+
+_Derniere mise a jour_ : 2026-12-22 — **AK-SLD-1 ajouté au backlog** (cadrage cross-borough GBL-035 / slider S-103) : matrice de capacités `RevealJsRenderer` + suite de parité pour `SLD-MATURITY-4` ; aucun code, aucun test._
+
 _Derniere mise a jour_ : 2026-12-16 — Session **014** — hygiène AsciiDoc (0 ERROR/0 WARNING sur `SESSIONS_HISTORY.adoc`)._
 _Derniere mise a jour_ : 2026-12-14 — Session **011** — **asciidoc-kmp 0.3.0 adopté + release `0.1.5`** : revue amont v0.2.0..v0.3.0 (nouveau nœud `InlineReplacement(source, value)`, HTML/JSON ASG inchangés) → `AsciidocKmpEngine.mapInlines` projette `source` (author text préservé : `--`, `'`, `...`), test de verrouillage `a typographic replacement node keeps the author characters`. CI `Test` verte `49242651177` ; publication `asciidoc-kernel 0.1.5` (bundle `6189cb04-600d-4fb1-a685-11f7d6bf34dc`, repo1 POM/JAR/module 200). Reste catalogue MEMPHIS. Rapport `.agents/sessions/011-asciidoc-kmp-0.3.0-author-text.adoc`.
 

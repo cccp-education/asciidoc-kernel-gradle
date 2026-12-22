@@ -97,3 +97,11 @@
 
 Aucun test modifié : la session ne touche que le build (`workspaceCatalogVersion`, dérivation BOM + version). Preuve = CI `49545397316` verte (build + tests existants).
 
+
+== Session 016 — AK-SLD-1 matrice de capacités Reveal.js
+
+* `RevealJsCapabilityMatrixTest` (5 tests) : AsciidoctorJ défaut `ALL`,
+  limitations déclarées `asciidoc-kmp`, cohérence matrice ↔ capabilities des
+  adapters, `supportedByOption`/`commonOptions`, refus d'un moteur inconnu.
+* Preuve locale (Local = Build) : compiles + `ktlintCheck` VERTS ; test délégué
+  à la CI (run du commit poussé).

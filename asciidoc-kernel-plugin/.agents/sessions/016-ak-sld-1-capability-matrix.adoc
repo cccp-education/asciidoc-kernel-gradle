@@ -1,0 +1,58 @@
+= Session 016 — AK-SLD-1 : matrice de capacités Reveal.js
+:session: 016
+:date: 2026-12-22
+:borough: AsciiDoc Kernel (N1)
+:type: contrat + tests (GBL-035 / SLD-MATURITY)
+
+== Mission
+
+`AK-SLD-1` (cadrage GBL-035, S-103) : livrer la matrice de capacités
+`RevealJsRenderer` et la suite de parité exploitable par slider pour
+`SLD-MATURITY-4`, sans changer le défaut AsciidoctorJ ni promouvoir
+`asciidoc-kmp`.
+
+== Livré
+
+* `RevealJsCapabilityMatrix.kt` (public, pur) :
+  * `RevealJsCapabilityRow` (`engineId`, `isDefault`, `capabilities`,
+    `supportedOptions`, `unsupportedOptions`, `supportsSpeakerNotes`,
+    `supports(option)`) ;
+  * lignes déclarées : `asciidoctorj` (défaut, `RevealJsCapabilities.ALL`) et
+    `asciidoc-kmp` (opt-in, limitations déclarées : syntaxe, TOC, icônes,
+    docinfo, notes d'orateur) ;
+  * API : `rows()`, `row(id)`, `defaultRow()`, `supports(id, option)`,
+    `supportedOptions(id)`, `unsupportedOptions(id)`, `supportsSpeakerNotes(id)`,
+    `supportedByOption()`, `commonOptions()` ; moteur inconnu → `RevealJsException`.
+* `RevealJsCapabilities.speakerNotes` (défaut `true`, `false` pour
+  `asciidoc-kmp` et `NONE`) — le contrat est étendu (**release `0.1.6` requise**).
+* `AsciidocKmpRevealJsRenderer` déclare `speakerNotes = false` (cohérence
+  matrice ↔ adapter).
+* Tests : `RevealJsCapabilityMatrixTest` (5 UT) — AsciidoctorJ défaut plein
+  support, limitations KMP, cohérence matrice ↔ capabilities des adapters,
+  `supportedByOption`/`commonOptions`, refus d'un moteur inconnu.
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin` → BUILD SUCCESSFUL.
+* `./gradlew ktlintCheck` → BUILD SUCCESSFUL.
+* Aucun test local lancé ; aucune publication ; zéro secret.
+
+== Limites / suite
+
+* `AK-SLD-1` est `🟡 IMPLÉMENTÉ` : la preuve est le run CI du commit poussé.
+* Le contrat étant étendu, la publication `asciidoc-kernel 0.1.6` passe par le
+  train MEMPHIS (`MEM-SLD-1`) ; le catalogue déclare encore `0.1.5`.
+* Prochaine étape cross-borough : `SLD-MATURITY-4` côté slider consomme la
+  matrice pour le rendu + l'accessibilité mesurés.
+
+== Fichiers touchés
+
+* `src/main/kotlin/asciidoc/kernel/revealjs/RevealJsCapabilityMatrix.kt` (créé)
+* `src/main/kotlin/asciidoc/kernel/revealjs/RevealJsCapabilities.kt`
+* `src/main/kotlin/asciidoc/kernel/revealjs/AsciidocKmpRevealJsRenderer.kt`
+* `src/test/kotlin/asciidoc/kernel/revealjs/RevealJsCapabilityMatrixTest.kt` (créé)
+* `.agents/BACKLOG.adoc`, `.agents/INDEX.adoc`, `.agents/PROMPT_REPRISE.adoc`,
+  `.agents/SESSIONS_HISTORY.adoc`, `.agents/TEST_COVERAGE_ANALYSIS.adoc`,
+  `.agents/archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc`
+* `.agents/sessions/016-ak-sld-1-capability-matrix.adoc` (créé)
+* `BACKLOG.adoc` racine (GBL-035, AK-SLD-1)

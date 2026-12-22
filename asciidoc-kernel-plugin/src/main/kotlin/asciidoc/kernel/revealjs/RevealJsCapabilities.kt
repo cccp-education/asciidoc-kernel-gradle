@@ -22,6 +22,7 @@ data class RevealJsCapabilities(
     val toc: Boolean = true,
     val icons: Boolean = true,
     val docInfo: Boolean = true,
+    val speakerNotes: Boolean = true,
     val assets: Boolean = true,
 ) {
     private val supportFlags: Map<RevealJsOption, Boolean> =
@@ -64,6 +65,7 @@ data class RevealJsCapabilities(
                 toc = false,
                 icons = false,
                 docInfo = false,
+                speakerNotes = false,
                 assets = false,
             )
 
@@ -84,6 +86,7 @@ data class RevealJsCapabilities(
                 toc = RevealJsOption.TOC in set,
                 icons = RevealJsOption.ICONS in set,
                 docInfo = RevealJsOption.DOC_INFO in set,
+                speakerNotes = true,
                 assets = RevealJsOption.IMAGES_DIR in set,
             )
         }

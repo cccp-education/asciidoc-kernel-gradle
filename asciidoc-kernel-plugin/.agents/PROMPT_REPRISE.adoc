@@ -1,10 +1,24 @@
 = PROMPT_REPRISE — AsciiDoc Kernel (N1)
 
-:session: 014
-:date: 2026-12-16
-:etat: ✅ S-014 — hygiène AsciiDoc : 0 ERROR/0 WARNING (SESSIONS_HISTORY.adoc). ✅ S-012 — **EPIC BOM-PROPAGATION US-1** (dogfood) : pin unique `workspaceCatalogVersion=0.0.227`, plateforme BOM + version dérivées du catalogue ; CI verte `49545397316`
-:epic_actif: aucun
-:epic_suivant: release `0.1.6` (via `-Pversion=0.1.6`) pour matérialiser le POM BOM `0.0.227` + bump catalogue `asciidoc-kernel` ; adopter `conventions 0.0.32` (capteur disponible)
+:session: 016
+:date: 2026-12-22
+:etat: ✅ S-016 — **AK-SLD-1** (GBL-035) : `RevealJsCapabilityMatrix` + capability `speakerNotes` ; 5 UT ; compiles + ktlint VERTS ; preuve CI à pousser
+:epic_actif: GBL-035 (SLD-MATURITY) — livrable N1 `AK-SLD-1` implémenté
+:epic_suivant: release `0.1.6` (contrat étendu : `RevealJsCapabilities.speakerNotes` + `RevealJsCapabilityMatrix`) via train MEMPHIS ; puis `SLD-MATURITY-4` côté slider consomme la matrice
+
+== Session 016 — AK-SLD-1 : matrice de capacités Reveal.js (2026-12-22)
+
+* `RevealJsCapabilityMatrix` public : lignes AsciidoctorJ (défaut, `ALL`) et
+  `asciidoc-kmp` (opt-in, limitations déclarées syntaxe/TOC/icônes/docinfo/notes),
+  `row`, `supportedOptions`, `unsupportedOptions`, `supportsSpeakerNotes`,
+  `supportedByOption`, `commonOptions` ; erreur explicite sur moteur inconnu.
+* `RevealJsCapabilities.speakerNotes` (défaut true, `false` pour `asciidoc-kmp`,
+  `false` dans `NONE`) — contrat étendu → release `0.1.6` requise.
+* 5 UT `RevealJsCapabilityMatrixTest` ; `compileKotlin`/`compileTestKotlin` +
+  `ktlintCheck` VERTS ; aucun test local, aucune publication.
+* Rapport `.agents/sessions/016-ak-sld-1-capability-matrix.adoc`.
+
+== Session 014 — Hygiène AsciiDoc (2026-12-16)
 
 == Session 014 — Hygiène AsciiDoc (2026-12-16)
 * Réparation documentaire : 0 ERROR / 0 WARNING (`SESSIONS_HISTORY.adoc`).

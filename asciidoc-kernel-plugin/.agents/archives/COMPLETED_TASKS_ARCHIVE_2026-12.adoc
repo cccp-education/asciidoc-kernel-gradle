@@ -52,3 +52,8 @@
 * Pin unique `workspaceCatalogVersion=0.0.227` ; plateforme BOM (`ws.versions.workspace.bom`) et version (`ws.versions.asciidoc.kernel`, override `-Pversion`) dérivées du catalogue.
 * Build-only (aucun test modifié) ; CI verte `49545397316` (fix ktlint `2f50de3`).
 * Rapport `.agents/sessions/012-bom-propagation-us1.adoc`.
+
+== Session 016 (2026-12-22) — AK-SLD-1 matrice de capacités Reveal.js
+
+* `RevealJsCapabilityMatrix` + capability `speakerNotes` ; 5 UT.
+* Rapport `.agents/sessions/016-ak-sld-1-capability-matrix.adoc`.

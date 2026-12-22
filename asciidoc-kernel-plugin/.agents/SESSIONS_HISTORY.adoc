@@ -36,3 +36,16 @@ de contrat (golden HTML + matrice d'options + dégradation déclarée). Motif :
 Passe documentaire : `SESSIONS_HISTORY.adoc` réparé (structure AsciiDoc),
 chargement **0 ERROR / 0 WARNING**. Aucun code/test/build. Commit `309bccc`.
 Rapport `.agents/sessions/014-hygiene-asciidoc.adoc`.
+
+== Session 016 (2026-12-22) — AK-SLD-1 : matrice de capacités Reveal.js (GBL-035) ✅ TERMINÉ (implémentation, preuve CI à pousser)
+
+* `RevealJsCapabilityMatrix` + `RevealJsCapabilityRow` publics : capacités
+  déclarées par moteur (AsciidoctorJ défaut = `ALL` ; `asciidoc-kmp` opt-in
+  avec syntaxe/TOC/icônes/docinfo/notes déclarés non supportés), options
+  supportées/non supportées, `supportsSpeakerNotes`, `supportedByOption`,
+  `commonOptions`, refus explicite d'un moteur inconnu.
+* `RevealJsCapabilities.speakerNotes` ajouté (défaut `true`, `false` pour
+  `asciidoc-kmp` et `NONE`) — contrat étendu, release `0.1.6` à train.
+* 5 UT `RevealJsCapabilityMatrixTest` ; `compileKotlin` + `compileTestKotlin`
+  + `ktlintCheck` VERTS ; aucun test local, aucune publication, zéro secret.
+* Rapport `.agents/sessions/016-ak-sld-1-capability-matrix.adoc`.

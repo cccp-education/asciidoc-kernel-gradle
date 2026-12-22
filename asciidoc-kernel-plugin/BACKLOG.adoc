@@ -57,3 +57,24 @@ AsciiDoc.
   MEMPHIS `0.0.213`/`0.0.215` déclare `0.1.5` (MEM-AK-1 / AK-RJ-6 ✅).
 * Architecture 0124 : le build vit dans `asciidoc-kernel-plugin/` ; la racine
   du dépôt est un conteneur (pas de `src/` ni de build métier à la racine).
+
+== 🟡 AK-SLD-1 — Matrice de capacités `RevealJsRenderer` pour SLD-MATURITY (GBL-035) — 2026-12-22
+
+*Origine* : cadrage `slider-gradle/.../.agents/CADRAGE_EPIC_SLD_MATURITY.adoc`
+(S-103, GBL-035). Slider porte `SLD-MATURITY-4` (rendu & accessibilité mesurés).
+
+|===
+| US | Livrable | Pts | Statut
+
+| AK-SLD-1
+| Matrice de capacités `RevealJsRenderer` + suite de parité exploitable par
+  slider (TOC, syntaxe, icônes, docinfo, `customcss`, notes d'orateur) ;
+  AsciidoctorJ reste défaut, `asciidoc-kmp` opt-in capability-gated ; publication
+  `0.1.6+` si le contrat est étendu (DAG MEMPHIS/train)
+| 3
+| 🟡 IMPLÉMENTÉ S-016 — `RevealJsCapabilityMatrix` + capability `speakerNotes` ; 5 UT `RevealJsCapabilityMatrixTest` ; compiles + `ktlintCheck` VERTS ; release `0.1.6` à train
+
+|===
+
+*Frontière* : le noyau détient le contrat de rendu ; slider consomme la matrice
+sans réimplémenter de moteur. Aucun import N2→N2.

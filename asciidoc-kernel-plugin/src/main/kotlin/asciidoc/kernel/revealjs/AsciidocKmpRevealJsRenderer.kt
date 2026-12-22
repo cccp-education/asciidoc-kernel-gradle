@@ -43,6 +43,7 @@ class AsciidocKmpRevealJsRenderer internal constructor(
             toc = false,
             icons = false,
             docInfo = false,
+            speakerNotes = false,
         )
 
     @Suppress("TooGenericExceptionCaught")
