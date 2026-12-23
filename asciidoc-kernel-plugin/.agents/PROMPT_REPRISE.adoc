@@ -1,6 +1,23 @@
 = PROMPT_REPRISE — AsciiDoc Kernel (N1)
 
-:session: 016
+:session: 018
+:date: 2026-12-23
+:etat: ✅ S-018 — **fix runtime Reveal.js** : `plugin/notes/notes.js`, `zoom.js`, `search.js` embarqués + garde contrat `every reveal js asset referenced by the generated html is copied` ; release `0.1.7` (Central `22726538`, tag `v0.1.7`), CI `51345272262` verte ; train MEMPHIS `0.0.259`
+:epic_actif: aucun — maintenance qualité / runtime
+:epic_suivant: aucun ; prochain delta noyau `0.1.8` quand la surface change
+
+== Session 018 — Correctif runtime Reveal.js plugins (2026-12-23)
+
+* Embauche `reveal.js/plugin/notes/notes.js`, `plugin/zoom/zoom.js`,
+  `plugin/search/search.js` dans le runtime + `runtime-index.txt`.
+* Tests : `RevealJsRuntimeTest` (3 entrées), `AsciidoctorJRevealJsRendererTest`
+  (copie), `AsciidoctorJRevealJsRendererContractTest` (aucune référence
+  `reveal.js/...` pendante dans le HTML généré).
+* Release `asciidoc-kernel 0.1.7` (Central bundle `22726538-0993-4608-91cf-528f9b0ec710`,
+  tag `v0.1.7`, propagation 200) ; CI `Test` `51345272262` verte.
+* Rapport `.agents/sessions/018-fix-revealjs-runtime-plugins.adoc`.
+
+== Session 016
 :date: 2026-12-22
 :etat: ✅ S-016 — **AK-SLD-1** (GBL-035) : `RevealJsCapabilityMatrix` + capability `speakerNotes` ; 5 UT ; compiles + ktlint VERTS ; preuve CI à pousser
 :epic_actif: GBL-035 (SLD-MATURITY) — livrable N1 `AK-SLD-1` implémenté

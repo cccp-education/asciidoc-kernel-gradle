@@ -98,6 +98,17 @@
 Aucun test modifié : la session ne touche que le build (`workspaceCatalogVersion`, dérivation BOM + version). Preuve = CI `49545397316` verte (build + tests existants).
 
 
+== Session 018 — fix runtime Reveal.js (plugins notes/zoom/search)
+
+* `AsciidoctorJRevealJsRendererContractTest` : nouveau test
+  `every reveal js asset referenced by the generated html is copied` — extrait
+  toutes les références `reveal.js/...` du HTML rendu et échoue si l'une d'elles
+  n'existe pas dans le répertoire de sortie (aurait détecté le 404 de
+  `plugin/notes/notes.js`).
+* `RevealJsRuntimeTest` : les 3 entrées plugin sont indexées ;
+  `AsciidoctorJRevealJsRendererTest` : les 3 fichiers sont copiés dans la sortie.
+* Preuve CI `Test` **`51345272262`** verte.
+
 == Session 016 — AK-SLD-1 matrice de capacités Reveal.js
 
 * `RevealJsCapabilityMatrixTest` (5 tests) : AsciidoctorJ défaut `ALL`,

@@ -1,5 +1,7 @@
 = INDEX — AsciiDoc Kernel (N1)
 
+_Derniere mise a jour_ : 2026-12-23 — Session **018** — **Correctif runtime Reveal.js** : `plugin/notes/notes.js`, `zoom.js`, `search.js` embarqués (speaker view `S` restauré) + garde contrat « toute référence `reveal.js/...` du HTML existe en sortie » ; release `0.1.7` (Central `22726538`, tag `v0.1.7`, CI `51345272262` verte) ; train MEMPHIS `0.0.259`. Rapport `.agents/sessions/018-fix-revealjs-runtime-plugins.adoc`._
+
 _Derniere mise a jour_ : 2026-12-22 — Session **016** — **`AK-SLD-1` IMPLÉMENTÉ** (GBL-035) : `RevealJsCapabilityMatrix` (`RevealJsCapabilityRow`, `row`, `supportedOptions`/`unsupportedOptions`, `supportsSpeakerNotes`, `supportedByOption`, `commonOptions`), capability `speakerNotes` (false pour `asciidoc-kmp`, true pour AsciidoctorJ), 5 UT `RevealJsCapabilityMatrixTest` ; compiles + `ktlintCheck` VERTS ; release `0.1.6` à train (contrat étendu). Rapport `.agents/sessions/016-ak-sld-1-capability-matrix.adoc`._
 
 _Derniere mise a jour_ : 2026-12-22 — **AK-SLD-1 ajouté au backlog** (cadrage cross-borough GBL-035 / slider S-103) : matrice de capacités `RevealJsRenderer` + suite de parité pour `SLD-MATURITY-4` ; aucun code, aucun test._

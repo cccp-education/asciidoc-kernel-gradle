@@ -62,3 +62,9 @@
 
 * Tag `v0.1.6`, Central `7a537dfa`, train `0.0.257` ; AK-SLD-1 clos.
 * Rapport `.agents/sessions/017-release-0.1.6-train-0.0.257.adoc`.
+
+== Session 018 (2026-12-23) — Fix runtime Reveal.js plugins
+
+* Plugins notes/zoom/search embarqués + garde contrat ; release `0.1.7`,
+  train `0.0.259`.
+* Rapport `.agents/sessions/018-fix-revealjs-runtime-plugins.adoc`.
