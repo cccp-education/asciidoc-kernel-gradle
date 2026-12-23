@@ -80,5 +80,25 @@ class AsciidoctorJRevealJsRendererContractTest {
         assertTrue(html.contains("talaria.css"), "the additional stylesheet must be linked")
     }
 
+    @Test
+    fun `every reveal js asset referenced by the generated html is copied`() {
+        val outputDir = Files.createTempDirectory("revealjs-contract-plugins").toFile()
+
+        val result = referenceRenderer().render(deck(outputDir))
+
+        assertTrue(result.isRendered, "degraded: ${result.degradationReason}")
+        val html = result.htmlFile.orFail().readText()
+        val references =
+            Regex("""reveal\.js/[A-Za-z0-9._/-]+\.[A-Za-z0-9]+""")
+                .findAll(html)
+                .map { match -> match.value }
+                .distinct()
+                .toList()
+        assertTrue(references.contains("reveal.js/plugin/notes/notes.js"), "speaker notes plugin must be referenced")
+        assertTrue(references.contains("reveal.js/plugin/zoom/zoom.js"), "zoom plugin must be referenced")
+        val missing = references.filterNot { reference -> outputDir.resolve(reference).isFile }
+        assertTrue(missing.isEmpty(), "dangling reveal.js asset references: $missing")
+    }
+
     private fun <T> T?.orFail(): T = requireNotNull(this) { "expected a value" }
 }

@@ -36,3 +36,6 @@ reveal.js/dist/theme/solarized.css
 reveal.js/dist/theme/white-contrast.css
 reveal.js/dist/theme/white.css
 reveal.js/dist/theme/white_contrast_compact_verbatim_headers.css
+reveal.js/plugin/notes/notes.js
+reveal.js/plugin/search/search.js
+reveal.js/plugin/zoom/zoom.js

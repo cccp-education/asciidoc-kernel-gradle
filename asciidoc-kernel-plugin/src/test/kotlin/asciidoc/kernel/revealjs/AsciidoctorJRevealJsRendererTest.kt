@@ -165,6 +165,9 @@ class AsciidoctorJRevealJsRendererTest {
         assertTrue(runtimeEntry.length() > 0)
         assertTrue(result.assets.any { file -> file.name == "reveal.css" })
         assertTrue(outputDir.resolve("reveal.js/LICENSE").isFile)
+        assertTrue(outputDir.resolve("reveal.js/plugin/notes/notes.js").isFile)
+        assertTrue(outputDir.resolve("reveal.js/plugin/zoom/zoom.js").isFile)
+        assertTrue(outputDir.resolve("reveal.js/plugin/search/search.js").isFile)
     }
 
     @Test

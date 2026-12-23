@@ -22,6 +22,9 @@ class RevealJsRuntimeTest {
         assertTrue(entries.contains("reveal.js/LICENSE"))
         assertTrue(entries.any { entry -> entry.startsWith("reveal.js/dist/theme/") && entry.endsWith(".css") })
         assertTrue(entries.any { entry -> entry.contains("/fonts/") })
+        assertTrue(entries.contains("reveal.js/plugin/notes/notes.js"))
+        assertTrue(entries.contains("reveal.js/plugin/zoom/zoom.js"))
+        assertTrue(entries.contains("reveal.js/plugin/search/search.js"))
     }
 
     @Test
