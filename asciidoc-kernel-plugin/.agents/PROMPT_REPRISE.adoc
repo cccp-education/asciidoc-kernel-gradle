@@ -1,10 +1,26 @@
 = PROMPT_REPRISE — AsciiDoc Kernel (N1)
 
-:session: 019
+:session: 020
 :date: 2026-12-29
-:etat: ✅ S-019 — **CNV-21-5** : adoption conventions `0.0.57` + settings plugin `education.cccp.build.workspace` ; catalogue workspace `v0.0.268` ; ids conventions sans version ; compiles + ktlint VERTS ; CI `52462181493`
+:etat: ✅ S-020 — **CNV-21-4** : adoption de la convention gelée `education.cccp.build.quality` (explicit API, ABI, locking) ; `api/asciidoc-kernel.api` + lockfiles générés ; compiles + ktlint + `checkKotlinAbi` VERTS
 :epic_actif: aucun — maintenance / gouvernance build
 :epic_suivant: aucun ; prochain delta noyau `0.1.8` quand la surface change
+
+== Session 020 — CNV-21-4 : adoption de la convention `quality` (2026-12-29)
+
+* `build.gradle.kts` : ajout `id("education.cccp.build.quality")`
+  (conventions gelées `0.0.57` : `allWarningsAsErrors`, explicit API strict sur
+  `compileKotlin`, `abiValidation()`, `dependencyLocking.lockAllConfigurations()`).
+* Explicit API : **159 diagnostics** corrigés dans les 15 fichiers
+  `src/main/kotlin` (158 `public` explicites + 1 type de retour `String`
+  `AsciidoctorJRevealJsRenderer.BACKEND`). Aucun warning Kotlin restant.
+* Dump ABI : `api/asciidoc-kernel.api` ; lockfiles : `gradle.lockfile` (225 l.)
+  + `settings-gradle.lockfile` (`workspace-catalog:0.0.268`).
+* Gates (Local = Build) : `compileKotlin` + `compileTestKotlin` + `ktlintCheck`
+  + `checkKotlinAbi` VERTS ; `verifyChannel`, `verifyGradleWrapper`,
+  `verifyNoDeprecatedBuildScripts` VERTS.
+* Aucun bump, aucune publication, aucun tag ; surface consommateur **non**.
+* Rapport `.agents/sessions/020-cnv-21-4-quality-adoption.adoc`.
 
 == Session 019 — CNV-21-5 : adoption conventions 0.0.57 (2026-12-29)
 

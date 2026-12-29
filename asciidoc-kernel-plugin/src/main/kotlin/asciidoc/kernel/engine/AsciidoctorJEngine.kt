@@ -40,7 +40,7 @@ import org.asciidoctor.ast.Table
  * for the full AsciiDoc semantics. It maps the Asciidoctor AST to the neutral
  * kernel model; no Asciidoctor type leaves this class.
  */
-class AsciidoctorJEngine(
+public class AsciidoctorJEngine(
     private val asciidoctor: Asciidoctor = Asciidoctor.Factory.create(),
 ) : AsciiDocEngine {
     override val id: String = "asciidoctorj"

@@ -16,17 +16,17 @@ import java.nio.file.StandardCopyOption
  *
  * The converter is distributed under the MIT license (see `LICENSE.adoc`).
  */
-object RevealJsConverter {
-    const val VERSION: String = "5.2.0"
+public object RevealJsConverter {
+    public const val VERSION: String = "5.2.0"
 
-    const val RESOURCE_ROOT: String = "asciidoc/kernel/revealjs/converter"
+    public const val RESOURCE_ROOT: String = "asciidoc/kernel/revealjs/converter"
 
     private const val INDEX_RESOURCE: String = "$RESOURCE_ROOT/converter-index.txt"
 
     private const val GEMSPEC_ENTRY: String = "specifications/asciidoctor-revealjs-$VERSION.gemspec"
 
     /** The gem home entries to materialize, relative to the gem home root. */
-    fun entries(): List<String> {
+    public fun entries(): List<String> {
         val index =
             readText(INDEX_RESOURCE)
                 ?: throw RevealJsException("bundled asciidoctor-revealjs index is missing ($INDEX_RESOURCE)")
@@ -38,13 +38,13 @@ object RevealJsConverter {
     }
 
     /** The cache location used by [cachedGemHome]. */
-    fun defaultGemHome(): File {
+    public fun defaultGemHome(): File {
         val cacheRoot = File(System.getProperty("java.io.tmpdir"), "asciidoc-kernel-revealjs")
         return cacheRoot.resolve("$VERSION/gem-home")
     }
 
     /** Materializes the gem home once, then reuses it across engines and renders. */
-    fun cachedGemHome(): File {
+    public fun cachedGemHome(): File {
         val gemHome = defaultGemHome()
         if (!isMaterialized(gemHome)) materializeGemHome(gemHome)
         return gemHome
@@ -57,7 +57,7 @@ object RevealJsConverter {
      * a temporary file moved into place, so a concurrent [cachedGemHome] never
      * observes a half-materialized gem home.
      */
-    fun materializeGemHome(gemHome: File): File {
+    public fun materializeGemHome(gemHome: File): File {
         val entries = entries()
         entries.filter { it != GEMSPEC_ENTRY }.forEach { entry -> copyEntry(entry, gemHome) }
         copyEntry(GEMSPEC_ENTRY, gemHome)

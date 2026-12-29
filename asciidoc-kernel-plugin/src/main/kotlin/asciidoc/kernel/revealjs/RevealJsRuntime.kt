@@ -13,16 +13,16 @@ import java.io.InputStream
  *
  * The runtime is distributed under the MIT license (see `reveal.js/LICENSE`).
  */
-object RevealJsRuntime {
-    const val VERSION: String = "5.2.1"
+public object RevealJsRuntime {
+    public const val VERSION: String = "5.2.1"
 
-    const val RESOURCE_ROOT: String = "asciidoc/kernel/revealjs/runtime"
+    public const val RESOURCE_ROOT: String = "asciidoc/kernel/revealjs/runtime"
 
     private const val INDEX_RESOURCE: String = "$RESOURCE_ROOT/runtime-index.txt"
     private const val VERSION_RESOURCE: String = "$RESOURCE_ROOT/VERSION"
 
     /** The files to copy, relative to [RESOURCE_ROOT]. */
-    fun entries(): List<String> {
+    public fun entries(): List<String> {
         val index =
             readText(INDEX_RESOURCE)
                 ?: throw RevealJsException("bundled Reveal.js runtime index is missing ($INDEX_RESOURCE)")
@@ -34,12 +34,12 @@ object RevealJsRuntime {
     }
 
     /** The version recorded in the bundled runtime metadata. */
-    fun recordedVersion(): String =
+    public fun recordedVersion(): String =
         readText(VERSION_RESOURCE)?.trim()
             ?: throw RevealJsException("bundled Reveal.js runtime version is missing ($VERSION_RESOURCE)")
 
     /** Copies every [entries] file under [outputDir] and returns the written files. */
-    fun copyTo(outputDir: File): List<File> =
+    public fun copyTo(outputDir: File): List<File> =
         entries().map { entry ->
             val target = outputDir.resolve(entry)
             target.parentFile?.mkdirs()

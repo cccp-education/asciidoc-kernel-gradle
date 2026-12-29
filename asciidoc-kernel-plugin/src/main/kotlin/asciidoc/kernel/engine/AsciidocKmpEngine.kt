@@ -84,7 +84,7 @@ import org.markup.poet.asciidoc.asg.InlineText as AsgInlineText
  * the author's `source` and the rendered `value`; the adapter projects `source`, so the
  * author-text contract is unchanged across the 0.2.0 → 0.3.0 upgrade.
  */
-class AsciidocKmpEngine : AsciiDocEngine {
+public class AsciidocKmpEngine : AsciiDocEngine {
     override val id: String = "asciidoc-kmp"
 
     override val capabilities: Set<AsciiDocCapability> =

@@ -12,7 +12,7 @@ import java.io.File
  * writes the HTML and its assets, and [assetsDir] is the optional source of
  * images and stylesheets to copy alongside.
  */
-data class RevealJsRequest(
+public data class RevealJsRequest(
     val source: AsciiDocSource,
     val outputDir: File,
     val options: RevealJsOptions = RevealJsOptions(),
@@ -29,5 +29,5 @@ data class RevealJsRequest(
      * The effective AsciiDoc attributes: the document's own attributes first,
      * then the catalog projection of [options] (which therefore wins).
      */
-    fun attributes(): Map<String, String> = source.attributes + RevealJsAttributeCatalog.attributes(options)
+    public fun attributes(): Map<String, String> = source.attributes + RevealJsAttributeCatalog.attributes(options)
 }

@@ -6,7 +6,7 @@ package asciidoc.kernel.revealjs
  * Consumers (slider, hyperframes, document) read the matrix to choose an engine
  * and to refuse/annotate options explicitly — never to guess support.
  */
-data class RevealJsCapabilityRow(
+public data class RevealJsCapabilityRow(
     val engineId: String,
     val isDefault: Boolean,
     val capabilities: RevealJsCapabilities,
@@ -20,7 +20,7 @@ data class RevealJsCapabilityRow(
     val supportsSpeakerNotes: Boolean
         get() = capabilities.speakerNotes
 
-    fun supports(option: RevealJsOption): Boolean = capabilities.supports(option)
+    public fun supports(option: RevealJsOption): Boolean = capabilities.supports(option)
 }
 
 /**
@@ -32,8 +32,8 @@ data class RevealJsCapabilityRow(
  * highlighting, TOC, icons, docinfo and speaker notes are unsupported and must
  * degrade with an actionable reason).
  */
-object RevealJsCapabilityMatrix {
-    const val DEFAULT_ENGINE_ID: String = RevealJsEngineIds.ASCIIDOCTORJ
+public object RevealJsCapabilityMatrix {
+    public const val DEFAULT_ENGINE_ID: String = RevealJsEngineIds.ASCIIDOCTORJ
 
     private val rows: List<RevealJsCapabilityRow> =
         listOf(
@@ -56,33 +56,33 @@ object RevealJsCapabilityMatrix {
             ),
         )
 
-    fun rows(): List<RevealJsCapabilityRow> = rows
+    public fun rows(): List<RevealJsCapabilityRow> = rows
 
-    fun row(engineId: String): RevealJsCapabilityRow =
+    public fun row(engineId: String): RevealJsCapabilityRow =
         rows.firstOrNull { it.engineId == engineId }
             ?: throw RevealJsException("unknown Reveal.js engine '$engineId' (available: ${rows.map { it.engineId }})")
 
-    fun defaultRow(): RevealJsCapabilityRow = row(DEFAULT_ENGINE_ID)
+    public fun defaultRow(): RevealJsCapabilityRow = row(DEFAULT_ENGINE_ID)
 
-    fun supports(
+    public fun supports(
         engineId: String,
         option: RevealJsOption,
     ): Boolean = row(engineId).supports(option)
 
-    fun supportedOptions(engineId: String): List<RevealJsOption> = row(engineId).supportedOptions
+    public fun supportedOptions(engineId: String): List<RevealJsOption> = row(engineId).supportedOptions
 
-    fun unsupportedOptions(engineId: String): List<RevealJsOption> = row(engineId).unsupportedOptions
+    public fun unsupportedOptions(engineId: String): List<RevealJsOption> = row(engineId).unsupportedOptions
 
-    fun supportsSpeakerNotes(engineId: String): Boolean = row(engineId).supportsSpeakerNotes
+    public fun supportsSpeakerNotes(engineId: String): Boolean = row(engineId).supportsSpeakerNotes
 
     /** Engines that declare support for each option (deterministic row order). */
-    fun supportedByOption(): Map<RevealJsOption, List<String>> =
+    public fun supportedByOption(): Map<RevealJsOption, List<String>> =
         RevealJsOption.entries.associateWith { option ->
             rows.filter { it.supports(option) }.map { it.engineId }
         }
 
     /** Options declared by every registered engine. */
-    fun commonOptions(): Set<RevealJsOption> =
+    public fun commonOptions(): Set<RevealJsOption> =
         RevealJsOption.entries
             .filter { option -> rows.all { it.supports(option) } }
             .toSet()

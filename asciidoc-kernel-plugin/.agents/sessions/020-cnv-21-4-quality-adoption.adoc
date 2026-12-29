@@ -1,0 +1,56 @@
+= Session 020 — CNV-21-4 : adoption de la convention `quality`
+:session: 020
+:date: 2026-12-29
+:borough: AsciiDoc Kernel (N1)
+:type: build / qualité
+
+== Contexte
+
+Cadrage `.agents/CADRAGE_CNV_21_4_QUALITY.adoc` : appliquer la convention gelée
+`education.cccp.build.quality` (conventions `0.0.57`, `QualityConventionsPlugin`)
+sur le build autonome `asciidoc-kernel-plugin/`, selon le pilote
+`bureau-gradle` (commit `f57f6c7`). La convention active
+`allWarningsAsErrors`, explicit API strict sur `compileKotlin`,
+`abiValidation()` et `dependencyLocking.lockAllConfigurations()`.
+
+== Changements
+
+* `asciidoc-kernel-plugin/build.gradle.kts` : ajout de
+  `id("education.cccp.build.quality")` dans `plugins {}` (aucun autre
+  changement du build).
+* Explicit API strict (`src/main/kotlin`, 15 fichiers) : **159 diagnostics**
+  corrigés (158 `public` explicites + 1 type de retour `String` sur
+  `AsciidoctorJRevealJsRenderer.BACKEND`) — visibilités explicites sur classes,
+  objets, interfaces, énumérations, propriétés et fonctions publiques, membres
+  d'interface inclus. Aucun changement de comportement.
+* Aucun warning Kotlin (main / test) avec `allWarningsAsErrors = true` : zéro
+  correction de warning nécessaire côté tests.
+* Dump ABI généré : `asciidoc-kernel-plugin/api/asciidoc-kernel.api`
+  (`updateKotlinAbi`).
+* Lockfiles générés (`dependencies --write-locks`) :
+  `asciidoc-kernel-plugin/gradle.lockfile` (225 lignes) et
+  `asciidoc-kernel-plugin/settings-gradle.lockfile`
+  (`workspace-catalog:0.0.268`). Aucun `help --write-locks` nécessaire.
+
+== Vérifications locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin ktlintCheck checkKotlinAbi` :
+  **BUILD SUCCESSFUL** (13 tâches, 15s).
+* `verifyChannel` (CHANNEL OK central), `verifyGradleWrapper`,
+  `verifyNoDeprecatedBuildScripts` : VERTS.
+* `compileFunctionalTestKotlin` absent (pas de source set `functionalTest`) ;
+  `validatePlugins` absent (bibliothèque pure N1, pas de `gradle-plugin`).
+* Aucune suite de tests lancée en local. Zéro secret, zéro Python.
+* Aucun bump de version, aucune publication, aucun tag.
+
+== CI manuelle
+
+* (en attente — sera complété après le run `test.yml`).
+
+== Clôture
+
+* Surface consommateur modifiée ? **non** (convention de build interne ; API
+  publique rendue explicite à l'identique, artefact
+  `education.cccp:asciidoc-kernel 0.1.7` inchangé).
+* Aucun test modifié → `TEST_COVERAGE_ANALYSIS.adoc` note build-only.
+* Aucun blocage.

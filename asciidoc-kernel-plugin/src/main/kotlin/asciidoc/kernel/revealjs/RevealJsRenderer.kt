@@ -8,33 +8,33 @@ package asciidoc.kernel.revealjs
  * the `id`/`capabilities` state and the `render` operation, mirroring the
  * `AsciiDocEngine` reader port of the kernel.
  */
-interface RevealJsRenderer {
-    val id: String
-    val capabilities: RevealJsCapabilities
+public interface RevealJsRenderer {
+    public val id: String
+    public val capabilities: RevealJsCapabilities
 
-    fun render(request: RevealJsRequest): RevealJsResult
+    public fun render(request: RevealJsRequest): RevealJsResult
 
-    fun supports(option: RevealJsOption): Boolean = capabilities.supports(option)
+    public fun supports(option: RevealJsOption): Boolean = capabilities.supports(option)
 }
 
 /** Raised by the resolver when an engine or an option cannot be proved. */
-class RevealJsException(
+public class RevealJsException(
     message: String,
     cause: Throwable? = null,
 ) : RuntimeException(message, cause)
 
 /** Stable engine identifiers exposed by the contract. */
-object RevealJsEngineIds {
-    const val ASCIIDOCTORJ: String = "asciidoctorj"
-    const val ASCIIDOC_KMP: String = "asciidoc-kmp"
-    const val ASCIIDOCTOR_GRADLE: String = "asciidoctor-gradle"
+public object RevealJsEngineIds {
+    public const val ASCIIDOCTORJ: String = "asciidoctorj"
+    public const val ASCIIDOC_KMP: String = "asciidoc-kmp"
+    public const val ASCIIDOCTOR_GRADLE: String = "asciidoctor-gradle"
 }
 
 /**
  * Selects a renderer by id and refuses an option the selected engine cannot
  * prove (never a silent degradation). Mirrors `AsciiDocEngineResolver`.
  */
-class RevealJsRendererResolver(
+public class RevealJsRendererResolver(
     renderers: List<RevealJsRenderer>,
     private val defaultId: String? = null,
 ) {
@@ -48,9 +48,9 @@ class RevealJsRendererResolver(
         }
     }
 
-    fun ids(): Set<String> = byId.keys
+    public fun ids(): Set<String> = byId.keys
 
-    fun resolve(id: String? = null): RevealJsRenderer {
+    public fun resolve(id: String? = null): RevealJsRenderer {
         val selected =
             id ?: defaultId ?: byId.keys.firstOrNull()
                 ?: throw RevealJsException("no Reveal.js renderer is registered")
@@ -58,7 +58,7 @@ class RevealJsRendererResolver(
             ?: throw RevealJsException("unknown Reveal.js renderer '$selected' (available: ${byId.keys})")
     }
 
-    fun require(
+    public fun require(
         option: RevealJsOption,
         id: String? = null,
     ): RevealJsRenderer {

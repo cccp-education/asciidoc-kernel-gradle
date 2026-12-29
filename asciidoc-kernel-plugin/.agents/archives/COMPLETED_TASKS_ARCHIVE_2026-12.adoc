@@ -74,3 +74,10 @@
 * Settings plugin `education.cccp.build.workspace` `0.0.57` ; catalogue
   `v0.0.268` ; ids conventions sans version ; compiles + ktlint VERTS.
 * Rapport `.agents/sessions/019-cnv-21-5-adoption-conventions-0-0-57.adoc`.
+
+== Session 020 (2026-12-29) — CNV-21-4 adoption de la convention `quality`
+
+* `education.cccp.build.quality` (0.0.57) : explicit API strict (159 diagnostics),
+  `api/asciidoc-kernel.api`, `gradle.lockfile`, `settings-gradle.lockfile` ;
+  compiles + ktlint + `checkKotlinAbi` VERTS ; aucun bump/publication.
+* Rapport `.agents/sessions/020-cnv-21-4-quality-adoption.adoc`.

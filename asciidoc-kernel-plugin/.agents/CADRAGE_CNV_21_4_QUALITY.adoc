@@ -1,0 +1,65 @@
+= Cadrage CNV-21-4 — Adoption de la convention `quality` (asciidoc-kernel)
+:session: 020
+:date: 2026-12-29
+:statut: ✅ TERMINÉ (S-020)
+:pilote: bureau-gradle (session 009)
+
+== Contexte
+
+La convention gelée `education.cccp.build.quality` (conventions `0.0.57`,
+`QualityConventionsPlugin`) applique, sans knob par build :
+
+* `allWarningsAsErrors = true` sur toutes les compilations Kotlin ;
+* `-Xexplicit-api=strict` sur `compileKotlin` (API publique explicite du
+  `main` publié : visibilité + types de retour/propriétés) ;
+* validation ABI Kotlin (`abiValidation()`, dump `api/<projet>.api`) ;
+* verrouillage des dépendances (`dependencyLocking.lockAllConfigurations()`).
+
+Le borough `asciidoc-kernel-gradle` a déjà adopté le settings plugin
+`education.cccp.build.workspace` (`0.0.57`, catalogue `ws` `v0.0.268`) en
+session 019. Les pilotes `bureau-gradle` (commit `f57f6c7`), `document-gradle`
+(commit `4d7b814`), ainsi que `readme-gradle` et `api-key-pool-gradle`, ont déjà
+adopté la convention.
+
+== Décision
+
+* Ajouter `id("education.cccp.build.quality")` dans le bloc `plugins {}` de
+  `asciidoc-kernel-plugin/build.gradle.kts`.
+* Rendre l'API publique du `main` explicite (visibilité `public` + types
+  explicites) sans changer le comportement.
+* Corriger tous les warnings Kotlin (main, test, functionalTest si présent) —
+  `allWarningsAsErrors` s'applique à toutes les compilations.
+* Générer le dump ABI (`./gradlew updateKotlinAbi`) et committer
+  `asciidoc-kernel-plugin/api/asciidoc-kernel.api`.
+* Générer les lockfiles (`./gradlew dependencies --write-locks`, puis
+  `./gradlew help --write-locks` si le lockfile de settings manque).
+* Adapter, si nécessaire et à minima, les gardes locales (lecture de
+  `build.gradle.kts`/`settings.gradle.kts`) sans les affaiblir.
+
+== Périmètre
+
+* `asciidoc-kernel-plugin/build.gradle.kts` (ajout du plugin `quality` uniquement).
+* `asciidoc-kernel-plugin/src/main/kotlin/asciidoc/kernel/**` (15 fichiers —
+  API explicite).
+* `asciidoc-kernel-plugin/src/test/**` (warnings éventuels uniquement).
+* `asciidoc-kernel-plugin/api/asciidoc-kernel.api`, `gradle.lockfile`,
+  `settings-gradle.lockfile` (générés).
+* Gouvernance clôture session 020.
+
+== Hors périmètre
+
+* Aucun bump de version, aucune publication, aucun tag.
+* Aucune modification de comportement fonctionnel.
+* Aucune suite de tests lancée en local (Local = Build, Tests = CI).
+
+== Vérifications (Local = Build)
+
+`compileKotlin compileTestKotlin`, `ktlintCheck`, `checkKotlinAbi`.
+`compileFunctionalTestKotlin` : source set absent (aucun `src/functionalTest`).
+`validatePlugins` : absent (librairie pure N1, pas de `gradle-plugin`).
+Preuve finale = CI manuelle `test.yml` verte.
+
+== Surface consommateur
+
+Non modifiée (convention de build interne ; API publique rendue explicite à
+l'identique).

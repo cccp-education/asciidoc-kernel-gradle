@@ -4,6 +4,8 @@ plugins {
     id("org.jetbrains.kotlin.jvm")
     id("education.cccp.build.publishing")
     id("education.cccp.build.lint")
+    // CNV-21-4 — frozen quality convention (explicit API, ABI, locking).
+    id("education.cccp.build.quality")
 }
 
 group = "education.cccp"

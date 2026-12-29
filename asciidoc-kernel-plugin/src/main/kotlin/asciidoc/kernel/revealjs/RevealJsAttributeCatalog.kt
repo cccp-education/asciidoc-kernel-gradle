@@ -10,28 +10,28 @@ package asciidoc.kernel.revealjs
  * exposed as constants for consumers to merge, but are never produced by
  * [attributes] because they do not derive from an option value.
  */
-object RevealJsAttributeCatalog {
-    const val SOURCE_HIGHLIGHTER: String = "source-highlighter"
-    const val CODERAY_CSS: String = "coderay-css"
-    const val IMAGESDIR: String = "imagesdir"
-    const val TOC: String = "toc"
-    const val ICONS: String = "icons"
-    const val SETANCHORS: String = "setanchors"
-    const val IDPREFIX: String = "idprefix"
-    const val IDSEPARATOR: String = "idseparator"
-    const val DOCINFO: String = "docinfo"
-    const val BUILD_GRADLE: String = "build-gradle"
-    const val ENDPOINT_URL: String = "endpoint-url"
-    const val REVEALJS_THEME: String = "revealjs_theme"
-    const val CUSTOMCSS: String = "customcss"
-    const val REVEALJS_TRANSITION: String = "revealjs_transition"
-    const val REVEALJS_HISTORY: String = "revealjs_history"
-    const val REVEALJS_SLIDENUMBER: String = "revealjs_slidenumber"
-    const val REVEALJS_CONTROLS: String = "revealjs_controls"
-    const val REVEALJS_CONTROLS_LAYOUT: String = "revealjs_controlslayout"
-    const val REVEALJS_FRAGMENT_IN_URL: String = "revealjs_fragmentinurl"
-    const val REVEALJS_WIDTH: String = "revealjs_width"
-    const val REVEALJS_HEIGHT: String = "revealjs_height"
+public object RevealJsAttributeCatalog {
+    public const val SOURCE_HIGHLIGHTER: String = "source-highlighter"
+    public const val CODERAY_CSS: String = "coderay-css"
+    public const val IMAGESDIR: String = "imagesdir"
+    public const val TOC: String = "toc"
+    public const val ICONS: String = "icons"
+    public const val SETANCHORS: String = "setanchors"
+    public const val IDPREFIX: String = "idprefix"
+    public const val IDSEPARATOR: String = "idseparator"
+    public const val DOCINFO: String = "docinfo"
+    public const val BUILD_GRADLE: String = "build-gradle"
+    public const val ENDPOINT_URL: String = "endpoint-url"
+    public const val REVEALJS_THEME: String = "revealjs_theme"
+    public const val CUSTOMCSS: String = "customcss"
+    public const val REVEALJS_TRANSITION: String = "revealjs_transition"
+    public const val REVEALJS_HISTORY: String = "revealjs_history"
+    public const val REVEALJS_SLIDENUMBER: String = "revealjs_slidenumber"
+    public const val REVEALJS_CONTROLS: String = "revealjs_controls"
+    public const val REVEALJS_CONTROLS_LAYOUT: String = "revealjs_controlslayout"
+    public const val REVEALJS_FRAGMENT_IN_URL: String = "revealjs_fragmentinurl"
+    public const val REVEALJS_WIDTH: String = "revealjs_width"
+    public const val REVEALJS_HEIGHT: String = "revealjs_height"
 
     private val optionAttributes: Map<RevealJsOption, List<String>> =
         mapOf(
@@ -55,13 +55,13 @@ object RevealJsAttributeCatalog {
      * Attribute keys driven by [option]. [RevealJsOption.WIDTH_HEIGHT] yields
      * two keys because a single option carries the two viewport dimensions.
      */
-    fun attributeKeys(option: RevealJsOption): List<String> = optionAttributes.getValue(option)
+    public fun attributeKeys(option: RevealJsOption): List<String> = optionAttributes.getValue(option)
 
     /**
      * Renders [options] as the AsciiDoc attribute map. Optional values are
      * omitted when `null`, and booleans use the lowercase AsciiDoc form.
      */
-    fun attributes(options: RevealJsOptions): Map<String, String> =
+    public fun attributes(options: RevealJsOptions): Map<String, String> =
         buildMap {
             put(REVEALJS_THEME, options.theme)
             put(REVEALJS_TRANSITION, options.transition)

@@ -7,7 +7,7 @@ package asciidoc.kernel.revealjs
  * [RevealJsAttributeCatalog] (the AsciiDoc attribute mapping) and
  * [RevealJsCapabilities] (what an engine can prove).
  */
-enum class RevealJsOption {
+public enum class RevealJsOption {
     THEME,
     TRANSITION,
     SLIDE_NUMBER,
@@ -32,7 +32,7 @@ enum class RevealJsOption {
  * optional: a `null` value means "let the consumer document decide", and the
  * attribute catalog omits the key entirely.
  */
-data class RevealJsOptions(
+public data class RevealJsOptions(
     val theme: String = DEFAULT_THEME,
     val transition: String = DEFAULT_TRANSITION,
     val slideNumber: String = DEFAULT_SLIDE_NUMBER,
@@ -68,29 +68,29 @@ data class RevealJsOptions(
         require(docInfo in DOC_INFO_MODES) { "unknown docinfo mode '$docInfo' (expected one of $DOC_INFO_MODES)" }
     }
 
-    companion object {
-        const val DEFAULT_THEME: String = "sky"
-        const val DEFAULT_TRANSITION: String = "slide"
-        const val DEFAULT_SLIDE_NUMBER: String = "c/t"
-        const val DEFAULT_WIDTH: Int = 1408
-        const val DEFAULT_HEIGHT: Int = 792
-        const val DEFAULT_CONTROLS: Boolean = true
-        const val DEFAULT_CONTROLS_LAYOUT: String = "edges"
-        const val DEFAULT_HISTORY: Boolean = true
-        const val DEFAULT_FRAGMENT_IN_URL: Boolean = true
-        const val DEFAULT_SYNTAX_HIGHLIGHTER: String = "coderay"
-        const val DEFAULT_TOC: String = "left"
-        const val DEFAULT_ICONS: String = "font"
-        const val DEFAULT_DOC_INFO: String = "shared"
+    public companion object {
+        public const val DEFAULT_THEME: String = "sky"
+        public const val DEFAULT_TRANSITION: String = "slide"
+        public const val DEFAULT_SLIDE_NUMBER: String = "c/t"
+        public const val DEFAULT_WIDTH: Int = 1408
+        public const val DEFAULT_HEIGHT: Int = 792
+        public const val DEFAULT_CONTROLS: Boolean = true
+        public const val DEFAULT_CONTROLS_LAYOUT: String = "edges"
+        public const val DEFAULT_HISTORY: Boolean = true
+        public const val DEFAULT_FRAGMENT_IN_URL: Boolean = true
+        public const val DEFAULT_SYNTAX_HIGHLIGHTER: String = "coderay"
+        public const val DEFAULT_TOC: String = "left"
+        public const val DEFAULT_ICONS: String = "font"
+        public const val DEFAULT_DOC_INFO: String = "shared"
 
-        val TRANSITIONS: Set<String> = setOf("none", "fade", "slide", "convex", "concave", "zoom")
-        val SLIDE_NUMBERS: Set<String> = setOf("false", "true", "h.v", "h/v", "c", "c/t", "t")
-        val CONTROLS_LAYOUTS: Set<String> = setOf("bottom-right", "edges")
-        val TOC_PLACEMENTS: Set<String> = setOf("", "auto", "left", "right", "preamble", "macro")
-        val ICONS_MODES: Set<String> = setOf("", "font", "image")
-        val DOC_INFO_MODES: Set<String> = setOf("", "shared", "private", "shared-head")
+        public val TRANSITIONS: Set<String> = setOf("none", "fade", "slide", "convex", "concave", "zoom")
+        public val SLIDE_NUMBERS: Set<String> = setOf("false", "true", "h.v", "h/v", "c", "c/t", "t")
+        public val CONTROLS_LAYOUTS: Set<String> = setOf("bottom-right", "edges")
+        public val TOC_PLACEMENTS: Set<String> = setOf("", "auto", "left", "right", "preamble", "macro")
+        public val ICONS_MODES: Set<String> = setOf("", "font", "image")
+        public val DOC_INFO_MODES: Set<String> = setOf("", "shared", "private", "shared-head")
 
         /** The consumer-facing default snapshot. */
-        val DEFAULTS: RevealJsOptions = RevealJsOptions()
+        public val DEFAULTS: RevealJsOptions = RevealJsOptions()
     }
 }

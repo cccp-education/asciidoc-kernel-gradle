@@ -2,6 +2,7 @@
 
 |===
 | # | Date | Type | Sujet | Score
+| 020 | 2026-12-29 | build / qualité | **S-020 — CNV-21-4** : adoption de la convention gelée `education.cccp.build.quality` (conventions `0.0.57`) ; explicit API strict (159 diagnostics corrigés dans 15 fichiers main) ; dump ABI `api/asciidoc-kernel.api` ; lockfiles `gradle.lockfile` + `settings-gradle.lockfile` ; `compileKotlin`/`compileTestKotlin`/`ktlintCheck`/`checkKotlinAbi` + `verify*` VERTS ; surface consommateur non modifiée. | 10/10
 | 019 | 2026-12-29 | build / gouvernance | **S-019 — CNV-21-5** : adoption conventions `0.0.57` + settings plugin `education.cccp.build.workspace` ; catalogue `v0.0.268` (`workspaceCatalogVersion`) ; `publishing`/`lint` et `kotlin.jvm` sans version ; `compileKotlin`/`compileTestKotlin`/`ktlintCheck` VERTS ; CI `52462181493` ; surface consommateur non modifiée. | 10/10
 | 018 | 2026-12-23 | fix + release | **S-018 — Correctif runtime Reveal.js (speaker view)** : `reveal.js/plugin/notes/notes.js`, `plugin/zoom/zoom.js`, `plugin/search/search.js` embarqués + index ; garde contrat générique `every reveal js asset referenced by the generated html is copied` ; tests runtime/copie ; CI `Test` **`51345272262`** verte ; publication `0.1.7` bundle `22726538-0993-4608-91cf-528f9b0ec710` ; train MEMPHIS `0.0.259`. | 10/10
 | 011 | 2026-12-14 | upgrade + tests + release | **S-011 — asciidoc-kmp 0.3.0 (InlineReplacement → author text) + release `0.1.5` :** revue amont v0.2.0..v0.3.0 (nouveau nœud `InlineReplacement(source, value)`, HTML/JSON ASG inchangés, `ParseOptions`/`ParseResult` stables) ; `AsciidocKmpEngine.mapInlines` projette `inline.source` avant le `else`, préservant la projection author-text (`--`, `'`, `...`) et la parité `AsciidoctorJEngine` ; test de verrouillage ajouté ; README 0.3.0. `compileKotlin`/`compileTestKotlin` BUILD SUCCESSFUL ; CI `Test` verte `49242651177` ; publication `asciidoc-kernel 0.1.5` (bundle `6189cb04-600d-4fb1-a685-11f7d6bf34dc`, repo1 POM/JAR/module 200). Reste catalogue MEMPHIS. | 9/10 
@@ -57,6 +58,17 @@ Rapport `.agents/sessions/014-hygiene-asciidoc.adoc`.
 * CI verte `51031460595` ; tag `v0.1.6` ; Central bundle `7a537dfa` ; propagation 200.
 * Train 0.0.257 (BOM/catalogue `1499976f`) ; gardes tags/identité/lock VERTS.
 * Rapport `.agents/sessions/017-release-0.1.6-train-0.0.257.adoc`.
+
+== Session 020 (2026-12-29) — CNV-21-4 adoption de la convention `quality`
+
+* `build.gradle.kts` : `id("education.cccp.build.quality")` ajouté.
+* Explicit API strict : 159 diagnostics corrigés (15 fichiers `src/main/kotlin`),
+  aucun warning Kotlin restant.
+* `api/asciidoc-kernel.api`, `gradle.lockfile`, `settings-gradle.lockfile`
+  générés et commités.
+* Local = Build : compiles + ktlint + `checkKotlinAbi` + `verify*` VERTS ;
+  aucun bump/publication/tag ; surface consommateur non modifiée.
+* Rapport `.agents/sessions/020-cnv-21-4-quality-adoption.adoc`.
 
 == Session 019 (2026-12-29) — CNV-21-5 adoption conventions 0.0.57 + settings plugin `build.workspace`
 

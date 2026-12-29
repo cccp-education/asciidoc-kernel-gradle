@@ -32,7 +32,7 @@ import java.io.File
  * docinfo are not provided by this engine, so a request using them returns
  * [RevealJsOutcome.Degraded] instead of silently ignoring them.
  */
-class AsciidocKmpRevealJsRenderer internal constructor(
+public class AsciidocKmpRevealJsRenderer internal constructor(
     private val htmlRenderer: HtmlRenderer = defaultHtmlRenderer(),
 ) : RevealJsRenderer {
     override val id: String = RevealJsEngineIds.ASCIIDOC_KMP
@@ -114,11 +114,11 @@ class AsciidocKmpRevealJsRenderer internal constructor(
             ?: "asciidoc-kmp reveal.js rendering failed (${failure.javaClass.simpleName})"
     }
 
-    companion object {
+    public companion object {
         private const val MAX_INCLUDE_DEPTH = 8
 
         /** A renderer using the HTML renderer shipped with asciidoc-kmp. */
-        fun withBundledRenderer(): AsciidocKmpRevealJsRenderer = AsciidocKmpRevealJsRenderer()
+        public fun withBundledRenderer(): AsciidocKmpRevealJsRenderer = AsciidocKmpRevealJsRenderer()
 
         private fun defaultHtmlRenderer(): HtmlRenderer {
             val builder = DefaultHtmlBuilder(DefaultHtmlEscaper())

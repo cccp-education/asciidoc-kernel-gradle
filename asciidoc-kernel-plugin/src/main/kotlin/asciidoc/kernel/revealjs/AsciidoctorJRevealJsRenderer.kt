@@ -20,7 +20,7 @@ import java.io.File
  * A recoverable failure (missing converter, malformed source, I/O error) never
  * throws: it returns [RevealJsOutcome.Degraded].
  */
-class AsciidoctorJRevealJsRenderer internal constructor(
+public class AsciidoctorJRevealJsRenderer internal constructor(
     private val asciidoctor: Asciidoctor = Asciidoctor.Factory.create(),
 ) : RevealJsRenderer {
     override val id: String = RevealJsEngineIds.ASCIIDOCTORJ
@@ -66,17 +66,17 @@ class AsciidoctorJRevealJsRenderer internal constructor(
             ?: "asciidoctorj reveal.js rendering failed (${failure.javaClass.simpleName})"
     }
 
-    companion object {
-        const val BACKEND = "revealjs"
+    public companion object {
+        public const val BACKEND: String = "revealjs"
 
         /** A renderer using the vendored converter, ready to render without a Ruby tool chain. */
-        fun withBundledConverter(): AsciidoctorJRevealJsRenderer =
+        public fun withBundledConverter(): AsciidoctorJRevealJsRenderer =
             AsciidoctorJRevealJsRenderer(
                 AsciidoctorJRuby.Factory.create(RevealJsConverter.cachedGemHome().absolutePath),
             )
 
         /** A renderer using an externally prepared AsciidoctorJ gem home. */
-        fun withConverterGemHome(gemHome: File): AsciidoctorJRevealJsRenderer =
+        public fun withConverterGemHome(gemHome: File): AsciidoctorJRevealJsRenderer =
             AsciidoctorJRevealJsRenderer(AsciidoctorJRuby.Factory.create(gemHome.absolutePath))
     }
 }

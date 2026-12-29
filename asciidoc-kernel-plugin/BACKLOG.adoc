@@ -85,3 +85,21 @@ sans réimplémenter de moteur. Aucun import N2→N2.
 * Livré (S-019, commit `55c69fe`) : `asciidoc-kernel-plugin` migré vers le settings plugin `education.cccp.build.workspace` `0.0.57` (canal/dépôts/`ws`/shim/`rootProject.name` délégués), bloc `workspaceConventions` piloté par `gradle.properties` (`workspaceCatalogVersion=v0.0.268`, `jitpackCatalogVersion="0.0.136"`, `jitpackConventionsVersion="0.0.19"`, `projectName="asciidoc-kernel"`), `education.cccp.build.publishing`/`.lint` et `org.jetbrains.kotlin.jvm` déclarés sans version.
 * Vérifs (Local = Build) : `compileKotlin`, `compileTestKotlin`, `ktlintCheck` VERTS ; CI manuelle `52462181493` ; surface consommateur non modifiée (`education.cccp:asciidoc-kernel 0.1.7`).
 * Rapport : `.agents/sessions/019-cnv-21-5-adoption-conventions-0-0-57.adoc`.
+
+== ✅ CNV-21-4 — Adoption de la convention gelée `education.cccp.build.quality` — TERMINÉ (S-020)
+
+* Cadré : `.agents/CADRAGE_CNV_21_4_QUALITY.adoc`.
+* Livré (S-020) : `id("education.cccp.build.quality")` ajouté dans
+  `asciidoc-kernel-plugin/build.gradle.kts` (conventions gelées `0.0.57` :
+  `allWarningsAsErrors`, explicit API strict sur `compileKotlin`,
+  `abiValidation()`, `dependencyLocking.lockAllConfigurations()`).
+* Explicit API : 159 diagnostics corrigés dans les 15 fichiers
+  `src/main/kotlin` (158 `public` explicites + 1 type de retour) ; aucun warning
+  Kotlin restant ; comportement inchangé.
+* Générés : `api/asciidoc-kernel.api`, `gradle.lockfile` (225 l.),
+  `settings-gradle.lockfile` (`workspace-catalog:0.0.268`).
+* Vérifs (Local = Build) : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`,
+  `checkKotlinAbi`, `verifyChannel`, `verifyGradleWrapper`,
+  `verifyNoDeprecatedBuildScripts` VERTS.
+* Aucun bump, aucune publication, aucun tag ; surface consommateur **non**.
+* Rapport : `.agents/sessions/020-cnv-21-4-quality-adoption.adoc`.

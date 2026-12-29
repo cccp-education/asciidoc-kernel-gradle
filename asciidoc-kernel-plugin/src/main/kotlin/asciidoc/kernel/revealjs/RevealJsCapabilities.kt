@@ -8,7 +8,7 @@ package asciidoc.kernel.revealjs
  * adapter rendering a partially supported request returns
  * [RevealJsOutcome.Degraded] instead of pretending success.
  */
-data class RevealJsCapabilities(
+public data class RevealJsCapabilities(
     val theme: Boolean = true,
     val customCss: Boolean = true,
     val transition: Boolean = true,
@@ -43,14 +43,14 @@ data class RevealJsCapabilities(
             RevealJsOption.DOC_INFO to docInfo,
         )
 
-    fun supports(option: RevealJsOption): Boolean = supportFlags.getValue(option)
+    public fun supports(option: RevealJsOption): Boolean = supportFlags.getValue(option)
 
-    companion object {
+    public companion object {
         /** A full-support engine (the reference adapter). */
-        val ALL: RevealJsCapabilities = RevealJsCapabilities()
+        public val ALL: RevealJsCapabilities = RevealJsCapabilities()
 
         /** An engine that proves no option (a stub until it declares its support). */
-        val NONE: RevealJsCapabilities =
+        public val NONE: RevealJsCapabilities =
             RevealJsCapabilities(
                 theme = false,
                 customCss = false,
@@ -70,7 +70,7 @@ data class RevealJsCapabilities(
             )
 
         /** Builds a snapshot supporting exactly [supported]. */
-        fun of(vararg supported: RevealJsOption): RevealJsCapabilities {
+        public fun of(vararg supported: RevealJsOption): RevealJsCapabilities {
             val set = supported.toSet()
             return RevealJsCapabilities(
                 theme = RevealJsOption.THEME in set,

@@ -7,8 +7,8 @@ import java.io.File
  * recoverable engine limitation: it returns [Rendered] on success or
  * [Degraded] with an actionable reason.
  */
-sealed interface RevealJsOutcome {
-    data class Rendered(
+public sealed interface RevealJsOutcome {
+    public data class Rendered(
         val htmlFile: File,
         val assets: List<File> = emptyList(),
     ) : RevealJsOutcome {
@@ -17,7 +17,7 @@ sealed interface RevealJsOutcome {
         }
     }
 
-    data class Degraded(
+    public data class Degraded(
         val reason: String,
         val htmlFile: File? = null,
         val assets: List<File> = emptyList(),
@@ -29,7 +29,7 @@ sealed interface RevealJsOutcome {
 }
 
 /** A thin, total wrapper over [RevealJsOutcome] with convenience accessors. */
-data class RevealJsResult(
+public data class RevealJsResult(
     val outcome: RevealJsOutcome,
 ) {
     val isRendered: Boolean get() = outcome is RevealJsOutcome.Rendered
@@ -53,13 +53,13 @@ data class RevealJsResult(
     val degradationReason: String?
         get() = (outcome as? RevealJsOutcome.Degraded)?.reason
 
-    companion object {
-        fun rendered(
+    public companion object {
+        public fun rendered(
             htmlFile: File,
             assets: List<File> = emptyList(),
         ): RevealJsResult = RevealJsResult(RevealJsOutcome.Rendered(htmlFile, assets))
 
-        fun degraded(
+        public fun degraded(
             reason: String,
             htmlFile: File? = null,
             assets: List<File> = emptyList(),

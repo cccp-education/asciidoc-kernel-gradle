@@ -1,0 +1,873 @@
+public final class asciidoc/kernel/AsciiDocAdmonition : asciidoc/kernel/AsciiDocBlock {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Lasciidoc/kernel/BlockMetadata;
+	public final fun component4 ()Lasciidoc/kernel/SourceLocation;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;)Lasciidoc/kernel/AsciiDocAdmonition;
+	public static synthetic fun copy$default (Lasciidoc/kernel/AsciiDocAdmonition;Ljava/lang/String;Ljava/util/List;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;ILjava/lang/Object;)Lasciidoc/kernel/AsciiDocAdmonition;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBlocks ()Ljava/util/List;
+	public final fun getKind ()Ljava/lang/String;
+	public fun getLocation ()Lasciidoc/kernel/SourceLocation;
+	public fun getMetadata ()Lasciidoc/kernel/BlockMetadata;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class asciidoc/kernel/AsciiDocBlock {
+	public abstract fun getLocation ()Lasciidoc/kernel/SourceLocation;
+	public abstract fun getMetadata ()Lasciidoc/kernel/BlockMetadata;
+}
+
+public final class asciidoc/kernel/AsciiDocBreak : asciidoc/kernel/AsciiDocBlock {
+	public fun <init> (Ljava/lang/String;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;)V
+	public synthetic fun <init> (Ljava/lang/String;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lasciidoc/kernel/BlockMetadata;
+	public final fun component3 ()Lasciidoc/kernel/SourceLocation;
+	public final fun copy (Ljava/lang/String;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;)Lasciidoc/kernel/AsciiDocBreak;
+	public static synthetic fun copy$default (Lasciidoc/kernel/AsciiDocBreak;Ljava/lang/String;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;ILjava/lang/Object;)Lasciidoc/kernel/AsciiDocBreak;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKind ()Ljava/lang/String;
+	public fun getLocation ()Lasciidoc/kernel/SourceLocation;
+	public fun getMetadata ()Lasciidoc/kernel/BlockMetadata;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class asciidoc/kernel/AsciiDocCapability : java/lang/Enum {
+	public static final field EPUB Lasciidoc/kernel/AsciiDocCapability;
+	public static final field HTML Lasciidoc/kernel/AsciiDocCapability;
+	public static final field INCLUDES Lasciidoc/kernel/AsciiDocCapability;
+	public static final field PDF Lasciidoc/kernel/AsciiDocCapability;
+	public static final field PLUGINS Lasciidoc/kernel/AsciiDocCapability;
+	public static final field READER Lasciidoc/kernel/AsciiDocCapability;
+	public static final field SOURCE_LOCATIONS Lasciidoc/kernel/AsciiDocCapability;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lasciidoc/kernel/AsciiDocCapability;
+	public static fun values ()[Lasciidoc/kernel/AsciiDocCapability;
+}
+
+public final class asciidoc/kernel/AsciiDocComment : asciidoc/kernel/AsciiDocBlock {
+	public fun <init> (Ljava/lang/String;Lasciidoc/kernel/SourceLocation;)V
+	public synthetic fun <init> (Ljava/lang/String;Lasciidoc/kernel/SourceLocation;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lasciidoc/kernel/SourceLocation;
+	public final fun copy (Ljava/lang/String;Lasciidoc/kernel/SourceLocation;)Lasciidoc/kernel/AsciiDocComment;
+	public static synthetic fun copy$default (Lasciidoc/kernel/AsciiDocComment;Ljava/lang/String;Lasciidoc/kernel/SourceLocation;ILjava/lang/Object;)Lasciidoc/kernel/AsciiDocComment;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getLocation ()Lasciidoc/kernel/SourceLocation;
+	public fun getMetadata ()Lasciidoc/kernel/BlockMetadata;
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class asciidoc/kernel/AsciiDocContainer : asciidoc/kernel/AsciiDocBlock {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Lasciidoc/kernel/BlockMetadata;
+	public final fun component4 ()Lasciidoc/kernel/SourceLocation;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;)Lasciidoc/kernel/AsciiDocContainer;
+	public static synthetic fun copy$default (Lasciidoc/kernel/AsciiDocContainer;Ljava/lang/String;Ljava/util/List;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;ILjava/lang/Object;)Lasciidoc/kernel/AsciiDocContainer;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBlocks ()Ljava/util/List;
+	public final fun getKind ()Ljava/lang/String;
+	public fun getLocation ()Lasciidoc/kernel/SourceLocation;
+	public fun getMetadata ()Lasciidoc/kernel/BlockMetadata;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class asciidoc/kernel/AsciiDocDescriptionList : asciidoc/kernel/AsciiDocBlock {
+	public fun <init> (Ljava/util/List;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;)V
+	public synthetic fun <init> (Ljava/util/List;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Lasciidoc/kernel/BlockMetadata;
+	public final fun component3 ()Lasciidoc/kernel/SourceLocation;
+	public final fun copy (Ljava/util/List;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;)Lasciidoc/kernel/AsciiDocDescriptionList;
+	public static synthetic fun copy$default (Lasciidoc/kernel/AsciiDocDescriptionList;Ljava/util/List;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;ILjava/lang/Object;)Lasciidoc/kernel/AsciiDocDescriptionList;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getItems ()Ljava/util/List;
+	public fun getLocation ()Lasciidoc/kernel/SourceLocation;
+	public fun getMetadata ()Lasciidoc/kernel/BlockMetadata;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class asciidoc/kernel/AsciiDocDescriptionList$Item {
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;Ljava/util/List;Ljava/util/List;)Lasciidoc/kernel/AsciiDocDescriptionList$Item;
+	public static synthetic fun copy$default (Lasciidoc/kernel/AsciiDocDescriptionList$Item;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lasciidoc/kernel/AsciiDocDescriptionList$Item;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBlocks ()Ljava/util/List;
+	public final fun getDescription ()Ljava/util/List;
+	public final fun getTerms ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class asciidoc/kernel/AsciiDocDiagnostic {
+	public fun <init> (Lasciidoc/kernel/AsciiDocDiagnosticSeverity;Lasciidoc/kernel/SourceLocation;Ljava/lang/String;)V
+	public final fun component1 ()Lasciidoc/kernel/AsciiDocDiagnosticSeverity;
+	public final fun component2 ()Lasciidoc/kernel/SourceLocation;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Lasciidoc/kernel/AsciiDocDiagnosticSeverity;Lasciidoc/kernel/SourceLocation;Ljava/lang/String;)Lasciidoc/kernel/AsciiDocDiagnostic;
+	public static synthetic fun copy$default (Lasciidoc/kernel/AsciiDocDiagnostic;Lasciidoc/kernel/AsciiDocDiagnosticSeverity;Lasciidoc/kernel/SourceLocation;Ljava/lang/String;ILjava/lang/Object;)Lasciidoc/kernel/AsciiDocDiagnostic;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLocation ()Lasciidoc/kernel/SourceLocation;
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getSeverity ()Lasciidoc/kernel/AsciiDocDiagnosticSeverity;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class asciidoc/kernel/AsciiDocDiagnosticSeverity : java/lang/Enum {
+	public static final field ERROR Lasciidoc/kernel/AsciiDocDiagnosticSeverity;
+	public static final field INFO Lasciidoc/kernel/AsciiDocDiagnosticSeverity;
+	public static final field WARNING Lasciidoc/kernel/AsciiDocDiagnosticSeverity;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lasciidoc/kernel/AsciiDocDiagnosticSeverity;
+	public static fun values ()[Lasciidoc/kernel/AsciiDocDiagnosticSeverity;
+}
+
+public final class asciidoc/kernel/AsciiDocDocument {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Ljava/util/List;)Lasciidoc/kernel/AsciiDocDocument;
+	public static synthetic fun copy$default (Lasciidoc/kernel/AsciiDocDocument;Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Ljava/util/List;ILjava/lang/Object;)Lasciidoc/kernel/AsciiDocDocument;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttributes ()Ljava/util/Map;
+	public final fun getAuthors ()Ljava/util/List;
+	public final fun getBlocks ()Ljava/util/List;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class asciidoc/kernel/AsciiDocEngine {
+	public abstract fun getCapabilities ()Ljava/util/Set;
+	public abstract fun getId ()Ljava/lang/String;
+	public abstract fun read (Lasciidoc/kernel/AsciiDocSource;Lasciidoc/kernel/AsciiDocReadOptions;)Lasciidoc/kernel/AsciiDocResult;
+	public static synthetic fun read$default (Lasciidoc/kernel/AsciiDocEngine;Lasciidoc/kernel/AsciiDocSource;Lasciidoc/kernel/AsciiDocReadOptions;ILjava/lang/Object;)Lasciidoc/kernel/AsciiDocResult;
+	public fun supports (Lasciidoc/kernel/AsciiDocCapability;)Z
+}
+
+public final class asciidoc/kernel/AsciiDocEngine$DefaultImpls {
+	public static synthetic fun read$default (Lasciidoc/kernel/AsciiDocEngine;Lasciidoc/kernel/AsciiDocSource;Lasciidoc/kernel/AsciiDocReadOptions;ILjava/lang/Object;)Lasciidoc/kernel/AsciiDocResult;
+	public static fun supports (Lasciidoc/kernel/AsciiDocEngine;Lasciidoc/kernel/AsciiDocCapability;)Z
+}
+
+public final class asciidoc/kernel/AsciiDocEngineException : java/lang/RuntimeException {
+	public fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class asciidoc/kernel/AsciiDocEngineResolver {
+	public fun <init> (Ljava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun ids ()Ljava/util/Set;
+	public final fun require (Lasciidoc/kernel/AsciiDocCapability;Ljava/lang/String;)Lasciidoc/kernel/AsciiDocEngine;
+	public static synthetic fun require$default (Lasciidoc/kernel/AsciiDocEngineResolver;Lasciidoc/kernel/AsciiDocCapability;Ljava/lang/String;ILjava/lang/Object;)Lasciidoc/kernel/AsciiDocEngine;
+	public final fun resolve (Ljava/lang/String;)Lasciidoc/kernel/AsciiDocEngine;
+	public static synthetic fun resolve$default (Lasciidoc/kernel/AsciiDocEngineResolver;Ljava/lang/String;ILjava/lang/Object;)Lasciidoc/kernel/AsciiDocEngine;
+}
+
+public final class asciidoc/kernel/AsciiDocImage : asciidoc/kernel/AsciiDocBlock {
+	public fun <init> (Ljava/lang/String;Ljava/util/Map;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/Map;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/Map;
+	public final fun component3 ()Lasciidoc/kernel/BlockMetadata;
+	public final fun component4 ()Lasciidoc/kernel/SourceLocation;
+	public final fun copy (Ljava/lang/String;Ljava/util/Map;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;)Lasciidoc/kernel/AsciiDocImage;
+	public static synthetic fun copy$default (Lasciidoc/kernel/AsciiDocImage;Ljava/lang/String;Ljava/util/Map;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;ILjava/lang/Object;)Lasciidoc/kernel/AsciiDocImage;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttributes ()Ljava/util/Map;
+	public fun getLocation ()Lasciidoc/kernel/SourceLocation;
+	public fun getMetadata ()Lasciidoc/kernel/BlockMetadata;
+	public final fun getTarget ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class asciidoc/kernel/AsciiDocInline {
+}
+
+public final class asciidoc/kernel/AsciiDocList : asciidoc/kernel/AsciiDocBlock {
+	public fun <init> (ZLjava/util/List;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;)V
+	public synthetic fun <init> (ZLjava/util/List;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Lasciidoc/kernel/BlockMetadata;
+	public final fun component4 ()Lasciidoc/kernel/SourceLocation;
+	public final fun copy (ZLjava/util/List;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;)Lasciidoc/kernel/AsciiDocList;
+	public static synthetic fun copy$default (Lasciidoc/kernel/AsciiDocList;ZLjava/util/List;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;ILjava/lang/Object;)Lasciidoc/kernel/AsciiDocList;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getItems ()Ljava/util/List;
+	public fun getLocation ()Lasciidoc/kernel/SourceLocation;
+	public fun getMetadata ()Lasciidoc/kernel/BlockMetadata;
+	public final fun getOrdered ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class asciidoc/kernel/AsciiDocListing : asciidoc/kernel/AsciiDocBlock {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lasciidoc/kernel/BlockMetadata;
+	public final fun component4 ()Lasciidoc/kernel/SourceLocation;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;)Lasciidoc/kernel/AsciiDocListing;
+	public static synthetic fun copy$default (Lasciidoc/kernel/AsciiDocListing;Ljava/lang/String;Ljava/lang/String;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;ILjava/lang/Object;)Lasciidoc/kernel/AsciiDocListing;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLanguage ()Ljava/lang/String;
+	public fun getLocation ()Lasciidoc/kernel/SourceLocation;
+	public fun getMetadata ()Lasciidoc/kernel/BlockMetadata;
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class asciidoc/kernel/AsciiDocLiteral : asciidoc/kernel/AsciiDocBlock {
+	public fun <init> (Ljava/lang/String;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;)V
+	public synthetic fun <init> (Ljava/lang/String;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lasciidoc/kernel/BlockMetadata;
+	public final fun component3 ()Lasciidoc/kernel/SourceLocation;
+	public final fun copy (Ljava/lang/String;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;)Lasciidoc/kernel/AsciiDocLiteral;
+	public static synthetic fun copy$default (Lasciidoc/kernel/AsciiDocLiteral;Ljava/lang/String;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;ILjava/lang/Object;)Lasciidoc/kernel/AsciiDocLiteral;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getLocation ()Lasciidoc/kernel/SourceLocation;
+	public fun getMetadata ()Lasciidoc/kernel/BlockMetadata;
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class asciidoc/kernel/AsciiDocParagraph : asciidoc/kernel/AsciiDocBlock {
+	public fun <init> (Ljava/util/List;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;)V
+	public synthetic fun <init> (Ljava/util/List;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Lasciidoc/kernel/BlockMetadata;
+	public final fun component3 ()Lasciidoc/kernel/SourceLocation;
+	public final fun copy (Ljava/util/List;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;)Lasciidoc/kernel/AsciiDocParagraph;
+	public static synthetic fun copy$default (Lasciidoc/kernel/AsciiDocParagraph;Ljava/util/List;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;ILjava/lang/Object;)Lasciidoc/kernel/AsciiDocParagraph;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getInlines ()Ljava/util/List;
+	public fun getLocation ()Lasciidoc/kernel/SourceLocation;
+	public fun getMetadata ()Lasciidoc/kernel/BlockMetadata;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class asciidoc/kernel/AsciiDocReadOptions {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/Map;Lasciidoc/kernel/IncludeResolver;Ljava/io/File;)V
+	public synthetic fun <init> (Ljava/util/Map;Lasciidoc/kernel/IncludeResolver;Ljava/io/File;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/Map;
+	public final fun component2 ()Lasciidoc/kernel/IncludeResolver;
+	public final fun component3 ()Ljava/io/File;
+	public final fun copy (Ljava/util/Map;Lasciidoc/kernel/IncludeResolver;Ljava/io/File;)Lasciidoc/kernel/AsciiDocReadOptions;
+	public static synthetic fun copy$default (Lasciidoc/kernel/AsciiDocReadOptions;Ljava/util/Map;Lasciidoc/kernel/IncludeResolver;Ljava/io/File;ILjava/lang/Object;)Lasciidoc/kernel/AsciiDocReadOptions;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttributes ()Ljava/util/Map;
+	public final fun getBaseDir ()Ljava/io/File;
+	public final fun getIncludeResolver ()Lasciidoc/kernel/IncludeResolver;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class asciidoc/kernel/AsciiDocResult {
+	public fun <init> (Lasciidoc/kernel/AsciiDocDocument;Ljava/util/List;)V
+	public synthetic fun <init> (Lasciidoc/kernel/AsciiDocDocument;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lasciidoc/kernel/AsciiDocDocument;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Lasciidoc/kernel/AsciiDocDocument;Ljava/util/List;)Lasciidoc/kernel/AsciiDocResult;
+	public static synthetic fun copy$default (Lasciidoc/kernel/AsciiDocResult;Lasciidoc/kernel/AsciiDocDocument;Ljava/util/List;ILjava/lang/Object;)Lasciidoc/kernel/AsciiDocResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDiagnostics ()Ljava/util/List;
+	public final fun getDocument ()Lasciidoc/kernel/AsciiDocDocument;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class asciidoc/kernel/AsciiDocSection : asciidoc/kernel/AsciiDocBlock {
+	public fun <init> (ILjava/util/List;Ljava/util/List;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;)V
+	public synthetic fun <init> (ILjava/util/List;Ljava/util/List;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Lasciidoc/kernel/BlockMetadata;
+	public final fun component5 ()Lasciidoc/kernel/SourceLocation;
+	public final fun copy (ILjava/util/List;Ljava/util/List;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;)Lasciidoc/kernel/AsciiDocSection;
+	public static synthetic fun copy$default (Lasciidoc/kernel/AsciiDocSection;ILjava/util/List;Ljava/util/List;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;ILjava/lang/Object;)Lasciidoc/kernel/AsciiDocSection;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBlocks ()Ljava/util/List;
+	public final fun getLevel ()I
+	public fun getLocation ()Lasciidoc/kernel/SourceLocation;
+	public fun getMetadata ()Lasciidoc/kernel/BlockMetadata;
+	public final fun getTitle ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class asciidoc/kernel/AsciiDocSource {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/io/File;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/io/File;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/io/File;
+	public final fun component4 ()Ljava/util/Map;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/io/File;Ljava/util/Map;)Lasciidoc/kernel/AsciiDocSource;
+	public static synthetic fun copy$default (Lasciidoc/kernel/AsciiDocSource;Ljava/lang/String;Ljava/lang/String;Ljava/io/File;Ljava/util/Map;ILjava/lang/Object;)Lasciidoc/kernel/AsciiDocSource;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttributes ()Ljava/util/Map;
+	public final fun getBaseDir ()Ljava/io/File;
+	public final fun getPath ()Ljava/lang/String;
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class asciidoc/kernel/AsciiDocTable : asciidoc/kernel/AsciiDocBlock {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Ljava/util/List;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Lasciidoc/kernel/BlockMetadata;
+	public final fun component4 ()Lasciidoc/kernel/SourceLocation;
+	public final fun copy (Ljava/util/List;Ljava/util/List;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;)Lasciidoc/kernel/AsciiDocTable;
+	public static synthetic fun copy$default (Lasciidoc/kernel/AsciiDocTable;Ljava/util/List;Ljava/util/List;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;ILjava/lang/Object;)Lasciidoc/kernel/AsciiDocTable;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHeader ()Ljava/util/List;
+	public fun getLocation ()Lasciidoc/kernel/SourceLocation;
+	public fun getMetadata ()Lasciidoc/kernel/BlockMetadata;
+	public final fun getRows ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class asciidoc/kernel/AsciiDocUnknownBlock : asciidoc/kernel/AsciiDocBlock {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lasciidoc/kernel/BlockMetadata;
+	public final fun component4 ()Lasciidoc/kernel/SourceLocation;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;)Lasciidoc/kernel/AsciiDocUnknownBlock;
+	public static synthetic fun copy$default (Lasciidoc/kernel/AsciiDocUnknownBlock;Ljava/lang/String;Ljava/lang/String;Lasciidoc/kernel/BlockMetadata;Lasciidoc/kernel/SourceLocation;ILjava/lang/Object;)Lasciidoc/kernel/AsciiDocUnknownBlock;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getLocation ()Lasciidoc/kernel/SourceLocation;
+	public fun getMetadata ()Lasciidoc/kernel/BlockMetadata;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class asciidoc/kernel/BlockMetadata {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/util/Map;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/Map;)Lasciidoc/kernel/BlockMetadata;
+	public static synthetic fun copy$default (Lasciidoc/kernel/BlockMetadata;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/Map;ILjava/lang/Object;)Lasciidoc/kernel/BlockMetadata;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getNamed ()Ljava/util/Map;
+	public final fun getOptions ()Ljava/util/List;
+	public final fun getRoles ()Ljava/util/List;
+	public final fun getStyle ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class asciidoc/kernel/IncludeResolver {
+	public abstract fun resolve (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class asciidoc/kernel/InlineLineBreak : asciidoc/kernel/AsciiDocInline {
+	public static final field INSTANCE Lasciidoc/kernel/InlineLineBreak;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class asciidoc/kernel/InlineLink : asciidoc/kernel/AsciiDocInline {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Lasciidoc/kernel/InlineLink;
+	public static synthetic fun copy$default (Lasciidoc/kernel/InlineLink;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lasciidoc/kernel/InlineLink;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLabel ()Ljava/util/List;
+	public final fun getTarget ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class asciidoc/kernel/InlineMacro : asciidoc/kernel/AsciiDocInline {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)Lasciidoc/kernel/InlineMacro;
+	public static synthetic fun copy$default (Lasciidoc/kernel/InlineMacro;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ILjava/lang/Object;)Lasciidoc/kernel/InlineMacro;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttributes ()Ljava/util/Map;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getTarget ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class asciidoc/kernel/InlineRef : asciidoc/kernel/AsciiDocInline {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Lasciidoc/kernel/InlineRef;
+	public static synthetic fun copy$default (Lasciidoc/kernel/InlineRef;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lasciidoc/kernel/InlineRef;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLabel ()Ljava/util/List;
+	public final fun getTarget ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class asciidoc/kernel/InlineSpan : asciidoc/kernel/AsciiDocInline {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Lasciidoc/kernel/InlineSpan;
+	public static synthetic fun copy$default (Lasciidoc/kernel/InlineSpan;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lasciidoc/kernel/InlineSpan;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChildren ()Ljava/util/List;
+	public final fun getVariant ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class asciidoc/kernel/InlineText : asciidoc/kernel/AsciiDocInline {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lasciidoc/kernel/InlineText;
+	public static synthetic fun copy$default (Lasciidoc/kernel/InlineText;Ljava/lang/String;ILjava/lang/Object;)Lasciidoc/kernel/InlineText;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class asciidoc/kernel/ModelKt {
+	public static final fun plainText (Ljava/util/List;)Ljava/lang/String;
+}
+
+public final class asciidoc/kernel/SourceLocation {
+	public fun <init> (Ljava/lang/String;II)V
+	public synthetic fun <init> (Ljava/lang/String;IIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun copy (Ljava/lang/String;II)Lasciidoc/kernel/SourceLocation;
+	public static synthetic fun copy$default (Lasciidoc/kernel/SourceLocation;Ljava/lang/String;IIILjava/lang/Object;)Lasciidoc/kernel/SourceLocation;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColumn ()I
+	public final fun getLine ()I
+	public final fun getPath ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class asciidoc/kernel/engine/AsciidocKmpEngine : asciidoc/kernel/AsciiDocEngine {
+	public fun <init> ()V
+	public fun getCapabilities ()Ljava/util/Set;
+	public fun getId ()Ljava/lang/String;
+	public fun read (Lasciidoc/kernel/AsciiDocSource;Lasciidoc/kernel/AsciiDocReadOptions;)Lasciidoc/kernel/AsciiDocResult;
+	public fun supports (Lasciidoc/kernel/AsciiDocCapability;)Z
+}
+
+public final class asciidoc/kernel/engine/AsciidoctorJEngine : asciidoc/kernel/AsciiDocEngine {
+	public fun <init> ()V
+	public fun <init> (Lorg/asciidoctor/Asciidoctor;)V
+	public synthetic fun <init> (Lorg/asciidoctor/Asciidoctor;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getCapabilities ()Ljava/util/Set;
+	public fun getId ()Ljava/lang/String;
+	public fun read (Lasciidoc/kernel/AsciiDocSource;Lasciidoc/kernel/AsciiDocReadOptions;)Lasciidoc/kernel/AsciiDocResult;
+	public fun supports (Lasciidoc/kernel/AsciiDocCapability;)Z
+}
+
+public final class asciidoc/kernel/revealjs/AsciidocKmpRevealJsRenderer : asciidoc/kernel/revealjs/RevealJsRenderer {
+	public static final field Companion Lasciidoc/kernel/revealjs/AsciidocKmpRevealJsRenderer$Companion;
+	public fun getCapabilities ()Lasciidoc/kernel/revealjs/RevealJsCapabilities;
+	public fun getId ()Ljava/lang/String;
+	public fun render (Lasciidoc/kernel/revealjs/RevealJsRequest;)Lasciidoc/kernel/revealjs/RevealJsResult;
+	public fun supports (Lasciidoc/kernel/revealjs/RevealJsOption;)Z
+}
+
+public final class asciidoc/kernel/revealjs/AsciidocKmpRevealJsRenderer$Companion {
+	public final fun withBundledRenderer ()Lasciidoc/kernel/revealjs/AsciidocKmpRevealJsRenderer;
+}
+
+public final class asciidoc/kernel/revealjs/AsciidoctorJRevealJsRenderer : asciidoc/kernel/revealjs/RevealJsRenderer {
+	public static final field BACKEND Ljava/lang/String;
+	public static final field Companion Lasciidoc/kernel/revealjs/AsciidoctorJRevealJsRenderer$Companion;
+	public fun getCapabilities ()Lasciidoc/kernel/revealjs/RevealJsCapabilities;
+	public fun getId ()Ljava/lang/String;
+	public fun render (Lasciidoc/kernel/revealjs/RevealJsRequest;)Lasciidoc/kernel/revealjs/RevealJsResult;
+	public fun supports (Lasciidoc/kernel/revealjs/RevealJsOption;)Z
+}
+
+public final class asciidoc/kernel/revealjs/AsciidoctorJRevealJsRenderer$Companion {
+	public final fun withBundledConverter ()Lasciidoc/kernel/revealjs/AsciidoctorJRevealJsRenderer;
+	public final fun withConverterGemHome (Ljava/io/File;)Lasciidoc/kernel/revealjs/AsciidoctorJRevealJsRenderer;
+}
+
+public final class asciidoc/kernel/revealjs/RevealJsAttributeCatalog {
+	public static final field BUILD_GRADLE Ljava/lang/String;
+	public static final field CODERAY_CSS Ljava/lang/String;
+	public static final field CUSTOMCSS Ljava/lang/String;
+	public static final field DOCINFO Ljava/lang/String;
+	public static final field ENDPOINT_URL Ljava/lang/String;
+	public static final field ICONS Ljava/lang/String;
+	public static final field IDPREFIX Ljava/lang/String;
+	public static final field IDSEPARATOR Ljava/lang/String;
+	public static final field IMAGESDIR Ljava/lang/String;
+	public static final field INSTANCE Lasciidoc/kernel/revealjs/RevealJsAttributeCatalog;
+	public static final field REVEALJS_CONTROLS Ljava/lang/String;
+	public static final field REVEALJS_CONTROLS_LAYOUT Ljava/lang/String;
+	public static final field REVEALJS_FRAGMENT_IN_URL Ljava/lang/String;
+	public static final field REVEALJS_HEIGHT Ljava/lang/String;
+	public static final field REVEALJS_HISTORY Ljava/lang/String;
+	public static final field REVEALJS_SLIDENUMBER Ljava/lang/String;
+	public static final field REVEALJS_THEME Ljava/lang/String;
+	public static final field REVEALJS_TRANSITION Ljava/lang/String;
+	public static final field REVEALJS_WIDTH Ljava/lang/String;
+	public static final field SETANCHORS Ljava/lang/String;
+	public static final field SOURCE_HIGHLIGHTER Ljava/lang/String;
+	public static final field TOC Ljava/lang/String;
+	public final fun attributeKeys (Lasciidoc/kernel/revealjs/RevealJsOption;)Ljava/util/List;
+	public final fun attributes (Lasciidoc/kernel/revealjs/RevealJsOptions;)Ljava/util/Map;
+}
+
+public final class asciidoc/kernel/revealjs/RevealJsCapabilities {
+	public static final field Companion Lasciidoc/kernel/revealjs/RevealJsCapabilities$Companion;
+	public fun <init> ()V
+	public fun <init> (ZZZZZZZZZZZZZZZ)V
+	public synthetic fun <init> (ZZZZZZZZZZZZZZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component10 ()Z
+	public final fun component11 ()Z
+	public final fun component12 ()Z
+	public final fun component13 ()Z
+	public final fun component14 ()Z
+	public final fun component15 ()Z
+	public final fun component2 ()Z
+	public final fun component3 ()Z
+	public final fun component4 ()Z
+	public final fun component5 ()Z
+	public final fun component6 ()Z
+	public final fun component7 ()Z
+	public final fun component8 ()Z
+	public final fun component9 ()Z
+	public final fun copy (ZZZZZZZZZZZZZZZ)Lasciidoc/kernel/revealjs/RevealJsCapabilities;
+	public static synthetic fun copy$default (Lasciidoc/kernel/revealjs/RevealJsCapabilities;ZZZZZZZZZZZZZZZILjava/lang/Object;)Lasciidoc/kernel/revealjs/RevealJsCapabilities;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAssets ()Z
+	public final fun getControls ()Z
+	public final fun getControlsLayout ()Z
+	public final fun getCustomCss ()Z
+	public final fun getDocInfo ()Z
+	public final fun getFragmentInUrl ()Z
+	public final fun getHistory ()Z
+	public final fun getIcons ()Z
+	public final fun getSlideNumber ()Z
+	public final fun getSpeakerNotes ()Z
+	public final fun getSyntaxHighlighting ()Z
+	public final fun getTheme ()Z
+	public final fun getToc ()Z
+	public final fun getTransition ()Z
+	public final fun getWidthHeight ()Z
+	public fun hashCode ()I
+	public final fun supports (Lasciidoc/kernel/revealjs/RevealJsOption;)Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class asciidoc/kernel/revealjs/RevealJsCapabilities$Companion {
+	public final fun getALL ()Lasciidoc/kernel/revealjs/RevealJsCapabilities;
+	public final fun getNONE ()Lasciidoc/kernel/revealjs/RevealJsCapabilities;
+	public final fun of ([Lasciidoc/kernel/revealjs/RevealJsOption;)Lasciidoc/kernel/revealjs/RevealJsCapabilities;
+}
+
+public final class asciidoc/kernel/revealjs/RevealJsCapabilityMatrix {
+	public static final field DEFAULT_ENGINE_ID Ljava/lang/String;
+	public static final field INSTANCE Lasciidoc/kernel/revealjs/RevealJsCapabilityMatrix;
+	public final fun commonOptions ()Ljava/util/Set;
+	public final fun defaultRow ()Lasciidoc/kernel/revealjs/RevealJsCapabilityRow;
+	public final fun row (Ljava/lang/String;)Lasciidoc/kernel/revealjs/RevealJsCapabilityRow;
+	public final fun rows ()Ljava/util/List;
+	public final fun supportedByOption ()Ljava/util/Map;
+	public final fun supportedOptions (Ljava/lang/String;)Ljava/util/List;
+	public final fun supports (Ljava/lang/String;Lasciidoc/kernel/revealjs/RevealJsOption;)Z
+	public final fun supportsSpeakerNotes (Ljava/lang/String;)Z
+	public final fun unsupportedOptions (Ljava/lang/String;)Ljava/util/List;
+}
+
+public final class asciidoc/kernel/revealjs/RevealJsCapabilityRow {
+	public fun <init> (Ljava/lang/String;ZLasciidoc/kernel/revealjs/RevealJsCapabilities;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Z
+	public final fun component3 ()Lasciidoc/kernel/revealjs/RevealJsCapabilities;
+	public final fun copy (Ljava/lang/String;ZLasciidoc/kernel/revealjs/RevealJsCapabilities;)Lasciidoc/kernel/revealjs/RevealJsCapabilityRow;
+	public static synthetic fun copy$default (Lasciidoc/kernel/revealjs/RevealJsCapabilityRow;Ljava/lang/String;ZLasciidoc/kernel/revealjs/RevealJsCapabilities;ILjava/lang/Object;)Lasciidoc/kernel/revealjs/RevealJsCapabilityRow;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCapabilities ()Lasciidoc/kernel/revealjs/RevealJsCapabilities;
+	public final fun getEngineId ()Ljava/lang/String;
+	public final fun getSupportedOptions ()Ljava/util/List;
+	public final fun getSupportsSpeakerNotes ()Z
+	public final fun getUnsupportedOptions ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun isDefault ()Z
+	public final fun supports (Lasciidoc/kernel/revealjs/RevealJsOption;)Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class asciidoc/kernel/revealjs/RevealJsConverter {
+	public static final field INSTANCE Lasciidoc/kernel/revealjs/RevealJsConverter;
+	public static final field RESOURCE_ROOT Ljava/lang/String;
+	public static final field VERSION Ljava/lang/String;
+	public final fun cachedGemHome ()Ljava/io/File;
+	public final fun defaultGemHome ()Ljava/io/File;
+	public final fun entries ()Ljava/util/List;
+	public final fun materializeGemHome (Ljava/io/File;)Ljava/io/File;
+}
+
+public final class asciidoc/kernel/revealjs/RevealJsEngineIds {
+	public static final field ASCIIDOCTORJ Ljava/lang/String;
+	public static final field ASCIIDOCTOR_GRADLE Ljava/lang/String;
+	public static final field ASCIIDOC_KMP Ljava/lang/String;
+	public static final field INSTANCE Lasciidoc/kernel/revealjs/RevealJsEngineIds;
+}
+
+public final class asciidoc/kernel/revealjs/RevealJsException : java/lang/RuntimeException {
+	public fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class asciidoc/kernel/revealjs/RevealJsOption : java/lang/Enum {
+	public static final field CONTROLS Lasciidoc/kernel/revealjs/RevealJsOption;
+	public static final field CONTROLS_LAYOUT Lasciidoc/kernel/revealjs/RevealJsOption;
+	public static final field CUSTOM_CSS Lasciidoc/kernel/revealjs/RevealJsOption;
+	public static final field DOC_INFO Lasciidoc/kernel/revealjs/RevealJsOption;
+	public static final field FRAGMENT_IN_URL Lasciidoc/kernel/revealjs/RevealJsOption;
+	public static final field HISTORY Lasciidoc/kernel/revealjs/RevealJsOption;
+	public static final field ICONS Lasciidoc/kernel/revealjs/RevealJsOption;
+	public static final field IMAGES_DIR Lasciidoc/kernel/revealjs/RevealJsOption;
+	public static final field SLIDE_NUMBER Lasciidoc/kernel/revealjs/RevealJsOption;
+	public static final field SYNTAX_HIGHLIGHTING Lasciidoc/kernel/revealjs/RevealJsOption;
+	public static final field THEME Lasciidoc/kernel/revealjs/RevealJsOption;
+	public static final field TOC Lasciidoc/kernel/revealjs/RevealJsOption;
+	public static final field TRANSITION Lasciidoc/kernel/revealjs/RevealJsOption;
+	public static final field WIDTH_HEIGHT Lasciidoc/kernel/revealjs/RevealJsOption;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lasciidoc/kernel/revealjs/RevealJsOption;
+	public static fun values ()[Lasciidoc/kernel/revealjs/RevealJsOption;
+}
+
+public final class asciidoc/kernel/revealjs/RevealJsOptions {
+	public static final field Companion Lasciidoc/kernel/revealjs/RevealJsOptions$Companion;
+	public static final field DEFAULT_CONTROLS Z
+	public static final field DEFAULT_CONTROLS_LAYOUT Ljava/lang/String;
+	public static final field DEFAULT_DOC_INFO Ljava/lang/String;
+	public static final field DEFAULT_FRAGMENT_IN_URL Z
+	public static final field DEFAULT_HEIGHT I
+	public static final field DEFAULT_HISTORY Z
+	public static final field DEFAULT_ICONS Ljava/lang/String;
+	public static final field DEFAULT_SLIDE_NUMBER Ljava/lang/String;
+	public static final field DEFAULT_SYNTAX_HIGHLIGHTER Ljava/lang/String;
+	public static final field DEFAULT_THEME Ljava/lang/String;
+	public static final field DEFAULT_TOC Ljava/lang/String;
+	public static final field DEFAULT_TRANSITION Ljava/lang/String;
+	public static final field DEFAULT_WIDTH I
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIZLjava/lang/String;ZZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIZLjava/lang/String;ZZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/lang/String;
+	public final fun component11 ()Ljava/lang/String;
+	public final fun component12 ()Ljava/lang/String;
+	public final fun component13 ()Ljava/lang/String;
+	public final fun component14 ()Ljava/lang/String;
+	public final fun component15 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()I
+	public final fun component5 ()I
+	public final fun component6 ()Z
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Z
+	public final fun component9 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIZLjava/lang/String;ZZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lasciidoc/kernel/revealjs/RevealJsOptions;
+	public static synthetic fun copy$default (Lasciidoc/kernel/revealjs/RevealJsOptions;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIZLjava/lang/String;ZZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lasciidoc/kernel/revealjs/RevealJsOptions;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getControls ()Z
+	public final fun getControlsLayout ()Ljava/lang/String;
+	public final fun getCustomCss ()Ljava/lang/String;
+	public final fun getDocInfo ()Ljava/lang/String;
+	public final fun getFragmentInURL ()Z
+	public final fun getHeight ()I
+	public final fun getHistory ()Z
+	public final fun getIcons ()Ljava/lang/String;
+	public final fun getImagesDir ()Ljava/lang/String;
+	public final fun getSlideNumber ()Ljava/lang/String;
+	public final fun getSyntaxHighlighter ()Ljava/lang/String;
+	public final fun getTheme ()Ljava/lang/String;
+	public final fun getToc ()Ljava/lang/String;
+	public final fun getTransition ()Ljava/lang/String;
+	public final fun getWidth ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class asciidoc/kernel/revealjs/RevealJsOptions$Companion {
+	public final fun getCONTROLS_LAYOUTS ()Ljava/util/Set;
+	public final fun getDEFAULTS ()Lasciidoc/kernel/revealjs/RevealJsOptions;
+	public final fun getDOC_INFO_MODES ()Ljava/util/Set;
+	public final fun getICONS_MODES ()Ljava/util/Set;
+	public final fun getSLIDE_NUMBERS ()Ljava/util/Set;
+	public final fun getTOC_PLACEMENTS ()Ljava/util/Set;
+	public final fun getTRANSITIONS ()Ljava/util/Set;
+}
+
+public abstract interface class asciidoc/kernel/revealjs/RevealJsOutcome {
+}
+
+public final class asciidoc/kernel/revealjs/RevealJsOutcome$Degraded : asciidoc/kernel/revealjs/RevealJsOutcome {
+	public fun <init> (Ljava/lang/String;Ljava/io/File;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/io/File;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/io/File;
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/io/File;Ljava/util/List;)Lasciidoc/kernel/revealjs/RevealJsOutcome$Degraded;
+	public static synthetic fun copy$default (Lasciidoc/kernel/revealjs/RevealJsOutcome$Degraded;Ljava/lang/String;Ljava/io/File;Ljava/util/List;ILjava/lang/Object;)Lasciidoc/kernel/revealjs/RevealJsOutcome$Degraded;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAssets ()Ljava/util/List;
+	public final fun getHtmlFile ()Ljava/io/File;
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class asciidoc/kernel/revealjs/RevealJsOutcome$Rendered : asciidoc/kernel/revealjs/RevealJsOutcome {
+	public fun <init> (Ljava/io/File;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/io/File;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/io/File;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/io/File;Ljava/util/List;)Lasciidoc/kernel/revealjs/RevealJsOutcome$Rendered;
+	public static synthetic fun copy$default (Lasciidoc/kernel/revealjs/RevealJsOutcome$Rendered;Ljava/io/File;Ljava/util/List;ILjava/lang/Object;)Lasciidoc/kernel/revealjs/RevealJsOutcome$Rendered;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAssets ()Ljava/util/List;
+	public final fun getHtmlFile ()Ljava/io/File;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class asciidoc/kernel/revealjs/RevealJsRenderer {
+	public abstract fun getCapabilities ()Lasciidoc/kernel/revealjs/RevealJsCapabilities;
+	public abstract fun getId ()Ljava/lang/String;
+	public abstract fun render (Lasciidoc/kernel/revealjs/RevealJsRequest;)Lasciidoc/kernel/revealjs/RevealJsResult;
+	public fun supports (Lasciidoc/kernel/revealjs/RevealJsOption;)Z
+}
+
+public final class asciidoc/kernel/revealjs/RevealJsRenderer$DefaultImpls {
+	public static fun supports (Lasciidoc/kernel/revealjs/RevealJsRenderer;Lasciidoc/kernel/revealjs/RevealJsOption;)Z
+}
+
+public final class asciidoc/kernel/revealjs/RevealJsRendererResolver {
+	public fun <init> (Ljava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun ids ()Ljava/util/Set;
+	public final fun require (Lasciidoc/kernel/revealjs/RevealJsOption;Ljava/lang/String;)Lasciidoc/kernel/revealjs/RevealJsRenderer;
+	public static synthetic fun require$default (Lasciidoc/kernel/revealjs/RevealJsRendererResolver;Lasciidoc/kernel/revealjs/RevealJsOption;Ljava/lang/String;ILjava/lang/Object;)Lasciidoc/kernel/revealjs/RevealJsRenderer;
+	public final fun resolve (Ljava/lang/String;)Lasciidoc/kernel/revealjs/RevealJsRenderer;
+	public static synthetic fun resolve$default (Lasciidoc/kernel/revealjs/RevealJsRendererResolver;Ljava/lang/String;ILjava/lang/Object;)Lasciidoc/kernel/revealjs/RevealJsRenderer;
+}
+
+public final class asciidoc/kernel/revealjs/RevealJsRequest {
+	public fun <init> (Lasciidoc/kernel/AsciiDocSource;Ljava/io/File;Lasciidoc/kernel/revealjs/RevealJsOptions;Ljava/io/File;Ljava/lang/String;)V
+	public synthetic fun <init> (Lasciidoc/kernel/AsciiDocSource;Ljava/io/File;Lasciidoc/kernel/revealjs/RevealJsOptions;Ljava/io/File;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun attributes ()Ljava/util/Map;
+	public final fun component1 ()Lasciidoc/kernel/AsciiDocSource;
+	public final fun component2 ()Ljava/io/File;
+	public final fun component3 ()Lasciidoc/kernel/revealjs/RevealJsOptions;
+	public final fun component4 ()Ljava/io/File;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Lasciidoc/kernel/AsciiDocSource;Ljava/io/File;Lasciidoc/kernel/revealjs/RevealJsOptions;Ljava/io/File;Ljava/lang/String;)Lasciidoc/kernel/revealjs/RevealJsRequest;
+	public static synthetic fun copy$default (Lasciidoc/kernel/revealjs/RevealJsRequest;Lasciidoc/kernel/AsciiDocSource;Ljava/io/File;Lasciidoc/kernel/revealjs/RevealJsOptions;Ljava/io/File;Ljava/lang/String;ILjava/lang/Object;)Lasciidoc/kernel/revealjs/RevealJsRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAssetsDir ()Ljava/io/File;
+	public final fun getLanguage ()Ljava/lang/String;
+	public final fun getOptions ()Lasciidoc/kernel/revealjs/RevealJsOptions;
+	public final fun getOutputDir ()Ljava/io/File;
+	public final fun getSource ()Lasciidoc/kernel/AsciiDocSource;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class asciidoc/kernel/revealjs/RevealJsResult {
+	public static final field Companion Lasciidoc/kernel/revealjs/RevealJsResult$Companion;
+	public fun <init> (Lasciidoc/kernel/revealjs/RevealJsOutcome;)V
+	public final fun component1 ()Lasciidoc/kernel/revealjs/RevealJsOutcome;
+	public final fun copy (Lasciidoc/kernel/revealjs/RevealJsOutcome;)Lasciidoc/kernel/revealjs/RevealJsResult;
+	public static synthetic fun copy$default (Lasciidoc/kernel/revealjs/RevealJsResult;Lasciidoc/kernel/revealjs/RevealJsOutcome;ILjava/lang/Object;)Lasciidoc/kernel/revealjs/RevealJsResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAssets ()Ljava/util/List;
+	public final fun getDegradationReason ()Ljava/lang/String;
+	public final fun getHtmlFile ()Ljava/io/File;
+	public final fun getOutcome ()Lasciidoc/kernel/revealjs/RevealJsOutcome;
+	public fun hashCode ()I
+	public final fun isDegraded ()Z
+	public final fun isRendered ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class asciidoc/kernel/revealjs/RevealJsResult$Companion {
+	public final fun degraded (Ljava/lang/String;Ljava/io/File;Ljava/util/List;)Lasciidoc/kernel/revealjs/RevealJsResult;
+	public static synthetic fun degraded$default (Lasciidoc/kernel/revealjs/RevealJsResult$Companion;Ljava/lang/String;Ljava/io/File;Ljava/util/List;ILjava/lang/Object;)Lasciidoc/kernel/revealjs/RevealJsResult;
+	public final fun rendered (Ljava/io/File;Ljava/util/List;)Lasciidoc/kernel/revealjs/RevealJsResult;
+	public static synthetic fun rendered$default (Lasciidoc/kernel/revealjs/RevealJsResult$Companion;Ljava/io/File;Ljava/util/List;ILjava/lang/Object;)Lasciidoc/kernel/revealjs/RevealJsResult;
+}
+
+public final class asciidoc/kernel/revealjs/RevealJsRuntime {
+	public static final field INSTANCE Lasciidoc/kernel/revealjs/RevealJsRuntime;
+	public static final field RESOURCE_ROOT Ljava/lang/String;
+	public static final field VERSION Ljava/lang/String;
+	public final fun copyTo (Ljava/io/File;)Ljava/util/List;
+	public final fun entries ()Ljava/util/List;
+	public final fun recordedVersion ()Ljava/lang/String;
+}
+
