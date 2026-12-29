@@ -100,6 +100,7 @@ sans réimplémenter de moteur. Aucun import N2→N2.
   `settings-gradle.lockfile` (`workspace-catalog:0.0.268`).
 * Vérifs (Local = Build) : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`,
   `checkKotlinAbi`, `verifyChannel`, `verifyGradleWrapper`,
-  `verifyNoDeprecatedBuildScripts` VERTS.
+  `verifyNoDeprecatedBuildScripts` VERTS ; CI manuelle `52468934666` verte
+  (commit `03938b4`).
 * Aucun bump, aucune publication, aucun tag ; surface consommateur **non**.
 * Rapport : `.agents/sessions/020-cnv-21-4-quality-adoption.adoc`.

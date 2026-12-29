@@ -45,7 +45,10 @@ sur le build autonome `asciidoc-kernel-plugin/`, selon le pilote
 
 == CI manuelle
 
-* (en attente — sera complété après le run `test.yml`).
+* `gh workflow run test.yml --repo cccp-education/asciidoc-kernel-gradle` :
+  run **`52468934666`** (commit `03938b4`) — statut : **success** (job
+  `asciidoc-kernel (N1 library)` 1m40s, `ci/run.sh test` = `build` du
+  sous-build).
 
 == Clôture
 

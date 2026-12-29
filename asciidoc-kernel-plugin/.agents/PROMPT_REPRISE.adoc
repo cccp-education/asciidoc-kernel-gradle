@@ -2,7 +2,7 @@
 
 :session: 020
 :date: 2026-12-29
-:etat: ✅ S-020 — **CNV-21-4** : adoption de la convention gelée `education.cccp.build.quality` (explicit API, ABI, locking) ; `api/asciidoc-kernel.api` + lockfiles générés ; compiles + ktlint + `checkKotlinAbi` VERTS
+:etat: ✅ S-020 — **CNV-21-4** : adoption de la convention gelée `education.cccp.build.quality` (explicit API, ABI, locking) ; `api/asciidoc-kernel.api` + lockfiles générés ; compiles + ktlint + `checkKotlinAbi` VERTS ; CI `52468934666`
 :epic_actif: aucun — maintenance / gouvernance build
 :epic_suivant: aucun ; prochain delta noyau `0.1.8` quand la surface change
 
@@ -19,6 +19,7 @@
 * Gates (Local = Build) : `compileKotlin` + `compileTestKotlin` + `ktlintCheck`
   + `checkKotlinAbi` VERTS ; `verifyChannel`, `verifyGradleWrapper`,
   `verifyNoDeprecatedBuildScripts` VERTS.
+* CI manuelle `52468934666` (commit `03938b4`) : **success**.
 * Aucun bump, aucune publication, aucun tag ; surface consommateur **non**.
 * Rapport `.agents/sessions/020-cnv-21-4-quality-adoption.adoc`.
 
