@@ -1,0 +1,52 @@
+= Session 019 — CNV-21-5 : adoption conventions 0.0.57 + settings plugin `build.workspace`
+:session: 019
+:date: 2026-12-29
+:borough: AsciiDoc Kernel (N1)
+:type: build / gouvernance
+
+== Contexte
+
+Le borough restait sur les conventions `0.0.32`, un `settings.gradle.kts` manuel
+(canal `central`/`jitpack`, dépôts DRM, catalogue `ws`, shim `useModule`,
+`rootProject.name`) et un catalogue workspace `0.0.227`. Cadrage :
+`.agents/CADRAGE_CNV_21_5_ADOPTION_CONVENTIONS_0_0_57.adoc`.
+
+== Changements (commit `55c69fe`)
+
+* `settings.gradle.kts` migré vers le settings plugin
+  `education.cccp.build.workspace` `0.0.57` ; `foojay-resolver-convention 1.0.0`
+  et `nmcp.settings 1.5.0` conservés, bloc `nmcpSettings` tolérant conservé.
+  Bloc `workspaceConventions` :
+  `catalogVersion = workspaceCatalogVersion.removePrefix("v")`,
+  `jitpackCatalogVersion = "0.0.136"`, `jitpackConventionsVersion = "0.0.19"`,
+  `projectName = "asciidoc-kernel"`. Canal, dépôts DRM, catalogue `ws`, shim
+  `useModule` et `rootProject.name` supprimés (délégués au plugin).
+* `build.gradle.kts` : `education.cccp.build.publishing` et
+  `education.cccp.build.lint` déclarés **sans version** (classpath settings) ;
+  `org.jetbrains.kotlin.jvm` déclaré sans version via `id(...)` (retrait de
+  l'alias versionné `libs.plugins.kotlin.jvm`).
+* `gradle.properties` : `workspaceCatalogVersion` `0.0.227` → `v0.0.268`.
+* Écart documenté : `projectName = "asciidoc-kernel"` (et non
+  `asciidoc-kernel-plugin`) car `rootProject.name` pilote l'artifactId Maven
+  `education.cccp:asciidoc-kernel` ; le changer aurait modifié la surface
+  consommateur.
+
+== Preuves locales (Local = Build)
+
+* `./gradlew compileKotlin compileTestKotlin ktlintCheck --no-daemon` :
+  **BUILD SUCCESSFUL in 24s** (9 tâches exécutées, 2 up-to-date).
+* `validatePlugins` absent (bibliothèque sans `java-gradle-plugin`) ;
+  `compileFunctionalTestKotlin` absent (pas de source set `functionalTest`).
+* Aucun test/check/build local, aucune publication, aucun tag, aucun bump.
+
+== CI manuelle
+
+* `gh workflow run test.yml --repo cccp-education/asciidoc-kernel-gradle` :
+  run **`52462181493`** (commit `55c69fe`) — statut : **success**.
+
+== Clôture
+
+* Surface consommateur modifiée ? **non** (artefact `education.cccp:asciidoc-kernel`,
+  version `0.1.7` inchangée, zéro bump/publication/tag).
+* Aucun test modifié → `TEST_COVERAGE_ANALYSIS.adoc` sans objet.
+* Aucun blocage.

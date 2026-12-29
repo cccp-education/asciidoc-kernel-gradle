@@ -68,3 +68,9 @@
 * Plugins notes/zoom/search embarqués + garde contrat ; release `0.1.7`,
   train `0.0.259`.
 * Rapport `.agents/sessions/018-fix-revealjs-runtime-plugins.adoc`.
+
+== Session 019 (2026-12-29) — CNV-21-5 adoption conventions 0.0.57
+
+* Settings plugin `education.cccp.build.workspace` `0.0.57` ; catalogue
+  `v0.0.268` ; ids conventions sans version ; compiles + ktlint VERTS.
+* Rapport `.agents/sessions/019-cnv-21-5-adoption-conventions-0-0-57.adoc`.

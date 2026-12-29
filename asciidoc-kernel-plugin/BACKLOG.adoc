@@ -58,7 +58,7 @@ AsciiDoc.
 * Architecture 0124 : le build vit dans `asciidoc-kernel-plugin/` ; la racine
   du dépôt est un conteneur (pas de `src/` ni de build métier à la racine).
 
-== 🟡 AK-SLD-1 — Matrice de capacités `RevealJsRenderer` pour SLD-MATURITY (GBL-035) — 2026-12-22
+== ✅ AK-SLD-1 — Matrice de capacités `RevealJsRenderer` pour SLD-MATURITY (GBL-035) — TERMINÉ (S-016+017)
 
 *Origine* : cadrage `slider-gradle/.../.agents/CADRAGE_EPIC_SLD_MATURITY.adoc`
 (S-103, GBL-035). Slider porte `SLD-MATURITY-4` (rendu & accessibilité mesurés).
@@ -79,8 +79,9 @@ AsciiDoc.
 *Frontière* : le noyau détient le contrat de rendu ; slider consomme la matrice
 sans réimplémenter de moteur. Aucun import N2→N2.
 
-== 🟡 CNV-21-5 — Adoption conventions `0.0.57` + settings plugin `build.workspace` (planifié 2026-12-29)
+== ✅ CNV-21-5 — Adoption conventions `0.0.57` + settings plugin `build.workspace` — TERMINÉ (S-019)
 
 * Cadré : `.agents/CADRAGE_CNV_21_5_ADOPTION_CONVENTIONS_0_0_57.adoc`.
-* Périmètre : `asciidoc-kernel-plugin` — settings plugin `education.cccp.build.workspace` 0.0.57, catalogue/BOM `0.0.268`, ids conventions sans version, gardes alignées, clôture session.
-* Priorité : P1 (généralisation CNV-21-4 ; vague 2 après les 10 boroughs CNV-21-2).
+* Livré (S-019, commit `55c69fe`) : `asciidoc-kernel-plugin` migré vers le settings plugin `education.cccp.build.workspace` `0.0.57` (canal/dépôts/`ws`/shim/`rootProject.name` délégués), bloc `workspaceConventions` piloté par `gradle.properties` (`workspaceCatalogVersion=v0.0.268`, `jitpackCatalogVersion="0.0.136"`, `jitpackConventionsVersion="0.0.19"`, `projectName="asciidoc-kernel"`), `education.cccp.build.publishing`/`.lint` et `org.jetbrains.kotlin.jvm` déclarés sans version.
+* Vérifs (Local = Build) : `compileKotlin`, `compileTestKotlin`, `ktlintCheck` VERTS ; CI manuelle `52462181493` ; surface consommateur non modifiée (`education.cccp:asciidoc-kernel 0.1.7`).
+* Rapport : `.agents/sessions/019-cnv-21-5-adoption-conventions-0-0-57.adoc`.

@@ -1,98 +1,47 @@
 = PROMPT_REPRISE — AsciiDoc Kernel (N1)
 
-:session: 018
-:date: 2026-12-23
-:etat: ✅ S-018 — **fix runtime Reveal.js** : `plugin/notes/notes.js`, `zoom.js`, `search.js` embarqués + garde contrat `every reveal js asset referenced by the generated html is copied` ; release `0.1.7` (Central `22726538`, tag `v0.1.7`), CI `51345272262` verte ; train MEMPHIS `0.0.259`
-:epic_actif: aucun — maintenance qualité / runtime
+:session: 019
+:date: 2026-12-29
+:etat: ✅ S-019 — **CNV-21-5** : adoption conventions `0.0.57` + settings plugin `education.cccp.build.workspace` ; catalogue workspace `v0.0.268` ; ids conventions sans version ; compiles + ktlint VERTS ; CI `52462181493`
+:epic_actif: aucun — maintenance / gouvernance build
 :epic_suivant: aucun ; prochain delta noyau `0.1.8` quand la surface change
 
-== Session 018 — Correctif runtime Reveal.js plugins (2026-12-23)
+== Session 019 — CNV-21-5 : adoption conventions 0.0.57 (2026-12-29)
 
-* Embauche `reveal.js/plugin/notes/notes.js`, `plugin/zoom/zoom.js`,
-  `plugin/search/search.js` dans le runtime + `runtime-index.txt`.
-* Tests : `RevealJsRuntimeTest` (3 entrées), `AsciidoctorJRevealJsRendererTest`
-  (copie), `AsciidoctorJRevealJsRendererContractTest` (aucune référence
-  `reveal.js/...` pendante dans le HTML généré).
-* Release `asciidoc-kernel 0.1.7` (Central bundle `22726538-0993-4608-91cf-528f9b0ec710`,
-  tag `v0.1.7`, propagation 200) ; CI `Test` `51345272262` verte.
-* Rapport `.agents/sessions/018-fix-revealjs-runtime-plugins.adoc`.
-
-== Session 016
-:date: 2026-12-22
-:etat: ✅ S-016 — **AK-SLD-1** (GBL-035) : `RevealJsCapabilityMatrix` + capability `speakerNotes` ; 5 UT ; compiles + ktlint VERTS ; preuve CI à pousser
-:epic_actif: GBL-035 (SLD-MATURITY) — livrable N1 `AK-SLD-1` implémenté
-:epic_suivant: release `0.1.6` (contrat étendu : `RevealJsCapabilities.speakerNotes` + `RevealJsCapabilityMatrix`) via train MEMPHIS ; puis `SLD-MATURITY-4` côté slider consomme la matrice
-
-== Session 016 — AK-SLD-1 : matrice de capacités Reveal.js (2026-12-22)
-
-* `RevealJsCapabilityMatrix` public : lignes AsciidoctorJ (défaut, `ALL`) et
-  `asciidoc-kmp` (opt-in, limitations déclarées syntaxe/TOC/icônes/docinfo/notes),
-  `row`, `supportedOptions`, `unsupportedOptions`, `supportsSpeakerNotes`,
-  `supportedByOption`, `commonOptions` ; erreur explicite sur moteur inconnu.
-* `RevealJsCapabilities.speakerNotes` (défaut true, `false` pour `asciidoc-kmp`,
-  `false` dans `NONE`) — contrat étendu → release `0.1.6` requise.
-* 5 UT `RevealJsCapabilityMatrixTest` ; `compileKotlin`/`compileTestKotlin` +
-  `ktlintCheck` VERTS ; aucun test local, aucune publication.
-* Rapport `.agents/sessions/016-ak-sld-1-capability-matrix.adoc`.
-
-== Session 014 — Hygiène AsciiDoc (2026-12-16)
-
-== Session 014 — Hygiène AsciiDoc (2026-12-16)
-* Réparation documentaire : 0 ERROR / 0 WARNING (`SESSIONS_HISTORY.adoc`).
-* Aucun code/test/build modifié ; étapes 5/6/7 sans objet.
-
-== Session 012 — BOM-PROPAGATION US-1 (dogfood, 2026-12-15)
-
-* Un seul pin : `gradle.properties` `workspaceCatalogVersion=0.0.227`.
-* `build.gradle.kts` : `version` (`ws.versions.asciidoc.kernel`, override
-  `-Pversion`) et `platform(workspace-bom:$workspaceBomVersion)`
-  (`ws.versions.workspace.bom`) dérivés du catalogue.
-* `compileKotlin` VERT (BOM résolu `0.0.227`, version `0.1.5`) ; CI
-  `49545397316` verte (fix ktlint `2f50de3`).
-* Rapport `.agents/sessions/012-bom-propagation-us1.adoc`.
+* `settings.gradle.kts` : settings plugin `education.cccp.build.workspace` `0.0.57`
+  (foojay 1.0.0 + nmcp.settings 1.5.0 + `nmcpSettings` tolérant conservés) ;
+  bloc `workspaceConventions` piloté par `gradle.properties`
+  (`workspaceCatalogVersion=v0.0.268`, `jitpackCatalogVersion="0.0.136"`,
+  `jitpackConventionsVersion="0.0.19"`, `projectName="asciidoc-kernel"`).
+  Canal, dépôts DRM, catalogue `ws`, shim `useModule`, `rootProject.name` retirés.
+* `build.gradle.kts` : `education.cccp.build.publishing` / `.lint` sans version ;
+  `id("org.jetbrains.kotlin.jvm")` sans version (alias `libs.plugins.kotlin.jvm` retiré).
+* `gradle.properties` : `workspaceCatalogVersion` `0.0.227` → `v0.0.268`.
+* Écart assumé : `projectName = "asciidoc-kernel"` (et non `asciidoc-kernel-plugin`)
+  pour préserver l'artifactId Maven `education.cccp:asciidoc-kernel`.
+* Gates locales (Local = Build) : `compileKotlin`, `compileTestKotlin`,
+  `ktlintCheck` VERTS ; `validatePlugins` / `compileFunctionalTestKotlin` absents.
+* CI manuelle `Test` run `52462181493` (commit `55c69fe`).
+* Rapport `.agents/sessions/019-cnv-21-5-adoption-conventions-0-0-57.adoc`.
 
 == État du code (sortie de session)
 
-* **`asciidoc-kernel 0.1.5`** publié Central (bundle `6189cb04-600d-4fb1-a685-11f7d6bf34dc`,
-  repo1 POM/JAR/module 200) ; remplace `0.1.4` (bundle `101065f1`, servie par
-  slider `0.0.22` + catalogue MEMPHIS `0.0.210`).
-* **Engines : `asciidoc-parser` / `html-renderer` 0.3.0** (publiés dans
-  `0.1.5` ; POM importe `workspace-bom:0.0.178`).
+* **`asciidoc-kernel 0.1.7`** publié Central (bundle `22726538`, tag `v0.1.7`),
+  train MEMPHIS `0.0.259` ; aucun bump cette session.
 * Deux moteurs Reveal.js :
   * `AsciidoctorJRevealJsRenderer.withBundledConverter()` — **défaut**,
-    converter + runtime embarqués, capabilities `ALL` ;
-  * `AsciidocKmpRevealJsRenderer.withBundledRenderer()` — **expérimental**
-    (`html-renderer` 0.3.0), capability-gated : syntax/TOC/icons/docinfo →
-    `Degraded` déclaré ; sections → `<section>` dans `.slides`.
-* `AsciidocKmpEngine.mapInlines` projette `InlineReplacement.source` (nouveau
-  nœud 0.3.0) : la projection **author text** est préservée (`--`, `'`, `...`),
-  parité `AsciidoctorJEngine` (décode `&#8217;`/`&#8212;`).
-* `RevealJsFiles` (nommage HTML + copie runtime/assets) factorisé.
-* CI `Test` verte `49242651177` (0.1.5, 97 tests, 1 skip) ; working tree propre.
+    converter + runtime (plugins notes/zoom/search) embarqués, capabilities `ALL` ;
+  * `AsciidocKmpRevealJsRenderer.withBundledRenderer()` — expérimental
+    (`html-renderer` 0.3.0), capability-gated.
+* `AsciidocKmpEngine.mapInlines` projette `InlineReplacement.source` (author text).
+* `RevealJsCapabilityMatrix` + capability `speakerNotes` (AK-SLD-1 / GBL-035).
+* CI `Test` verte `51345272262` (S-018, 0.1.7) ; `52462181493` (S-019, CNV-21-5).
 
-== Ordre du jour — prochaine session (S-012)
+== Ordre du jour — prochaine session
 
-1. **Catalogue MEMPHIS** : ✅ `0.1.5` déclaré (0.0.213 S-406) et garde N0
-   dérivée + cache-compatible (S-409) — plus rien en attente.
-2. **Consommateurs** : `hyperframes` / `document` (artefact kernel) et opt-in
-   `-Prevealjs.engine=kmp` côté slider ; vérifier la résolution depuis Central.
-3. Maintenance uniquement ; ne pas rouvrir AK-RJ-5 (CADUQUE : legacy IP).
-
-== Session 011 (CLÔTURÉE) — asciidoc-kmp 0.3.0 + release 0.1.5
-
-* Revue amont v0.2.0..v0.3.0 : nouveau nœud `InlineReplacement(source, value)` ;
-  HTML/JSON ASG inchangés ; `ParseOptions`/`ParseResult` stables.
-* Fix `AsciidocKmpEngine` (`inline.source`) + test de verrouillage.
-* CI `Test` verte `49242651177` ; publication `0.1.5` (bundle `6189cb04`,
-  propagation repo1 200).
-* Rapport `.agents/sessions/011-asciidoc-kmp-0.3.0-author-text.adoc`.
-
-== Session 010 (CLÔTURÉE) — AK-RJ-4 livré (asciidoc-kmp)
-
-* `html-renderer 0.2.0` (`DocumentTemplate`) + parser 0.2.0 :
-  `AsciidocKmpRevealJsRenderer` (capability-gated, `Degraded` explicite),
-  `RevealJsFiles` factorisé, 4 tests ; CI verte `49202004170` ; publication
-  `0.1.4` (bundle `101065f1`).
+1. Maintenance uniquement ; aucun EPIC ouvert actionnable.
+2. Prochain delta noyau `0.1.8` uniquement si la surface change (DAG MEMPHIS/train).
+3. Ne pas rouvrir AK-RJ-5 (CADUQUE : legacy IP).
 
 == Règles
 
