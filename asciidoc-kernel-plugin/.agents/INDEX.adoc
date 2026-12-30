@@ -1,6 +1,8 @@
 = INDEX — AsciiDoc Kernel (N1)
 
-_Derniere mise a jour_ : 2026-12-29 — Session **020** — **CNV-21-4** : adoption de la convention gelée `education.cccp.build.quality` (explicit API strict 159 diagnostics, `abiValidation`, `dependencyLocking`) ; `api/asciidoc-kernel.api` + `gradle.lockfile` + `settings-gradle.lockfile` ; `compileKotlin`/`compileTestKotlin`/`ktlintCheck`/`checkKotlinAbi` VERTS ; CI `52468934666` ; surface consommateur non modifiée. Rapport `.agents/sessions/020-cnv-21-4-quality-adoption.adoc`._
+_Derniere mise a jour_ : 2026-12-30 — Session **021** — **CNV-25** : Central Portal (nmcp) centralized via settings plugin `education.cccp.build.workspace` `0.0.61` ; `nmcp.settings` local + `globalProps` + `nmcpSettings` retirés ; `workspaceConventions` inchangé (`v0.0.268`) ; `compileKotlin`/`compileTestKotlin`/`ktlintCheck`/`checkKotlinAbi` + `verifyCentralPortalCentralized` (0 finding) VERTS ; aucun bump/publication ; surface consommateur non modifiée. Rapport `.agents/sessions/021-nmcp-centralized-rollout.adoc`._
+
+_Derniere mise a jour (anterieure)_ : 2026-12-29 — Session **020** — **CNV-21-4** : adoption de la convention gelée `education.cccp.build.quality` (explicit API strict 159 diagnostics, `abiValidation`, `dependencyLocking`) ; `api/asciidoc-kernel.api` + `gradle.lockfile` + `settings-gradle.lockfile` ; `compileKotlin`/`compileTestKotlin`/`ktlintCheck`/`checkKotlinAbi` VERTS ; CI `52468934666` ; surface consommateur non modifiée. Rapport `.agents/sessions/020-cnv-21-4-quality-adoption.adoc`._
 
 _Derniere mise a jour_ : 2026-12-29 — Session **019** — **CNV-21-5** : adoption conventions `0.0.57` + settings plugin `education.cccp.build.workspace` ; catalogue/BOM `v0.0.268` ; ids conventions sans version ; `compileKotlin`/`compileTestKotlin`/`ktlintCheck` VERTS ; CI `52462181493`. Rapport `.agents/sessions/019-cnv-21-5-adoption-conventions-0-0-57.adoc`._
 

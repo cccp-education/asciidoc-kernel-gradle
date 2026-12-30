@@ -1,0 +1,34 @@
+= Session 021 — CNV-25 : Central Portal (nmcp) centralized via conventions 0.0.61
+:session: 021
+:date: 2026-12-30
+
+== Mission
+
+Rollout CNV-25 (vague C) — adopter le settings plugin `education.cccp.build.workspace`
+`0.0.61`, qui applique et configure `com.gradleup.nmcp.settings` (Central Portal)
+de manière centralisée.
+
+== Modifié
+
+* `asciidoc-kernel-plugin/settings.gradle.kts` :
+  * retrait de `id("com.gradleup.nmcp.settings").version("1.5.0")` ;
+  * retrait du bloc `globalProps` et du bloc `nmcpSettings { centralPortal { ... } }` ;
+  * `education.cccp.build.workspace` `0.0.57 → 0.0.61` ;
+  * `workspaceConventions` inchangé (`catalogVersion` dérivé de `gradle.properties`,
+    `v0.0.268` non re-piné).
+* Lock : `./gradlew dependencies --write-locks` — aucun delta (plateforme BOM
+  `workspace-bom:0.0.268` dérivée du catalogue `ws` conservé).
+* Aucun bump de version, aucun tag, aucune publication.
+
+== Vérifications (Local = Build)
+
+* Grep settings : zéro `nmcpSettings` / `globalProps` / `com.gradleup.nmcp.settings` /
+  `ossrhUsername` / `ossrhPassword`.
+* `./gradlew compileKotlin compileTestKotlin ktlintCheck checkKotlinAbi` → BUILD SUCCESSFUL.
+* `./gradlew verifyCentralPortalCentralized -PverifyCentralPortalCentralized.enabled=true` →
+  `CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed` (0 finding).
+* CI manuelle `Test` : à venir.
+
+== Surface consommateur
+
+Non modifiée (non).

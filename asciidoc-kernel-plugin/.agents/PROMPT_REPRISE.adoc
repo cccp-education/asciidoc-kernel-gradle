@@ -1,10 +1,23 @@
 = PROMPT_REPRISE — AsciiDoc Kernel (N1)
 
-:session: 020
-:date: 2026-12-29
-:etat: ✅ S-020 — **CNV-21-4** : adoption de la convention gelée `education.cccp.build.quality` (explicit API, ABI, locking) ; `api/asciidoc-kernel.api` + lockfiles générés ; compiles + ktlint + `checkKotlinAbi` VERTS ; CI `52468934666`
+:session: 021
+:date: 2026-12-30
+:etat: ✅ S-021 — **CNV-25** : Central Portal (nmcp) centralized via conventions 0.0.61 ; gates locales + `verifyCentralPortalCentralized` VERTS ; aucune publication
 :epic_actif: aucun — maintenance / gouvernance build
 :epic_suivant: aucun ; prochain delta noyau `0.1.8` quand la surface change
+
+== Session 021 — CNV-25 : Central Portal (nmcp) centralized (2026-12-30)
+
+* `settings.gradle.kts` : `id("com.gradleup.nmcp.settings").version("1.5.0")` retiré,
+  blocs `globalProps` et `nmcpSettings { ... }` retirés ; settings plugin
+  `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; `workspaceConventions`
+  inchangé (`workspaceCatalogVersion` `v0.0.268` non re-piné).
+* Lock : `dependencies --write-locks` sans delta (`workspace-bom:0.0.268` via `ws`).
+* Gates (Local = Build) : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`,
+  `checkKotlinAbi`, `verifyCentralPortalCentralized` VERTS
+  (`CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`).
+* Aucun bump/publication/tag ; surface consommateur **non**.
+* Rapport `.agents/sessions/021-nmcp-centralized-rollout.adoc`.
 
 == Session 020 — CNV-21-4 : adoption de la convention `quality` (2026-12-29)
 

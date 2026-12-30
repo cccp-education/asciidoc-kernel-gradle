@@ -104,3 +104,9 @@ sans réimplémenter de moteur. Aucun import N2→N2.
   (commit `03938b4`).
 * Aucun bump, aucune publication, aucun tag ; surface consommateur **non**.
 * Rapport : `.agents/sessions/020-cnv-21-4-quality-adoption.adoc`.
+
+== ✅ CNV-25 — Central Portal / nmcp centralized via settings plugin `build.workspace` 0.0.61 — TERMINÉ (S-021)
+
+* Livré (S-021) : `asciidoc-kernel-plugin/settings.gradle.kts` — retrait `id("com.gradleup.nmcp.settings").version("1.5.0")`, `globalProps`, `nmcpSettings { ... }` ; settings plugin `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; `workspaceConventions` inchangé (`v0.0.268`).
+* Vérifs (Local = Build) : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`, `checkKotlinAbi`, `verifyCentralPortalCentralized` (0 finding) VERTS ; aucun bump/publication/tag ; surface consommateur **non**.
+* Rapport : `.agents/sessions/021-nmcp-centralized-rollout.adoc`.
