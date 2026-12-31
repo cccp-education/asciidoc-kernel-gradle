@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Durable activation of `verifyNoGuardDuplication` guard.
 - Adopted the `education.cccp.build.borough.library` convention facade (CNV-27),
   replacing the manual `java-library`/`maven-publish`/`org.jetbrains.kotlin.jvm`
   plugins and the standalone `lint`/`quality` conventions; `publishing` and
