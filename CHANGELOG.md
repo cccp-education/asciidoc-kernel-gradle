@@ -14,9 +14,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   plugins and the standalone `lint`/`quality` conventions; `publishing` and
   `hygiene` remain explicit.
 - Refreshed the dependency locks (`dependencies --write-locks`): the `library`
-  convention adds the test dependencies (JUnit 5.12.2) and the test-scope
-  `workspace-bom` platform (0.0.278), `compileClasspath`/`runtimeClasspath`
-  stay on `workspace-bom` 0.0.268.
+  convention adds the test dependencies (JUnit 5.12.2) and all configurations
+  resolve the `workspace-bom` platform `0.0.279`.
+- Aligned the workspace catalogue pin on `0.0.279`, derived the BOM platform
+  from the channel-aware `WorkspaceCatalogCoordinates.workspaceBomNotation`
+  helper, and durably activated `verifyWorkspaceBomPin` and
+  `verifyCentralPortalCentralized` in `gradle.properties`.
 
 ### Added
 

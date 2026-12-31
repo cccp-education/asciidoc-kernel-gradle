@@ -1,3 +1,5 @@
+import build.workspace.WorkspaceCatalogCoordinates
+
 plugins {
     // CNV-27 — ergonomic borough facade for contract library boroughs (N0/N1):
     // applies `library`, `quality`, `lint` and `kover` from the conventions
@@ -39,13 +41,17 @@ kotlin.jvmToolchain(25)
 
 // EPIC BOM-PROPAGATION — the BOM platform version is derived from the same
 // catalogue (`[versions].workspace-bom`), never a duplicated literal.
-val workspaceBomVersion: String =
-    ws.versions.workspace.bom
-        .get()
+// PINS-BOM-5 — channel-aware workspace-bom platform derived from the `ws` catalogue.
+val workspaceBomPlatform: String =
+    WorkspaceCatalogCoordinates.workspaceBomNotation(
+        providers.gradleProperty("channel").getOrElse("central"),
+        ws.versions.workspace.bom
+            .get(),
+    )
 
 dependencies {
     // MEM-AK-2 — the N1 POM imports the workspace BOM (single version source).
-    api(platform("education.cccp:workspace-bom:$workspaceBomVersion"))
+    api(platform(workspaceBomPlatform))
     // Engine adapters are implementation details; the public API is the neutral model.
     implementation(libs.asciidoctorj)
     implementation(libs.asciidoc.parser)
