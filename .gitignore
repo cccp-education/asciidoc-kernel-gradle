@@ -1,4 +1,5 @@
 .gradle/
+.deps/
 build/
 .kotlin/
 *.iml
