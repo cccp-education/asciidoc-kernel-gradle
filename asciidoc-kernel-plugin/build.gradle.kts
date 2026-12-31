@@ -1,11 +1,10 @@
 plugins {
-    `java-library`
-    `maven-publish`
-    id("org.jetbrains.kotlin.jvm")
+    // CNV-27 — ergonomic borough facade for contract library boroughs (N0/N1):
+    // applies `library`, `quality`, `lint` and `kover` from the conventions
+    // source tree (see `settings.gradle.kts` source substitution).
+    id("education.cccp.build.borough.library")
+    // Publishing stays explicit: the facade library role does not include it.
     id("education.cccp.build.publishing")
-    id("education.cccp.build.lint")
-    // CNV-21-4 — frozen quality convention (explicit API, ABI, locking).
-    id("education.cccp.build.quality")
     // CNV-HYG-3 — engineering hygiene convention resolved from the conventions
     // source tree (see `settings.gradle.kts` source substitution).
     id("education.cccp.build.hygiene")

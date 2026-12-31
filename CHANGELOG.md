@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Adopted the `education.cccp.build.borough.library` convention facade (CNV-27),
+  replacing the manual `java-library`/`maven-publish`/`org.jetbrains.kotlin.jvm`
+  plugins and the standalone `lint`/`quality` conventions; `publishing` and
+  `hygiene` remain explicit.
+- Refreshed the dependency locks (`dependencies --write-locks`): the `library`
+  convention adds the test dependencies (JUnit 5.12.2) and the test-scope
+  `workspace-bom` platform (0.0.278), `compileClasspath`/`runtimeClasspath`
+  stay on `workspace-bom` 0.0.268.
+
 ### Added
 
 - Adoption of the `education.cccp.build.hygiene` convention (CNV-HYG-3 rollout)
