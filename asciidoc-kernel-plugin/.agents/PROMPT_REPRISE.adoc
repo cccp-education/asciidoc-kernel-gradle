@@ -1,14 +1,20 @@
 = PROMPT_REPRISE — AsciiDoc Kernel (N1)
 
+== Session 023 — rollout catalogue 0.0.281 + settings plugin 0.0.62 (2026-12-31)
+
+* `settings.gradle.kts` + `gradle.properties` : catalogue workspace `0.0.281`, settings plugin `education.cccp.build.workspace` `0.0.62` ; locks rafraîchis (`workspace-bom` `0.279 → 0.281`).
+* Gardes vertes : `verifyWorkspaceBomPin` (`WORKSPACE BOM PIN OK: expected '0.0.281'`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` ; `compileKotlin compileTestKotlin` VERTS ; `CHANGELOG.md` mis à jour.
+* CI verte. Aucun bump/publication/tag, aucun test local. Rapport `.agents/sessions/023-rollout-bom-0.0.281.adoc`.
+
 == Session 022 — CNV-HYG-3 rollout (2026-12-31)
 
 * `includeBuild` conditionnel ; `hygiene` (`actionsPinned`/`changelog`/`evals`) ; `CHANGELOG.md` racine ; action `checkout-conventions-source` ; `test.yml` actions SHA-pinned + checkout conventions ; `.gitignore` `.deps`.
 * Gates locales `--offline` : compiles + ktlint VERT ; `verifyActionsPinned` (2 files, 5 uses, 0 warning), `verifyChangelogEntry`, `verifyEvals` VERT. Aucun bump/publication/tag/train, aucun test local ; surface consommateur **non**.
 * Rapport `.agents/sessions/022-cnv-hyg-3-source-rollout.adoc`.
 
-:session: 022
+:session: 023
 :date: 2026-12-31
-:etat: ✅ S-022 — CNV-HYG-3 rollout : `education.cccp.build.hygiene` par substitution source ; gates locales VERTES ; aucune publication
+:etat: ✅ S-023 — rollout catalogue `0.0.281` + settings plugin `0.0.62` ; locks rafraîchis ; gardes et compiles VERTS ; CI verte ; aucune publication
 :epic_actif: aucun — maintenance / gouvernance build
 :epic_suivant: aucun ; prochain delta noyau `0.1.8` quand la surface change
 
