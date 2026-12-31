@@ -110,3 +110,8 @@ sans réimplémenter de moteur. Aucun import N2→N2.
 * Livré (S-021) : `asciidoc-kernel-plugin/settings.gradle.kts` — retrait `id("com.gradleup.nmcp.settings").version("1.5.0")`, `globalProps`, `nmcpSettings { ... }` ; settings plugin `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; `workspaceConventions` inchangé (`v0.0.268`).
 * Vérifs (Local = Build) : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`, `checkKotlinAbi`, `verifyCentralPortalCentralized` (0 finding) VERTS ; aucun bump/publication/tag ; surface consommateur **non**.
 * Rapport : `.agents/sessions/021-nmcp-centralized-rollout.adoc`.
+
+== ✅ CNV-HYG-3 rollout — `education.cccp.build.hygiene` par substitution source (TERMINÉ session 022 — 2026-12-31)
+
+* `includeBuild` conditionnel ; `hygiene` (`actionsPinned`/`changelog`/`evals`) ; `CHANGELOG.md` racine ; action `checkout-conventions-source` ; `test.yml` SHA-pinned + checkout conventions ; `.gitignore` `.deps`.
+* **CI `52878830839` verte** ; aucun bump/publication/tag/train ; surface consommateur **non**. Rapport `.agents/sessions/022-cnv-hyg-3-source-rollout.adoc`.
