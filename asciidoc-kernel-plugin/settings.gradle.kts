@@ -32,7 +32,7 @@ plugins {
     // CNV-21-5 / CNV-25 — channel, repositories, workspace catalogue `ws`,
     // JitPack shim and Central Portal (nmcp) settings are supplied by the shared
     // settings plugin (data below).
-    id("education.cccp.build.workspace") version "0.0.61"
+    id("education.cccp.build.workspace") version "0.0.62"
 }
 
 // EPIC BOM-PROPAGATION / MEM-CAT-3 — single data source in `gradle.properties`
